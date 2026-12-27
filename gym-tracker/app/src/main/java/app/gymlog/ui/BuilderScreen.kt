@@ -30,6 +30,7 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -69,12 +70,23 @@ fun BodyFields(profile: Profile, onSave: (Profile) -> Unit) {
     var cm by rememberSaveable(metric) { mutableStateOf(profile.heightCm?.roundToInt()?.toString().orEmpty()) }
     var feet by rememberSaveable(metric) { mutableStateOf(inches?.div(12)?.toString().orEmpty()) }
     var inch by rememberSaveable(metric) { mutableStateOf(inches?.rem(12)?.toString().orEmpty()) }
-    var weight by rememberSaveable(metric) {
-        mutableStateOf(profile.weightKg?.let { String.format(Locale.ROOT, "%.0f", it / profile.unit.toKg(1.0)) }.orEmpty())
-    }
+    fun weightText() = profile.weightKg?.let { String.format(Locale.ROOT, "%.0f", it / profile.unit.toKg(1.0)) }.orEmpty()
+    var weight by rememberSaveable(metric) { mutableStateOf(weightText()) }
+    fun parsedWeight() = number(weight)?.let(profile.unit::toKg)?.takeIf { it in 30.0..300.0 }
 
     fun height() = if (metric) number(cm) else number(feet)?.let { (it * 12 + (number(inch) ?: 0.0)) * CM_PER_INCH }
     fun saveHeight() = onSave(profile.copy(heightCm = height()?.takeIf { it in 120.0..230.0 }))
+    // Both the builder and the Profile tab keep their text, so pick up changes made in the other or by an import.
+    LaunchedEffect(profile.heightCm, metric) {
+        if (height()?.takeIf { it in 120.0..230.0 } != profile.heightCm) {
+            cm = profile.heightCm?.roundToInt()?.toString().orEmpty()
+            feet = inches?.div(12)?.toString().orEmpty()
+            inch = inches?.rem(12)?.toString().orEmpty()
+        }
+    }
+    LaunchedEffect(profile.weightKg, metric) {
+        if (parsedWeight() != profile.weightKg) weight = weightText()
+    }
     val heightTyped = if (metric) cm.length >= 3 else feet.isNotEmpty()
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -92,14 +104,14 @@ fun BodyFields(profile: Profile, onSave: (Profile) -> Unit) {
             if (metric) {
                 NumberField("cm", cm, bad, Modifier.weight(1f)) { cm = it; saveHeight() }
             } else {
-                NumberField("Feet", feet, bad, Modifier.weight(1f)) { feet = it; saveHeight() }
-                NumberField("Inches", inch, bad, Modifier.weight(1f)) { inch = it; saveHeight() }
+                NumberField("ft", feet, bad, Modifier.weight(1f)) { feet = it; saveHeight() }
+                NumberField("in", inch, bad, Modifier.weight(1f)) { inch = it; saveHeight() }
             }
             NumberField(
-                if (metric) "kg" else "Pounds", weight, weight.length >= 2 && profile.weightKg == null, Modifier.weight(1.2f),
+                profile.unit.label, weight, weight.length >= 2 && profile.weightKg == null, Modifier.weight(1.2f),
             ) {
                 weight = it
-                onSave(profile.copy(weightKg = number(it)?.let(profile.unit::toKg)?.takeIf { kg -> kg in 30.0..300.0 }))
+                onSave(profile.copy(weightKg = parsedWeight()))
             }
         }
         Choice("Lifting experience", Experience.entries, { it.label }, { it == profile.experience }) {
@@ -117,7 +129,7 @@ private fun NumberField(label: String, value: String, isError: Boolean, modifier
     )
 
 @Composable
-private fun <T> Choice(title: String, options: List<T>, label: (T) -> String, selected: (T) -> Boolean, onClick: (T) -> Unit) =
+fun <T> Choice(title: String, options: List<T>, label: (T) -> String, selected: (T) -> Boolean, onClick: (T) -> Unit) =
     Column {
         Text(title, style = MaterialTheme.typography.titleMedium)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

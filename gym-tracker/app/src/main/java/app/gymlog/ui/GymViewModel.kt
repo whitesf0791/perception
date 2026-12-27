@@ -103,9 +103,10 @@ class GymViewModel(app: Application) : AndroidViewModel(app) {
         write { rewriteWorkout(draft.workoutId, draft.name.trim(), draft.rows()) }
     }
 
-    /** Result of the last export or import, for the settings screen. */
+    /** Result of the last export or import, for the Profile tab. */
     private val _backupMessage = MutableStateFlow<String?>(null)
     val backupMessage = _backupMessage.asStateFlow()
+    fun clearBackupMessage() { _backupMessage.value = null }
 
     fun exportTo(uri: Uri) = backup("Couldn't save the backup.") {
         val text = writeBackup(export(profile.value))

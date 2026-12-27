@@ -64,7 +64,7 @@ import java.time.LocalDate
 private val Sex.healthTitle get() = if (this == Sex.FEMALE) "Women's health" else "Men's health"
 
 @Composable
-fun HealthScreen(vm: GymViewModel, onSettings: () -> Unit) {
+fun HealthScreen(vm: GymViewModel, onProfile: () -> Unit) {
     val profile by vm.profile.collectAsStateWithLifecycle()
     val state by vm.health.collectAsStateWithLifecycle()
     var openId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -91,7 +91,7 @@ fun HealthScreen(vm: GymViewModel, onSettings: () -> Unit) {
         Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
             val s = state
             when {
-                birthYear == null || sex == null -> Prompt("Set your birth year and sex assigned at birth to see guidance for you.", "Open settings", onSettings)
+                birthYear == null || sex == null -> Prompt("Set your birth year and sex assigned at birth to see guidance for you.", "Open profile", onProfile)
                 s is HealthState.Loading -> CircularProgressIndicator()
                 s is HealthState.Failed -> Prompt("Could not load guidance.\n${s.message}", "Try again") {
                     vm.loadHealth(birthYear, sex, force = true)

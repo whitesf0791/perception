@@ -12,6 +12,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
@@ -160,19 +161,28 @@ class AppFlowTest {
 
         rule.onNodeWithContentDescription("Back").performClick()
         tap("Workout")
-        rule.onNodeWithContentDescription("Settings").performClick()
+        tap("Profile")
         waitText("Birth year")
         rule.onNode(hasSetTextAction() and hasText("Name")).performTextReplacement("Alex")
-        tap("kg")
-        shot("settings")
-        rule.onNodeWithContentDescription("Back").performClick()
+        rule.onNodeWithText("Metric (kg, cm)").performScrollTo().performClick()
+        shot("profile")
+        tap("Workout")
+        waitText("Ready, Alex")
+        // A change made elsewhere must replace the text this tab remembered.
+        app.profiles.save(app.profiles.profile.value.copy(name = "Kim", weightKg = 70.0, heightCm = 172.0))
+        tap("Profile")
+        rule.waitUntilAtLeastOneExists(hasSetTextAction() and hasText("Kim"), 5_000)
+        rule.onNode(hasSetTextAction() and hasText("70")).assertExists()
+        rule.onNode(hasSetTextAction() and hasText("172")).assertExists()
+        app.profiles.save(app.profiles.profile.value.copy(name = "Alex", weightKg = null, heightCm = null))
+        tap("Workout")
         waitText("Ready, Alex")
         assertEquals(Profile("Alex", 1990, WeightUnit.KG, sex = Sex.MALE), app.profiles.profile.value)
 
-        rule.onNodeWithContentDescription("Settings").performClick()
-        tap("Female")
-        shot("settings-female")
-        rule.onNodeWithContentDescription("Back").performClick()
+        tap("Profile")
+        rule.onNodeWithText("Female").performScrollTo().performClick()
+        shot("profile-female")
+        tap("Workout")
         waitText("Strong Start")
         shot("home-female")
         tap("Exercises")

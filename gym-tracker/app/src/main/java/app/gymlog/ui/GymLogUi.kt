@@ -6,7 +6,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
@@ -18,6 +20,7 @@ import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
@@ -37,6 +40,7 @@ private enum class Tab(val route: String, val label: String, val icon: ImageVect
     EXERCISES("exercises", "Exercises", BodyIcon),
     HISTORY("history", "History", Icons.Default.DateRange),
     HEALTH("health", "Health", Icons.Default.Favorite),
+    PROFILE("profile", "Profile", Icons.Default.Person),
 }
 
 @Composable
@@ -62,7 +66,14 @@ fun GymLogUi(vm: GymViewModel = viewModel()) = GymTheme {
                             selected = tab.route == route,
                             onClick = { nav.openTab(tab.route) },
                             icon = { Icon(tab.icon, null) },
-                            label = { Text(tab.label) },
+                            label = {
+                                // Five labels don't fit a small phone at large text sizes, so these stop growing at 115%.
+                                val size = MaterialTheme.typography.labelMedium.fontSize
+                                Text(
+                                    tab.label, maxLines = 1, softWrap = false,
+                                    fontSize = size * minOf(1f, 1.15f / LocalDensity.current.fontScale),
+                                )
+                            },
                         )
                     }
                 }
@@ -78,7 +89,6 @@ fun GymLogUi(vm: GymViewModel = viewModel()) = GymTheme {
             composable(Tab.WORKOUT.route) {
                 WorkoutScreen(
                     vm,
-                    onSettings = { nav.navigate("settings") },
                     onAddExercise = { nav.navigate("pick/workout/$it") },
                     onEditRoutine = { nav.navigate("routine/$it") },
                     onOpenExercise = { nav.navigate("exercise/$it") },
@@ -90,7 +100,8 @@ fun GymLogUi(vm: GymViewModel = viewModel()) = GymTheme {
                 ExercisesScreen(vm, title = "Exercises", onSelect = { nav.navigate("exercise/${it.id}") })
             }
             composable(Tab.HISTORY.route) { HistoryScreen(vm, onOpen = { nav.navigate("log/$it") }, onOpenProgress = { nav.navigate("progress/$it") }) }
-            composable(Tab.HEALTH.route) { HealthScreen(vm, onSettings = { nav.navigate("settings") }) }
+            composable(Tab.HEALTH.route) { HealthScreen(vm, onProfile = { nav.openTab(Tab.PROFILE.route) }) }
+            composable(Tab.PROFILE.route) { ProfileScreen(vm) }
 
             composable("pick/workout/{id}", longId) { stack ->
                 val id = stack.arguments!!.getLong("id")
@@ -139,7 +150,6 @@ fun GymLogUi(vm: GymViewModel = viewModel()) = GymTheme {
                     back()
                 })
             }
-            composable("settings") { SettingsScreen(vm, back) }
         }
     } }
 }

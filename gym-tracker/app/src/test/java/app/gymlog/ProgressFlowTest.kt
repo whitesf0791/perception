@@ -108,6 +108,10 @@ open class ProgressFlowTest {
         rule.onNodeWithText("Estimated max").performClick()
         waitText("Estimated max by workout, lb")
         shot("exercise-max")
+        rule.onNode(hasContentDescription("Back")).performClick()
+        rule.onNodeWithText("Profile").performClick()
+        waitText("About you")
+        shot("profile")
     }
 }
 

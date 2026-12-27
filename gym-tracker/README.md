@@ -11,7 +11,7 @@ Native Android workout tracker (Kotlin, Jetpack Compose, Material 3). Requires A
   animate, three short steps and the most common mistake. Includes search, equipment filters, favorites and your own additions.
 - **History**: every finished workout, with edit, repeat and save-as-routine; personal bests are marked.
 - **Progress**: sets per week by muscle, and for each exercise a chart, personal bests and every logged workout.
-- **Backup**: export everything to a JSON file and import it on any phone (Settings). Importing only adds what is missing.
+- **Backup**: export everything to a JSON file and import it on any phone (Profile tab). Importing only adds what is missing.
 - **Health**: preventive-care guidance for your age and sex assigned at birth.
 
 Workouts are stored on the phone. The only network request is the Health tab's, which sends age and sex to health.gov.

@@ -22,7 +22,6 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -64,7 +63,6 @@ import app.gymlog.data.programsFor
 @Composable
 fun WorkoutScreen(
     vm: GymViewModel,
-    onSettings: () -> Unit,
     onAddExercise: (Long) -> Unit,
     onEditRoutine: (Long) -> Unit,
     onOpenExercise: (String) -> Unit,
@@ -77,13 +75,13 @@ fun WorkoutScreen(
     when {
         active == null -> Scaffold(topBar = { GymTopBar("Workout") }) { it.hashCode() }
         workout != null -> ActiveWorkout(vm, workout, profile.unit, { onAddExercise(workout.workout.id) }, onOpenExercise)
-        else -> StartWorkout(vm, profile, onSettings, onEditRoutine, onOpenProgram, onBuild)
+        else -> StartWorkout(vm, profile, onEditRoutine, onOpenProgram, onBuild)
     }
 }
 
 @Composable
 private fun StartWorkout(
-    vm: GymViewModel, profile: Profile, onSettings: () -> Unit,
+    vm: GymViewModel, profile: Profile,
     onEditRoutine: (Long) -> Unit, onOpenProgram: (String) -> Unit, onBuild: () -> Unit,
 ) {
     val exercises by vm.exercises.collectAsStateWithLifecycle()
@@ -92,9 +90,7 @@ private fun StartWorkout(
 
     Scaffold(
         topBar = {
-            GymTopBar(if (profile.name.isBlank()) "Workout" else "Ready, ${profile.name}") {
-                IconButton(onSettings) { Icon(Icons.Default.Settings, "Settings") }
-            }
+            GymTopBar(if (profile.name.isBlank()) "Workout" else "Ready, ${profile.name}")
         },
     ) { padding ->
         LazyColumn(
