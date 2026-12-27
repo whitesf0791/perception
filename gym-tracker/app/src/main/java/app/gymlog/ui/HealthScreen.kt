@@ -56,9 +56,12 @@ import app.gymlog.data.BlockKind
 import app.gymlog.data.HealthCard
 import app.gymlog.data.HealthTopic
 import app.gymlog.data.MuscleGroup
+import app.gymlog.data.Sex
 import app.gymlog.data.TextBlock
 import app.gymlog.data.healthCards
 import java.time.LocalDate
+
+private val Sex.healthTitle get() = if (this == Sex.FEMALE) "Women's health" else "Men's health"
 
 @Composable
 fun HealthScreen(vm: GymViewModel, onSettings: () -> Unit) {
@@ -66,20 +69,21 @@ fun HealthScreen(vm: GymViewModel, onSettings: () -> Unit) {
     val state by vm.health.collectAsStateWithLifecycle()
     var openId by rememberSaveable { mutableStateOf<String?>(null) }
     val birthYear = profile.birthYear
-    LaunchedEffect(birthYear) { if (birthYear != null) vm.loadHealth(birthYear) }
+    val sex = profile.sex
+    LaunchedEffect(birthYear, sex) { if (birthYear != null && sex != null) vm.loadHealth(birthYear, sex) }
 
     val open = (state as? HealthState.Ready)?.topics?.find { it.id == openId }
-    if (open != null && birthYear != null) {
+    if (open != null && birthYear != null && sex != null) {
         BackHandler { openId = null }
-        TopicDetail(open) { openId = null }
+        TopicDetail(open, sex.healthTitle) { openId = null }
         return
     }
 
     Scaffold(
         topBar = {
-            GymTopBar("Men's health") {
-                if (birthYear != null) {
-                    IconButton({ vm.loadHealth(birthYear, force = true) }) { Icon(Icons.Default.Refresh, "Refresh") }
+            GymTopBar(sex?.healthTitle ?: "Health") {
+                if (birthYear != null && sex != null) {
+                    IconButton({ vm.loadHealth(birthYear, sex, force = true) }) { Icon(Icons.Default.Refresh, "Refresh") }
                 }
             }
         },
@@ -87,12 +91,12 @@ fun HealthScreen(vm: GymViewModel, onSettings: () -> Unit) {
         Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
             val s = state
             when {
-                birthYear == null -> Prompt("Set your birth year to see guidance for your age.", "Open settings", onSettings)
+                birthYear == null || sex == null -> Prompt("Set your birth year and sex assigned at birth to see guidance for you.", "Open settings", onSettings)
                 s is HealthState.Loading -> CircularProgressIndicator()
                 s is HealthState.Failed -> Prompt("Could not load guidance.\n${s.message}", "Try again") {
-                    vm.loadHealth(birthYear, force = true)
+                    vm.loadHealth(birthYear, sex, force = true)
                 }
-                s is HealthState.Ready -> TopicList(s.topics, LocalDate.now().year - birthYear) { openId = it.id }
+                s is HealthState.Ready -> TopicList(s.topics, LocalDate.now().year - birthYear, sex) { openId = it.id }
             }
         }
     }
@@ -115,14 +119,14 @@ private fun categoryOf(name: String) = when (name) {
     "Screenings/visits/vaccines" -> Category("Checkups and vaccines", MuscleGroup.CORE)
     "Concerned about" -> Category("If you're concerned about", MuscleGroup.ARMS)
     "At risk for" -> Category("If you're at risk for", MuscleGroup.SHOULDERS)
-    "Sexual health, male" -> Category("Sexual health", MuscleGroup.NECK)
+    "Sexual health, male", "Sexual health, female" -> Category("Sexual health", MuscleGroup.NECK)
     else -> Category(name.ifEmpty { "More" }, MuscleGroup.BACK)
 }
 
 private val Category.color @Composable get() = palette.color
 
 @Composable
-private fun TopicList(topics: List<HealthTopic>, age: Int, onOpen: (HealthTopic) -> Unit) = LazyColumn(
+private fun TopicList(topics: List<HealthTopic>, age: Int, sex: Sex, onOpen: (HealthTopic) -> Unit) = LazyColumn(
     Modifier.fillMaxSize(),
     contentPadding = PaddingValues(16.dp),
     verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -135,7 +139,7 @@ private fun TopicList(topics: List<HealthTopic>, age: Int, onOpen: (HealthTopic)
         ) {
             Column(Modifier.weight(1f)) {
                 Text("Staying healthy at $age", style = MaterialTheme.typography.headlineSmall, color = Color.White)
-                Text("${topics.size} topics recommended for men your age", color = Color.White)
+                Text("${topics.size} topics recommended for ${sex.people} your age", color = Color.White)
             }
             Icon(healthIcon("heart"), null, Modifier.size(48.dp), tint = Color.White)
         }
@@ -186,14 +190,14 @@ private fun IconTile(title: String, color: Color) = Box(
 ) { Icon(healthIcon(title), null, Modifier.size(28.dp), tint = color) }
 
 @Composable
-private fun TopicDetail(topic: HealthTopic, onBack: () -> Unit) {
+private fun TopicDetail(topic: HealthTopic, screenTitle: String, onBack: () -> Unit) {
     val uri = LocalUriHandler.current
     val category = categoryOf(topic.category)
     val color = category.color
     val cards = remember(topic) { healthCards(topic) }
     var expanded by rememberSaveable(topic.id) { mutableStateOf(setOf(0)) }
 
-    Scaffold(topBar = { GymTopBar("Men's health", onBack) }) { padding ->
+    Scaffold(topBar = { GymTopBar(screenTitle, onBack) }) { padding ->
         LazyColumn(
             Modifier.fillMaxSize().padding(padding),
             contentPadding = PaddingValues(16.dp),

@@ -18,6 +18,7 @@ import androidx.test.core.app.ApplicationProvider
 import app.gymlog.data.ARM
 import app.gymlog.data.LEG
 import app.gymlog.data.Movement
+import app.gymlog.data.Sex
 import app.gymlog.data.allMuscles
 import app.gymlog.data.bodyRegions
 import app.gymlog.data.illustrations
@@ -74,9 +75,14 @@ class ArtTest {
     }
 
     @Test fun `every muscle appears on the body map`() {
-        val art = loadBodyArt(context)
-        val regions = art.front.keys + art.back.keys
-        assertTrue(allMuscles.filter { m -> bodyRegions(m).none { it in regions } }.isEmpty())
+        Sex.entries.forEach { sex ->
+            val art = loadBodyArt(context, sex)
+            val regions = art.front.keys + art.back.keys
+            assertEquals(sex.name, emptyList<String>(), allMuscles.filter { m -> bodyRegions(m).none { it in regions } })
+            (art.front.values + art.back.values).map { it.getBounds() }.forEach {
+                assertTrue("$sex $it", it.left >= -1 && it.right <= 725 && it.top >= -1 && it.bottom <= 1449)
+            }
+        }
     }
 
     @Test fun `render all diagrams`() {

@@ -48,6 +48,7 @@ import app.gymlog.data.MuscleGroup
 import app.gymlog.data.PlanItem
 import app.gymlog.data.PlanRequest
 import app.gymlog.data.Profile
+import app.gymlog.data.Sex
 import app.gymlog.data.Target
 import app.gymlog.data.WeightUnit
 import app.gymlog.data.restSeconds
@@ -77,6 +78,13 @@ fun BodyFields(profile: Profile, onSave: (Profile) -> Unit) {
     val heightTyped = if (metric) cm.length >= 3 else feet.isNotEmpty()
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column {
+            Choice("Sex assigned at birth", Sex.entries, { it.label }, { it == profile.sex }) { onSave(profile.copy(sex = it)) }
+            Text(
+                "Sets suggested weights, health guidance and the body map.",
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
         // The labels are only units, because longer ones get cut off with large text.
         Text("Height and weight", style = MaterialTheme.typography.titleMedium)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -162,6 +170,7 @@ fun BuilderScreen(vm: GymViewModel, onBack: () -> Unit, onBuilt: () -> Unit) {
 
             val needed = listOfNotNull(
                 "height".takeIf { height == null }, "weight".takeIf { weight == null },
+                "sex assigned at birth".takeIf { profile.sex == null },
                 "at least one muscle group".takeIf { groups.isEmpty() },
             )
             if (needed.isNotEmpty()) {
@@ -172,7 +181,7 @@ fun BuilderScreen(vm: GymViewModel, onBack: () -> Unit, onBuilt: () -> Unit) {
                     vm.generate(
                         PlanRequest(
                             height!!, weight!!, profile.birthYear?.let { LocalDate.now().year - it },
-                            profile.experience, goal, groups, gear, minutes, profile.unit,
+                            profile.experience, goal, groups, gear, minutes, profile.unit, profile.sex!!,
                         ),
                     )
                     onBuilt()

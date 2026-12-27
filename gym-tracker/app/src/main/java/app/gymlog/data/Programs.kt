@@ -12,7 +12,11 @@ data class Program(
     val about: String,
     val colors: Pair<Long, Long>,
     val items: List<ProgramItem>,
+    /** Listed first for this sex. Every routine suits, and is shown to, everyone. */
+    val focus: Sex? = null,
 )
+
+fun programsFor(sex: Sex?) = programs.sortedByDescending { it.focus != null && it.focus == sex }
 
 private infix fun String.x(plan: Pair<Int, Int>) = ProgramItem(this, plan.first, plan.second)
 
@@ -85,5 +89,45 @@ val programs = listOf(
         "A short add-on after any session.",
         0xFF0E7490 to 0xFF15803D,
         listOf("Plank" x (3 to 40), "Crunches" x (3 to 15), "Hanging_Leg_Raise" x (3 to 8)),
+    ),
+    Program(
+        "strong-start", "Strong Start", "Beginner", 45,
+        "A balanced full-body session. Do it two or three days a week, with a rest day between.",
+        0xFF6D28D9 to 0xFF0E7490,
+        listOf(
+            "Goblet_Squat" x (3 to 10), "Wide-Grip_Lat_Pulldown" x (3 to 10), "Butt_Lift_Bridge" x (3 to 15),
+            "Dumbbell_Bench_Press" x (3 to 10), "Plank" x (3 to 25),
+        ),
+        Sex.FEMALE,
+    ),
+    Program(
+        "glutes-legs", "Glutes and Legs", "Beginner", 50,
+        "Lower body with dumbbells. Add weight once every set reaches its target reps.",
+        0xFF0F766E to 0xFF15803D,
+        listOf(
+            "Goblet_Squat" x (3 to 12), "Stiff-Legged_Dumbbell_Deadlift" x (3 to 10), "Dumbbell_Lunges" x (3 to 10),
+            "Butt_Lift_Bridge" x (3 to 15), "Standing_Dumbbell_Calf_Raise" x (3 to 15),
+        ),
+        Sex.FEMALE,
+    ),
+    Program(
+        "upper-basics", "Upper Body Basics", "Beginner", 45,
+        "Back, chest, shoulders and arms. Pair with Glutes and Legs.",
+        0xFF1D4ED8 to 0xFF0F766E,
+        listOf(
+            "Wide-Grip_Lat_Pulldown" x (3 to 10), "Dumbbell_Bench_Press" x (3 to 10), "Seated_Cable_Rows" x (3 to 10),
+            "Standing_Dumbbell_Press" x (3 to 10), "Triceps_Pushdown" x (2 to 12),
+        ),
+        Sex.FEMALE,
+    ),
+    Program(
+        "strong-lower", "Lower Body Strength", "Intermediate", 60,
+        "Heavier barbell work for hips and legs. Rest two to three minutes between the first three exercises' sets.",
+        0xFFB45309 to 0xFF9D174D,
+        listOf(
+            "Barbell_Squat" x (4 to 6), "Barbell_Hip_Thrust" x (4 to 8), "Romanian_Deadlift" x (3 to 8),
+            "Leg_Press" x (3 to 12), "Lying_Leg_Curls" x (3 to 12),
+        ),
+        Sex.FEMALE,
     ),
 )

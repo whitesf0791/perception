@@ -8,7 +8,7 @@ import kotlin.math.roundToInt
  * Builds one complete workout from body measurements, experience, goal, equipment and time.
  *
  * Suggested weights are starting estimates. Each exercise has a rough one-rep max for a new
- * lifter as a fraction of bodyweight; that is scaled by experience and age, converted to the
+ * male lifter as a fraction of bodyweight; that is scaled by sex, experience and age, converted to the
  * target reps, then cut by 10% to leave a margin. Once an exercise has been logged, the log
  * replaces the estimate.
  */
@@ -147,6 +147,7 @@ data class PlanRequest(
     val gear: Set<Gear>,
     val minutes: Int,
     val unit: WeightUnit,
+    val sex: Sex,
 )
 
 data class PlanItem(
@@ -193,6 +194,20 @@ fun strengthWeight(heightCm: Double, weightKg: Double): Double {
     return if (weightKg <= reference) weightKg else reference + 0.4 * (weightKg - reference)
 }
 
+/**
+ * Women average about 52% of men's upper-body and 66% of men's lower-body strength (Miller et al., 1993,
+ * PubMed 8477683). Per kilogram of bodyweight the gap is smaller, since the average woman weighs less.
+ */
+private fun sexFactor(sex: Sex, group: MuscleGroup) = when {
+    sex == Sex.MALE -> 1.0
+    group == MuscleGroup.LEGS -> 0.75
+    else -> 0.6
+}
+
+/** Bodyweight exercises limited by upper-body strength. */
+private val upperBodySlots =
+    setOf(Slot.PRESS, Slot.INCLINE, Slot.DIP, Slot.VERTICAL_PULL, Slot.TRICEPS, Slot.TRICEPS_2)
+
 private fun ageFactor(age: Int?) = when {
     age == null -> 1.0
     age < 18 || age >= 65 -> 0.8
@@ -228,16 +243,20 @@ private fun nextWeight(kind: LoadKind, last: List<LoggedSet>, reps: Int, unit: W
 
 private fun PlanRequest.item(option: Option, slot: Slot, group: MuscleGroup, sets: Int, last: List<LoggedSet>): PlanItem? {
     if (!gear.containsAll(option.gear) || experience < option.min) return null
+    val upperBody = option.kind == LoadKind.BODY && slot in upperBodySlots
+    // Pull-ups and dips lift the whole body, so they wait for more strength where the average is lower.
+    if (sex == Sex.FEMALE && upperBody && Gear.BARS in option.gear && experience < Experience.EXPERIENCED) return null
     fun item(reps: Int, weightKg: Double, fromHistory: Boolean) =
         PlanItem(option.id, slot, group, option.kind, sets, reps, weightKg, fromHistory)
 
     if (option.kind == LoadKind.BODY) {
         val added = last.maxOfOrNull { it.weightKg } ?: 0.0
-        return item(option.body[experience.ordinal], added, added > 0)
+        val reps = option.body[experience.ordinal] * if (upperBody) sexFactor(sex, group) else 1.0
+        return item(reps.roundToInt(), added, added > 0)
     }
     val reps = if (slot.compound) goal.compoundReps else goal.isolationReps
     if (last.any { it.weightKg > 0 }) return item(reps, nextWeight(option.kind, last, reps, unit), true)
-    val max = strengthWeight(heightCm, weightKg) * option.ratio * experience.strength * ageFactor(age)
+    val max = strengthWeight(heightCm, weightKg) * option.ratio * sexFactor(sex, group) * experience.strength * ageFactor(age)
     val target = weightFor(max, reps)
     val bar = if (unit == WeightUnit.KG) LoadKind.BAR.minKg else unit.toKg(LoadKind.BAR.minLb)
     // Someone who would struggle with an empty bar gets the dumbbell or machine version instead.

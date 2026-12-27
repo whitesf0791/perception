@@ -36,6 +36,7 @@ import java.io.File
 @Config(sdk = [35], qualifiers = "w411dp-h891dp-xhdpi")
 open class BuilderFlowTest {
     protected open val shots = "screenshots"
+    protected open val sex = "Male"
     @get:Rule val rule = createAndroidComposeRule<MainActivity>()
 
     private fun waitText(text: String) = rule.waitUntilAtLeastOneExists(hasText(text, substring = true), 15_000)
@@ -59,6 +60,7 @@ open class BuilderFlowTest {
         tap("Build me a workout")
         waitText("Still needed: height, weight")
         fun field(label: String) = rule.onNode(hasSetTextAction() and hasText(label))
+        tap(sex)
         field("Feet").performTextInput("5")
         field("Inches").performTextInput("11")
         field("Pounds").performTextInput("180")
@@ -113,9 +115,10 @@ open class BuilderFlowTest {
     }
 }
 
-/** The same walk on a small phone with text at 150%. */
+/** The same walk for a woman, on a small phone with text at 150%. */
 @Config(sdk = [35], qualifiers = "w360dp-h740dp-xhdpi")
 class BuilderFlowLargeTextTest : BuilderFlowTest() {
     override val shots = "large-text"
+    override val sex = "Female"
     init { org.robolectric.RuntimeEnvironment.setFontScale(1.5f) }
 }

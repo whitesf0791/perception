@@ -18,6 +18,7 @@ import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -46,8 +47,9 @@ fun GymLogUi(vm: GymViewModel = viewModel()) = GymTheme {
     val back: () -> Unit = { nav.popBackStack() }
 
     val context = LocalContext.current.applicationContext
-    val bodyArt by produceState<BodyArt?>(null) {
-        value = withContext(Dispatchers.Default) { loadBodyArt(context) }
+    val profile by vm.profile.collectAsStateWithLifecycle()
+    val bodyArt by produceState<BodyArt?>(null, profile.sex) {
+        value = withContext(Dispatchers.Default) { loadBodyArt(context, profile.sex) }
     }
 
     CompositionLocalProvider(LocalBodyArt provides bodyArt) { Scaffold(

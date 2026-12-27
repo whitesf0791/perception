@@ -17,6 +17,7 @@ import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import app.gymlog.data.Profile
 import app.gymlog.data.Routine
+import app.gymlog.data.Sex
 import app.gymlog.data.WeightUnit
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -53,9 +54,11 @@ class AppFlowTest {
 
     @Test fun `build a routine, log it, and review it`() {
         val app = rule.activity.application as GymLogApp
-        app.profiles.save(Profile("Sam", 1990, WeightUnit.LB))
+        app.profiles.save(Profile("Sam", 1990, WeightUnit.LB, sex = Sex.MALE))
         val json = javaClass.getResource("/myhealthfinder.json")!!.readText()
-        File(app.cacheDir, "health-male-${java.time.LocalDate.now().year - 1990}.json").writeText(json)
+        listOf("male", "female").forEach {
+            File(app.cacheDir, "health-$it-${java.time.LocalDate.now().year - 1990}.json").writeText(json)
+        }
 
         waitText("Ready, Sam")
         // Not typed into the dialog: at phone size Robolectric never goes idle with a text
@@ -164,6 +167,19 @@ class AppFlowTest {
         shot("settings")
         rule.onNodeWithContentDescription("Back").performClick()
         waitText("Ready, Alex")
-        assertEquals(Profile("Alex", 1990, WeightUnit.KG), app.profiles.profile.value)
+        assertEquals(Profile("Alex", 1990, WeightUnit.KG, sex = Sex.MALE), app.profiles.profile.value)
+
+        rule.onNodeWithContentDescription("Settings").performClick()
+        tap("Female")
+        shot("settings-female")
+        rule.onNodeWithContentDescription("Back").performClick()
+        waitText("Strong Start")
+        shot("home-female")
+        tap("Exercises")
+        rule.onNode(hasSetTextAction()).assertExists()
+        shot("browse-female")
+        tap("Health")
+        waitText("recommended for women your age")
+        shot("health-female")
     }
 }

@@ -59,7 +59,7 @@ import app.gymlog.data.WorkoutFull
 import app.gymlog.data.WorkoutItem
 import app.gymlog.data.illustrations
 import app.gymlog.data.isPair
-import app.gymlog.data.programs
+import app.gymlog.data.programsFor
 
 @Composable
 fun WorkoutScreen(
@@ -122,7 +122,7 @@ private fun StartWorkout(
             item {
                 Text("Ready-made", Modifier.padding(top = 12.dp, bottom = 12.dp), style = MaterialTheme.typography.titleLarge)
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    items(programs, key = { it.id }) {
+                    items(programsFor(profile.sex), key = { it.id }) {
                         ProgramCard(it, exercises.orEmpty(), Modifier.width(300.dp).clickable { onOpenProgram(it.id) })
                     }
                 }

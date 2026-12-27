@@ -13,6 +13,7 @@ import app.gymlog.data.PlanItem
 import app.gymlog.data.PlanRequest
 import app.gymlog.data.Profile
 import app.gymlog.data.SetEntry
+import app.gymlog.data.Sex
 import app.gymlog.data.WorkoutFull
 import app.gymlog.data.generatePlan
 import app.gymlog.data.readBackup
@@ -122,10 +123,13 @@ class GymViewModel(app: Application) : AndroidViewModel(app) {
         val (workouts, routines) = import(backup)
         val mine = profile.value
         saveProfile(
-            if (mine.name.isBlank() && mine.birthYear == null && mine.heightCm == null && mine.weightKg == null) backup.profile
+            if (mine.name.isBlank() && mine.birthYear == null && mine.heightCm == null && mine.weightKg == null) {
+                backup.profile.copy(sex = mine.sex ?: backup.profile.sex)
+            }
             else mine.copy(
                 name = mine.name.ifBlank { backup.profile.name }, birthYear = mine.birthYear ?: backup.profile.birthYear,
                 heightCm = mine.heightCm ?: backup.profile.heightCm, weightKg = mine.weightKg ?: backup.profile.weightKg,
+                sex = mine.sex ?: backup.profile.sex,
             ),
         )
         if (workouts + routines == 0) "Nothing new in that backup." else "Added workouts: $workouts, routines: $routines."
@@ -154,12 +158,12 @@ class GymViewModel(app: Application) : AndroidViewModel(app) {
 
     fun saveProfile(profile: Profile) = container.profiles.save(profile)
 
-    fun loadHealth(birthYear: Int, force: Boolean = false) {
+    fun loadHealth(birthYear: Int, sex: Sex, force: Boolean = false) {
         healthJob?.cancel()
         healthJob = viewModelScope.launch {
             _health.value = HealthState.Loading
             _health.value = try {
-                HealthState.Ready(container.health.topics(LocalDate.now().year - birthYear, force))
+                HealthState.Ready(container.health.topics(LocalDate.now().year - birthYear, sex, force))
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {

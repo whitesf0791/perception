@@ -15,6 +15,8 @@ import app.gymlog.data.Measure
 import app.gymlog.data.MuscleGroup
 import app.gymlog.data.Profile
 import app.gymlog.data.RestTimer
+import app.gymlog.data.ProfileStore
+import app.gymlog.data.Sex
 import app.gymlog.data.Target
 import app.gymlog.data.WeightUnit
 import app.gymlog.data.isPair
@@ -64,7 +66,7 @@ class SafetyTest {
     }
 
     @Test fun `a backup restores everything on another phone, and twice changes nothing`() = runBlocking {
-        val profile = Profile("Sam", 1990, WeightUnit.KG, 180.5, 82.25, Experience.entries.last())
+        val profile = Profile("Sam", 1990, WeightUnit.KG, 180.5, 82.25, Experience.entries.last(), Sex.FEMALE)
         val old = repo()
         old.logOne()
         old.addCustomExercise("Suitcase press", "chest", "dumbbell", Measure.REPS, pair = true)
@@ -97,6 +99,21 @@ class SafetyTest {
         val good = writeBackup(Backup(Profile("", null, WeightUnit.LB), emptyList(), emptyList(), emptyList(), emptyList()))
         readBackup(good)
         assertTrue("damaged" in reason(good.replace("\"LB\"", "\"STONE\"").replace("\"KG\"", "\"STONE\"")))
+    }
+
+    @Test fun `profiles and backups from before the sex setting stay male, new ones are asked`() {
+        assertNull(ProfileStore(context).profile.value.sex)
+        val prefs = context.getSharedPreferences("profile", Context.MODE_PRIVATE)
+        prefs.edit().putString("name", "").commit()
+        assertEquals(Sex.MALE, ProfileStore(context).profile.value.sex)
+        for (sex in listOf(Sex.FEMALE, null)) {
+            val store = ProfileStore(context)
+            store.save(store.profile.value.copy(sex = sex))
+            assertEquals(sex, ProfileStore(context).profile.value.sex)
+            val file = writeBackup(Backup(store.profile.value, emptyList(), emptyList(), emptyList(), emptyList()))
+            assertEquals(sex, readBackup(file).profile.sex)
+            assertEquals(Sex.MALE, readBackup(file.replace("\"sex\"", "\"other\"")).profile.sex)
+        }
     }
 
     @Test fun `a pair counts both weights`() = runBlocking {

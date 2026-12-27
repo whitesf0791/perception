@@ -33,6 +33,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Matrix
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.SolidColor
@@ -56,6 +57,7 @@ import app.gymlog.data.Pose
 import app.gymlog.data.Pt
 import app.gymlog.data.bodyRegions
 import app.gymlog.data.groupOf
+import app.gymlog.data.Sex
 import app.gymlog.data.illustrations
 import app.gymlog.data.joint
 import app.gymlog.data.pt
@@ -247,8 +249,9 @@ class BodyArt(val front: Map<String, Path>, val back: Map<String, Path>)
 
 val LocalBodyArt = staticCompositionLocalOf<BodyArt?> { null }
 
-fun loadBodyArt(context: Context): BodyArt {
-    val json = JSONObject(context.assets.open("body.json").bufferedReader().use { it.readText() })
+fun loadBodyArt(context: Context, sex: Sex?): BodyArt {
+    val female = sex == Sex.FEMALE
+    val json = JSONObject(context.assets.open(if (female) "body-female.json" else "body.json").bufferedReader().use { it.readText() })
     fun side(name: String, offsetX: Float) = json.getJSONObject(name).let { parts ->
         parts.keys().asSequence().associateWith { slug ->
             val paths = parts.getJSONArray(slug)
@@ -258,7 +261,22 @@ fun loadBodyArt(context: Context): BodyArt {
             }
         }
     }
+    if (female) return BodyArt(side("front", 0f).fitted(), side("back", 0f).fitted())
     return BodyArt(side("front", 0f), side("back", 724f))
+}
+
+/** Scales and centers an outline in the map's 724 x 1448 frame; the female ones are drawn at other offsets and sizes. */
+private fun Map<String, Path>.fitted() = apply {
+    val all = values.map { it.getBounds() }
+    val (left, right) = all.minOf { it.left } to all.maxOf { it.right }
+    val (top, bottom) = all.minOf { it.top } to all.maxOf { it.bottom }
+    val scale = minOf(1390 / (bottom - top), 700 / (right - left))
+    val matrix = Matrix().apply {
+        translate(362f, 724f)
+        scale(scale, scale)
+        translate(-(left + right) / 2, -(top + bottom) / 2)
+    }
+    values.forEach { it.transform(matrix) }
 }
 
 @Composable
@@ -310,11 +328,11 @@ fun healthIcon(title: String): ImageVector {
     fun about(vararg words: String) = words.any { title.contains(it, ignoreCase = true) }
     return when {
         about("blood pressure", "heart") -> PulseIcon
-        about("vaccin") -> ShieldIcon
-        about("hiv", "hepatitis", "syphilis", "diabetes") -> DropIcon
+        about("vaccin", "violence") -> ShieldIcon
+        about("hiv", "hepatitis", "syphilis", "diabetes", "chlamydia") -> DropIcon
         about("alcohol") -> GlassIcon
         about("anxiety", "depression") -> FaceIcon
-        about("drug") -> PillIcon
+        about("drug", "birth control", "folic") -> PillIcon
         about("skin") -> SunIcon
         about("weight") -> DumbbellIcon
         about("falling") -> BodyIcon

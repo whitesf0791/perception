@@ -2,8 +2,8 @@
 
 Native Android workout tracker (Kotlin, Jetpack Compose, Material 3). Requires Android 8.0 or later.
 
-- **Workout**: start empty, from one of 8 ready-made routines, or from your own; adjust weight, reps and sets; tick off sets as you go.
-- **Builder**: generates a full workout from height, weight, experience, goal, target muscles, equipment and time.
+- **Workout**: start empty, from one of 12 ready-made routines, or from your own; adjust weight, reps and sets; tick off sets as you go.
+- **Builder**: generates a full workout from sex assigned at birth, height, weight, experience, goal, target muscles, equipment and time.
   Suggested weights are estimates until an exercise has been logged, then follow your results. See `data/Generator.kt`.
 - **Follow along**: during a workout a bar shows the current set, logs it, and counts down the rest.
   The rest timer is also a notification and ends on time with the phone locked.
@@ -11,7 +11,7 @@ Native Android workout tracker (Kotlin, Jetpack Compose, Material 3). Requires A
   animate, three short steps and the most common mistake. Includes search, equipment filters, favorites and your own additions.
 - **History**: every finished workout, with edit, repeat and save-as-routine; per-exercise history and best set.
 - **Backup**: export everything to a JSON file and import it on any phone (Settings). Importing only adds what is missing.
-- **Health**: preventive-care guidance for men of your age.
+- **Health**: preventive-care guidance for your age and sex assigned at birth.
 
 Workouts are stored on the phone. The only network request is the Health tab's, which sends age and sex to health.gov.
 

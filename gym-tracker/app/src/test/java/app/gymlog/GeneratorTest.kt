@@ -8,6 +8,7 @@ import app.gymlog.data.LoggedSet
 import app.gymlog.data.Measure
 import app.gymlog.data.MuscleGroup
 import app.gymlog.data.PlanRequest
+import app.gymlog.data.Sex
 import app.gymlog.data.WeightUnit
 import app.gymlog.data.generatePlan
 import app.gymlog.data.generatorExerciseIds
@@ -23,7 +24,7 @@ import org.junit.Test
 
 class GeneratorTest {
     private val base = PlanRequest(
-        180.0, 80.0, 35, Experience.NEW, Goal.MUSCLE, trainableGroups.toSet(), Gear.entries.toSet(), 45, WeightUnit.KG,
+        180.0, 80.0, 35, Experience.NEW, Goal.MUSCLE, trainableGroups.toSet(), Gear.entries.toSet(), 45, WeightUnit.KG, Sex.MALE,
     )
     private val bench = "Barbell_Bench_Press_-_Medium_Grip"
 
@@ -34,8 +35,8 @@ class GeneratorTest {
     @Test fun `every combination gives a usable workout`() {
         val bad = mutableListOf<String>()
         for (experience in Experience.entries) for (goal in Goal.entries) for (gear in subsets(Gear.entries))
-            for (groups in subsets(trainableGroups).filter { it.isNotEmpty() }) for (minutes in listOf(30, 60)) for (version in 0..1) {
-                val r = base.copy(experience = experience, goal = goal, gear = gear, groups = groups, minutes = minutes)
+            for (groups in subsets(trainableGroups).filter { it.isNotEmpty() }) for (minutes in listOf(30, 60)) for (version in 0..1) for (sex in Sex.entries) {
+                val r = base.copy(experience = experience, goal = goal, gear = gear, groups = groups, minutes = minutes, sex = sex, weightKg = if (sex == Sex.MALE) 80.0 else 62.0)
                 val plan = generatePlan(r, emptyMap(), version)
                 val ids = plan.items.map { it.exerciseId }
                 val problem = when {
@@ -84,6 +85,26 @@ class GeneratorTest {
         assertEquals(0.0, pounds % 5, 0.001)
     }
 
+    @Test fun `women start lighter, most of all in the upper body, and keep what they have logged`() {
+        val gear = setOf(Gear.MACHINES)
+        fun plan(sex: Sex, group: MuscleGroup, history: Map<String, List<LoggedSet>> = emptyMap()) =
+            generatePlan(base.copy(sex = sex, groups = setOf(group), gear = gear, weightKg = 100.0, heightCm = 200.0), history).items
+        fun kg(sex: Sex, group: MuscleGroup) = plan(sex, group).first { it.weightKg > 0 }.weightKg
+        // Machines go up in 5 kg steps and round down, so each result can be up to one step off the exact factor.
+        assertEquals(kg(Sex.MALE, MuscleGroup.LEGS) * 0.75, kg(Sex.FEMALE, MuscleGroup.LEGS), 5.0)
+        assertEquals(kg(Sex.MALE, MuscleGroup.BACK) * 0.6, kg(Sex.FEMALE, MuscleGroup.BACK), 5.0)
+
+        val id = plan(Sex.FEMALE, MuscleGroup.BACK)[0].exerciseId
+        val log = mapOf(id to listOf(LoggedSet(1, 0, Measure.REPS, 10, 50.0)))
+        assertEquals(plan(Sex.MALE, MuscleGroup.BACK, log)[0].weightKg, plan(Sex.FEMALE, MuscleGroup.BACK, log)[0].weightKg, 0.0)
+
+        fun bars(e: Experience) = generatePlan(
+            base.copy(sex = Sex.FEMALE, experience = e, gear = setOf(Gear.BARS), groups = setOf(MuscleGroup.BACK)), emptyMap(),
+        ).items.any { it.exerciseId == "Pullups" }
+        assertFalse(bars(Experience.SOME))
+        assertTrue(bars(Experience.EXPERIENCED))
+    }
+
     @Test fun `extra body mass above the reference counts less`() {
         assertEquals(80.0, strengthWeight(180.0, 80.0), 0.0)
         assertEquals(81.0 + 0.4 * 39, strengthWeight(180.0, 120.0), 0.001)
@@ -116,6 +137,8 @@ class GeneratorTest {
         val samples = listOf(
             base, base.copy(unit = WeightUnit.LB, weightKg = 95.0, experience = Experience.SOME),
             base.copy(gear = emptySet()), base.copy(experience = Experience.EXPERIENCED, goal = Goal.STRENGTH, minutes = 60),
+            base.copy(sex = Sex.FEMALE, heightCm = 165.0, weightKg = 65.0),
+            base.copy(sex = Sex.FEMALE, heightCm = 165.0, weightKg = 65.0, unit = WeightUnit.LB, experience = Experience.SOME, minutes = 60),
             base.copy(groups = setOf(MuscleGroup.ARMS), minutes = 60), base.copy(minutes = 30),
         )
         samples.forEach { r ->

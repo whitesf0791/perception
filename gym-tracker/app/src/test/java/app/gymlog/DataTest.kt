@@ -9,6 +9,7 @@ import app.gymlog.data.HealthRepository
 import app.gymlog.data.Measure
 import app.gymlog.data.MuscleGroup
 import app.gymlog.data.Routine
+import app.gymlog.data.Sex
 import app.gymlog.data.WeightUnit
 import app.gymlog.data.allMuscles
 import app.gymlog.data.parseWeight
@@ -161,22 +162,26 @@ class DataTest {
         listOf(".", "-5", "NaN", "1e9").forEach { assertNull(it, parseWeight(it)) }
     }
 
-    @Test fun `health guidance is requested for men, cached, and available offline`() = runBlocking {
+    @Test fun `health guidance is requested for the right sex, cached, and available offline`() = runBlocking {
         val json = javaClass.getResource("/myhealthfinder.json")!!.readText()
         val dir = Files.createTempDirectory("health").toFile()
         val urls = mutableListOf<String>()
         var online = true
         val health = HealthRepository(dir) { urls += it; if (online) json else throw IOException("offline") }
 
-        val topics = health.topics(35, force = false)
+        val topics = health.topics(35, Sex.MALE, force = false)
         assertTrue(urls.single().endsWith("?age=35&sex=male"))
         assertEquals("Blood pressure screening", topics[0].title)
         assertFalse(topics.flatMap { it.sections }.any { it.title == "null" })
-        assertEquals(topics, health.topics(35, force = false))
+        assertEquals(topics, health.topics(35, Sex.MALE, force = false))
         assertEquals(1, urls.size)
         online = false
-        assertEquals(topics, health.topics(35, force = true))
+        assertEquals(topics, health.topics(35, Sex.MALE, force = true))
         File(dir, "health-male-35.json").delete()
-        assertTrue(runCatching { health.topics(35, force = false) }.isFailure)
+        assertTrue(runCatching { health.topics(35, Sex.MALE, force = false) }.isFailure)
+        online = true
+        health.topics(35, Sex.FEMALE, force = false)
+        assertTrue(urls.last().endsWith("?age=35&sex=female"))
+        assertTrue(File(dir, "health-female-35.json").exists())
     }
 }

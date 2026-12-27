@@ -20,20 +20,20 @@ data class HealthTopic(
 )
 
 /**
- * Preventive-health guidance for men of a given age, from the MyHealthfinder API
+ * Preventive-health guidance for an age and sex, from the MyHealthfinder API
  * (U.S. Department of Health and Human Services). Free, no key.
  * Responses are cached for a week, and an older copy is used when offline.
  */
 class HealthRepository(private val dir: File, private val fetch: (String) -> String = ::httpGet) {
 
-    suspend fun topics(age: Int, force: Boolean): List<HealthTopic> = withContext(Dispatchers.IO) {
-        val cache = File(dir, "health-male-$age.json")
+    suspend fun topics(age: Int, sex: Sex, force: Boolean): List<HealthTopic> = withContext(Dispatchers.IO) {
+        val cache = File(dir, "health-${sex.query}-$age.json")
         val fresh = System.currentTimeMillis() - cache.lastModified() < WEEK_MS
         if (cache.exists() && fresh && !force) {
             runCatching { parseHealthTopics(cache.readText()) }.onSuccess { return@withContext it }
         }
         try {
-            val json = fetch("$ENDPOINT?age=$age&sex=male")
+            val json = fetch("$ENDPOINT?age=$age&sex=${sex.query}")
             parseHealthTopics(json).also { cache.writeText(json) }
         } catch (e: Exception) {
             if (!cache.exists()) throw e

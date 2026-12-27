@@ -34,6 +34,7 @@ fun writeBackup(backup: Backup): String = JSONObject()
         "profile",
         JSONObject().put("name", backup.profile.name).put("unit", backup.profile.unit.name)
             .put("experience", backup.profile.experience.name)
+            .put("sex", backup.profile.sex?.name.orEmpty())
             .putOpt("birthYear", backup.profile.birthYear)
             .putOpt("heightCm", backup.profile.heightCm).putOpt("weightKg", backup.profile.weightKg),
     )
@@ -88,6 +89,8 @@ fun readBackup(text: String): Backup {
                 heightCm = if (profile.has("heightCm")) profile.getDouble("heightCm") else null,
                 weightKg = if (profile.has("weightKg")) profile.getDouble("weightKg") else null,
                 experience = Experience.valueOf(profile.getString("experience")),
+                // Files from before 1.4 have no entry, and that version assumed male.
+                sex = if (profile.has("sex")) profile.getString("sex").ifEmpty { null }?.let(Sex::valueOf) else Sex.MALE,
             ),
             favorites = root.getJSONArray("favorites").let { a -> List(a.length()) { a.getString(it) } },
             customExercises = root.objects("customExercises").map {
