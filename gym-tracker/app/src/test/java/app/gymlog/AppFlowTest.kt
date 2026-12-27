@@ -135,6 +135,11 @@ class AppFlowTest {
         tap("Blood pressure screening")
         waitText("Nearly half of all adults")
         shot("health-topic")
+        val page = rule.onNode(hasScrollToNodeAction())
+        page.performScrollToNode(hasText("How Blood Pressure Is Measured"))
+        tap("How Blood Pressure Is Measured")
+        page.performScrollToNode(hasText("What do blood pressure numbers mean?"))
+        shot("health-section")
 
         rule.onNodeWithContentDescription("Back").performClick()
         tap("Workout")

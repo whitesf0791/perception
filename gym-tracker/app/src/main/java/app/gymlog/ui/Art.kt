@@ -296,6 +296,32 @@ private val BandIcon = icon("band", "M12 4a10 8 0 1 0 .01 0z M12 7a7 5 0 1 1 -.0
 private val BallIcon = icon("ball", "M12 2a10 10 0 1 0 .01 0z M4.500 11h15v2h-15z")
 private val RollerIcon = icon("roller", "M5 8h14a4 4 0 0 1 0 8H5a4 4 0 0 1 0 -8z M5 10.500a1.500 1.500 0 1 0 .01 0z")
 
+private val PulseIcon = icon("pulse", "M12 21C5 15 2 12 2 8a5 5 0 0 1 10 -2a5 5 0 0 1 10 2c0 4 -3 7 -10 13z M4.500 10.500v1.600h4l1.500 -3l2.500 5.500l2 -4h5v-1.600h-6l-1 2l-2.500 -5.500l-2.500 5z")
+private val ShieldIcon = icon("shield", "M12 2l8 3v6c0 5 -3.500 9 -8 11c-4.500 -2 -8 -6 -8 -11V5z M11 7v4H7v2h4v4h2v-4h4v-2h-4V7z")
+private val DropIcon = icon("drop", "M12 2c4 5.500 6.500 8.500 6.500 12.500a6.500 6.500 0 0 1 -13 0C5.500 10.500 8 7.500 12 2z")
+private val ClipboardIcon = icon("clipboard", "M9 2h6v2h4v18H5V4h4z M8 9v2h8V9z M8 13v2h8v-2z M8 17v2h5v-2z")
+private val GlassIcon = icon("glass", "M4 3h16l-7 9v7h4v2H7v-2h4v-7z")
+private val FaceIcon = icon("face", "M12 2a10 10 0 1 0 .01 0z M8 8a1.500 1.500 0 1 0 .01 0z M16 8a1.500 1.500 0 1 0 .01 0z M7.500 14.500h9v2h-9z")
+private val PillIcon = icon("pill", "M8 7h8a5 5 0 0 1 0 10H8a5 5 0 0 1 0 -10z M12.500 9v6H16a3 3 0 0 0 0 -6z")
+private val SunIcon = icon("sun", "M12 7a5 5 0 1 0 .01 0z M11 1h2v4h-2z M11 19h2v4h-2z M1 11h4v2H1z M19 11h4v2h-4z M4 5.400L5.400 4l2.800 2.800l-1.400 1.400z M15.800 17.200l1.400 -1.400L20 18.600L18.600 20z M4 18.600l2.800 -2.800l1.400 1.400L5.400 20z M15.800 6.800L18.600 4L20 5.400l-2.800 2.800z")
+
+/** Picks a picture from the topic's title, with a clipboard for anything unrecognized. */
+fun healthIcon(title: String): ImageVector {
+    fun about(vararg words: String) = words.any { title.contains(it, ignoreCase = true) }
+    return when {
+        about("blood pressure", "heart") -> PulseIcon
+        about("vaccin") -> ShieldIcon
+        about("hiv", "hepatitis", "syphilis", "diabetes") -> DropIcon
+        about("alcohol") -> GlassIcon
+        about("anxiety", "depression") -> FaceIcon
+        about("drug") -> PillIcon
+        about("skin") -> SunIcon
+        about("weight") -> DumbbellIcon
+        about("falling") -> BodyIcon
+        else -> ClipboardIcon
+    }
+}
+
 fun equipmentIcon(equipment: String) = when (equipment) {
     "barbell", "e-z curl bar" -> BarbellIcon
     "dumbbell" -> DumbbellIcon
