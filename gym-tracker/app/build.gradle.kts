@@ -13,8 +13,8 @@ android {
         applicationId = "app.gymlog"
         minSdk = 26
         targetSdk = 36
-        versionCode = 4
-        versionName = "1.2.1"
+        versionCode = 5
+        versionName = "1.3.0"
     }
 
     signingConfigs {
@@ -36,7 +36,7 @@ android {
     testOptions {
         unitTests.isIncludeAndroidResources = true
         // Each flow test starts the whole app, which expects a process of its own.
-        unitTests.all { it.setForkEvery(1); it.maxParallelForks = 2 }
+        unitTests.all { it.setForkEvery(1); it.maxParallelForks = 3 }
     }
 }
 

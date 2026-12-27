@@ -3,7 +3,6 @@ package app.gymlog.ui
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -56,6 +55,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.gymlog.data.BlockKind
 import app.gymlog.data.HealthCard
 import app.gymlog.data.HealthTopic
+import app.gymlog.data.MuscleGroup
 import app.gymlog.data.TextBlock
 import app.gymlog.data.healthCards
 import java.time.LocalDate
@@ -108,18 +108,18 @@ private fun Prompt(text: String, action: String, onClick: () -> Unit) = Column(
     Button(onClick) { Text(action) }
 }
 
-/** How a category from the source is presented. Unknown ones keep their own name. */
-private class Category(val title: String, val light: Long, val dark: Long)
+/** How a category from the source is presented, borrowing a muscle group's color. Unknown ones keep their own name. */
+private class Category(val title: String, val palette: MuscleGroup)
 
 private fun categoryOf(name: String) = when (name) {
-    "Screenings/visits/vaccines" -> Category("Checkups and vaccines", 0xFF0E7F8C, 0xFF4FD5E0)
-    "Concerned about" -> Category("If you're concerned about", 0xFF7C3AED, 0xFFBC9BFF)
-    "At risk for" -> Category("If you're at risk for", 0xFFC2570C, 0xFFFFA45C)
-    "Sexual health, male" -> Category("Sexual health", 0xFFBE2F85, 0xFFFF8CCB)
-    else -> Category(name.ifEmpty { "More" }, 0xFF2563EB, 0xFF82AAFF)
+    "Screenings/visits/vaccines" -> Category("Checkups and vaccines", MuscleGroup.CORE)
+    "Concerned about" -> Category("If you're concerned about", MuscleGroup.ARMS)
+    "At risk for" -> Category("If you're at risk for", MuscleGroup.SHOULDERS)
+    "Sexual health, male" -> Category("Sexual health", MuscleGroup.NECK)
+    else -> Category(name.ifEmpty { "More" }, MuscleGroup.BACK)
 }
 
-private val Category.color @Composable get() = Color(if (isSystemInDarkTheme()) dark else light)
+private val Category.color @Composable get() = palette.color
 
 @Composable
 private fun TopicList(topics: List<HealthTopic>, age: Int, onOpen: (HealthTopic) -> Unit) = LazyColumn(

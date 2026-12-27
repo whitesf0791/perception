@@ -11,6 +11,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
@@ -69,7 +70,7 @@ private fun WorkoutFull.summary(unit: WeightUnit) = listOfNotNull(
 ).joinToString(" · ")
 
 @Composable
-fun WorkoutLogScreen(vm: GymViewModel, id: Long, onBack: () -> Unit, onGoToWorkout: () -> Unit) {
+fun WorkoutLogScreen(vm: GymViewModel, id: Long, onBack: () -> Unit, onEdit: () -> Unit, onGoToWorkout: () -> Unit) {
     val log by remember(id) { vm.dao.workout(id) }.collectAsStateWithLifecycle(null)
     val active by vm.active.collectAsStateWithLifecycle()
     val profile by vm.profile.collectAsStateWithLifecycle()
@@ -79,6 +80,7 @@ fun WorkoutLogScreen(vm: GymViewModel, id: Long, onBack: () -> Unit, onGoToWorko
     Scaffold(
         topBar = {
             GymTopBar(log?.workout?.name.orEmpty(), onBack) {
+                log?.let { IconButton({ vm.startDraft(it); onEdit() }) { Icon(Icons.Default.Edit, "Edit workout") } }
                 IconButton({ deleting = true }) { Icon(Icons.Default.Delete, "Delete workout") }
             }
         },

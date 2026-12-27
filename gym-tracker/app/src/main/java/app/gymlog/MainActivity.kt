@@ -12,4 +12,14 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent { GymLogUi() }
     }
+
+    override fun onStart() {
+        super.onStart()
+        (application as GymLogApp).rest.visible = true
+    }
+
+    override fun onStop() {
+        (application as GymLogApp).rest.visible = false
+        super.onStop()
+    }
 }

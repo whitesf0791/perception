@@ -13,6 +13,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -20,6 +23,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -33,6 +37,8 @@ import app.gymlog.data.LoggedSet
 import app.gymlog.data.Measure
 import app.gymlog.data.WeightUnit
 import app.gymlog.data.parseWeight
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -96,7 +102,9 @@ fun NameDialog(title: String, initial: String = "", onDismiss: () -> Unit, onSav
  * value back in on every keystroke would eat input such as a trailing decimal point.
  */
 @Composable
-fun WeightField(key: Any, weightKg: Double, unit: WeightUnit, modifier: Modifier, onChange: (Double) -> Unit) {
+fun WeightField(
+    key: Any, weightKg: Double, unit: WeightUnit, modifier: Modifier, pair: Boolean = false, onChange: (Double) -> Unit,
+) {
     var text by rememberSaveable(key, unit) {
         mutableStateOf(if (weightKg == 0.0) "" else unit.format(weightKg))
     }
@@ -105,7 +113,7 @@ fun WeightField(key: Any, weightKg: Double, unit: WeightUnit, modifier: Modifier
         value = text,
         onValueChange = { text = it; parseWeight(it)?.let { value -> onChange(unit.toKg(value)) } },
         modifier = modifier, singleLine = true, isError = !valid,
-        label = { Text(unit.label) }, placeholder = { Text("0") },
+        label = { Text(if (pair) "${unit.label} each" else unit.label, maxLines = 1) }, placeholder = { Text("0") },
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
     )
 }
@@ -123,6 +131,29 @@ fun CountField(key: Any, count: Int, measure: Measure, modifier: Modifier, onCha
         label = { Text(measure.label) }, placeholder = { Text("0") },
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
     )
+}
+
+@Composable
+fun PairNote() = Text(
+    "Enter the weight of one. Totals count both.",
+    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+)
+
+/** Shows "removed" messages with an Undo button. Pass [host] to the screen's Scaffold. */
+class Undo(val host: SnackbarHostState, private val scope: CoroutineScope) {
+    fun offer(message: String, onUndo: () -> Unit) {
+        host.currentSnackbarData?.dismiss()
+        scope.launch {
+            val result = host.showSnackbar(message, "Undo", duration = SnackbarDuration.Long)
+            if (result == SnackbarResult.ActionPerformed) onUndo()
+        }
+    }
+}
+
+@Composable
+fun rememberUndo(): Undo {
+    val scope = rememberCoroutineScope()
+    return remember { Undo(SnackbarHostState(), scope) }
 }
 
 fun String.titled() = replaceFirstChar(Char::uppercase)

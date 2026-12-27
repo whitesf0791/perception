@@ -22,11 +22,11 @@ class GymRepository(private val context: Context, private val db: GymDatabase) {
         dao.insertExercises(parseExercises(json))
     }
 
-    suspend fun addCustomExercise(name: String, muscle: String, equipment: String, measure: Measure) =
+    suspend fun addCustomExercise(name: String, muscle: String, equipment: String, measure: Measure, pair: Boolean = false) =
         dao.insertExercises(
             listOf(
                 Exercise(
-                    id = "custom-${UUID.randomUUID()}", name = name, muscle = muscle,
+                    id = "${if (pair) CUSTOM_PAIR else "custom-"}${UUID.randomUUID()}", name = name, muscle = muscle,
                     secondaryMuscles = "", equipment = equipment, level = "", category = "custom",
                     instructions = "", measure = measure, custom = true,
                 ),
@@ -168,6 +168,90 @@ class GymRepository(private val context: Context, private val db: GymDatabase) {
         dao.deleteEmptyExercises(workoutId)
         dao.setFinished(workoutId, System.currentTimeMillis())
     }
+
+    /** Undoes a removal. Keeps the ID, so the set returns to its place; its exercise may be gone by now. */
+    suspend fun restoreSet(set: SetEntry) = db.withTransaction {
+        if (dao.hasWorkoutExercise(set.workoutExerciseId)) dao.insertSet(set)
+    }
+
+    /** Replaces the contents of a finished workout. Each row comes with its sets as reps to weight. */
+    suspend fun rewriteWorkout(id: Long, name: String, rows: List<Pair<WorkoutExercise, List<Pair<Int, Double>>>>) =
+        db.withTransaction {
+            if (rows.isEmpty() || dao.getWorkout(id)?.workout?.finishedAt == null) return@withTransaction
+            dao.renameWorkout(id, name)
+            dao.deleteWorkoutExercises(id)
+            insertRows(id, rows)
+        }
+
+    private suspend fun insertRows(workoutId: Long, rows: List<Pair<WorkoutExercise, List<Pair<Int, Double>>>>) =
+        rows.forEachIndexed { i, (exercise, sets) ->
+            val row = dao.insertWorkoutExercise(exercise.copy(id = 0, workoutId = workoutId, position = i))
+            sets.forEach { (reps, kg) ->
+                dao.insertSet(SetEntry(workoutExerciseId = row, reps = reps, weightKg = kg, done = true))
+            }
+        }
+
+    // Backup
+
+    suspend fun export(profile: Profile): Backup = db.withTransaction {
+        val exercises = dao.exercises().first()
+        Backup(
+            profile = profile,
+            favorites = exercises.filter { it.favorite }.map { it.id },
+            customExercises = exercises.filter { it.custom },
+            routines = dao.routines().first().map { it.toBackup() },
+            workouts = dao.history().first().map { w ->
+                BackupWorkout(
+                    w.workout.name, w.workout.startedAt, w.workout.finishedAt!!,
+                    w.items.map { item ->
+                        val e = item.exercise
+                        BackupExercise(
+                            e.exerciseId, e.name, e.muscle, e.measure,
+                            item.sets.filter { it.done }.map { BackupSet(it.reps, it.weightKg) },
+                        )
+                    }.filter { it.sets.isNotEmpty() },
+                )
+            },
+        )
+    }
+
+    /**
+     * Adds what the backup has and the phone doesn't. Nothing already here is changed or removed,
+     * so importing the same file twice is harmless. Returns how many workouts and routines were added.
+     */
+    suspend fun import(backup: Backup): Pair<Int, Int> {
+        seedExercises()
+        return db.withTransaction {
+            dao.insertExercises(backup.customExercises)
+            backup.favorites.forEach { dao.setFavorite(it, true) }
+            val known = dao.exercises().first().map { it.id }.toSet()
+
+            val present = dao.routines().first().map { it.toBackup() }.toMutableSet()
+            val routines = backup.routines.map { r -> r.copy(items = r.items.filter { it.exerciseId in known }) }
+                .filter(present::add)
+            routines.forEach { saveTargets(it.name, it.items) }
+
+            val started = dao.history().first().map { it.workout.startedAt }.toMutableSet()
+            val workouts = backup.workouts.filter { w -> w.exercises.any { it.sets.isNotEmpty() } && started.add(w.startedAt) }
+            workouts.forEach { w ->
+                val id = dao.insertWorkout(Workout(name = w.name, startedAt = w.startedAt, finishedAt = w.finishedAt))
+                insertRows(
+                    id,
+                    w.exercises.filter { it.sets.isNotEmpty() }.map { e ->
+                        WorkoutExercise(
+                            workoutId = id, exerciseId = e.exerciseId, name = e.name, muscle = e.muscle,
+                            measure = e.measure, position = 0,
+                        ) to e.sets.map { it.reps to it.weightKg }
+                    },
+                )
+            }
+            workouts.size to routines.size
+        }
+    }
+
+    private fun RoutineFull.toBackup() = BackupRoutine(
+        routine.name, items.map { Target(it.item.exerciseId, it.item.sets, it.item.reps, it.item.weightKg) },
+    )
 
     private fun Exercise.toWorkoutExercise(workoutId: Long, position: Int) = WorkoutExercise(
         workoutId = workoutId, exerciseId = id, name = name, muscle = muscle,

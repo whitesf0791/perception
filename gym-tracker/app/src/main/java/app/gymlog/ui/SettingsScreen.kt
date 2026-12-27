@@ -1,7 +1,10 @@
 package app.gymlog.ui
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -9,8 +12,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -20,6 +25,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -66,6 +74,7 @@ fun SettingsScreen(vm: GymViewModel, onBack: () -> Unit) {
                 }
             }
             BodyFields(profile, vm::saveProfile)
+            BackupSection(vm)
             Text(
                 "Your profile and workouts are stored on this phone. The Health tab sends only your age " +
                     "and sex (male) to health.gov.\n\nExercise data: Free Exercise DB (public domain). Muscle map: react-native-body-highlighter, © 2022 ELABBASSI Hicham (MIT).",
@@ -73,5 +82,30 @@ fun SettingsScreen(vm: GymViewModel, onBack: () -> Unit) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
+    }
+}
+
+@Composable
+private fun BackupSection(vm: GymViewModel) {
+    val message by vm.backupMessage.collectAsStateWithLifecycle()
+    val export = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) {
+        if (it != null) vm.exportTo(it)
+    }
+    val import = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) {
+        if (it != null) vm.importFrom(it)
+    }
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text("Backup", style = MaterialTheme.typography.titleMedium)
+        Text(
+            "Saves your workouts, routines, exercises and profile to a file you choose. Importing adds what's " +
+                "missing and never overwrites what's on this phone. The file isn't encrypted.",
+            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Button({ export.launch("gymlog-backup-${LocalDate.now()}.json") }) { Text("Export") }
+            // Some file apps don't recognize .json, so accept the types they report instead.
+            OutlinedButton({ import.launch(arrayOf("application/json", "application/octet-stream", "text/plain")) }) { Text("Import") }
+        }
+        message?.let { Text(it, Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
     }
 }

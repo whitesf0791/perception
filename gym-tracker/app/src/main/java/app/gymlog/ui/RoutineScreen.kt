@@ -23,6 +23,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -37,15 +38,18 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.gymlog.data.Exercise
 import app.gymlog.data.RoutineItem
 import app.gymlog.data.WeightUnit
+import app.gymlog.data.isPair
 
 @Composable
 fun RoutineScreen(vm: GymViewModel, id: Long, onBack: () -> Unit, onAddExercise: () -> Unit) {
     val routine by remember(id) { vm.dao.routine(id) }.collectAsStateWithLifecycle(null)
     val profile by vm.profile.collectAsStateWithLifecycle()
+    val undo = rememberUndo()
     var renaming by rememberSaveable { mutableStateOf(false) }
     var deleting by rememberSaveable { mutableStateOf(false) }
 
     Scaffold(
+        snackbarHost = { SnackbarHost(undo.host) },
         topBar = {
             GymTopBar(routine?.routine?.name.orEmpty(), onBack) {
                 IconButton({ renaming = true }) { Icon(Icons.Default.Edit, "Rename routine") }
@@ -58,7 +62,7 @@ fun RoutineScreen(vm: GymViewModel, id: Long, onBack: () -> Unit, onAddExercise:
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            items(routine?.items.orEmpty(), key = { it.item.id }) { RoutineExerciseCard(vm, it, profile.unit) }
+            items(routine?.items.orEmpty(), key = { it.item.id }) { RoutineExerciseCard(vm, it, profile.unit, undo) }
             item {
                 OutlinedButton(onAddExercise, Modifier.fillMaxWidth()) {
                     Icon(Icons.Default.Add, null)
@@ -81,14 +85,17 @@ fun RoutineScreen(vm: GymViewModel, id: Long, onBack: () -> Unit, onAddExercise:
 }
 
 @Composable
-private fun RoutineExerciseCard(vm: GymViewModel, row: RoutineItem, unit: WeightUnit) {
+private fun RoutineExerciseCard(vm: GymViewModel, row: RoutineItem, unit: WeightUnit, undo: Undo) {
     val item = row.item
     TargetCard(
         row.exercise, item.id, item.sets, item.reps, item.weightKg, unit,
         onSets = { vm.write { dao.setRoutineSets(item.id, it) } },
         onReps = { vm.write { dao.setRoutineReps(item.id, it) } },
         onWeight = { vm.write { dao.setRoutineWeight(item.id, it) } },
-        onRemove = { vm.write { dao.deleteRoutineExercise(item.id) } },
+        onRemove = {
+            vm.write { dao.deleteRoutineExercise(item.id) }
+            undo.offer("${row.exercise.name} removed") { vm.write { dao.insertRoutineExercise(item) } }
+        },
     )
 }
 
@@ -124,7 +131,7 @@ fun TargetCard(
             FilledTonalIconButton({ onSets(sets + 1) }, enabled = sets < 20) { Text("+") }
         }
         Row(Modifier.padding(end = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            WeightField(key, weightKg, unit, Modifier.weight(1f), onWeight)
+            WeightField(key, weightKg, unit, Modifier.weight(1f), isPair(exercise.id), onWeight)
             CountField(key, reps, exercise.measure, Modifier.weight(1f), onReps)
         }
         footer()

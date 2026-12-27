@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -32,6 +33,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -56,8 +58,8 @@ import app.gymlog.data.WeightUnit
 import app.gymlog.data.WorkoutFull
 import app.gymlog.data.WorkoutItem
 import app.gymlog.data.illustrations
+import app.gymlog.data.isPair
 import app.gymlog.data.programs
-import app.gymlog.data.restSeconds
 
 @Composable
 fun WorkoutScreen(
@@ -189,6 +191,8 @@ private fun ActiveWorkout(
     var finishing by rememberSaveable { mutableStateOf(false) }
     val undone = workout.items.sumOf { it.sets.size } - workout.doneSets
     val next = nextSet(workout)
+    val undo = rememberUndo()
+    if (workout.items.isNotEmpty()) AskToNotify()
     val list = rememberLazyListState()
 
     // Follow along: keep the current exercise in view and the screen awake.
@@ -207,13 +211,14 @@ private fun ActiveWorkout(
             GymTopBar(workout.workout.name) {
                 IconButton({ discarding = true }) { Icon(Icons.Default.Delete, "Discard workout") }
                 Button(
-                    onClick = { if (undone > 0) finishing = true else { vm.endRest(); vm.write { finish(id) } } },
+                    onClick = { if (undone > 0) finishing = true else { vm.rest.cancel(); vm.write { finish(id) } } },
                     enabled = workout.doneSets > 0,
                     modifier = Modifier.padding(end = 8.dp),
                 ) { Text("Finish") }
             }
         },
-        bottomBar = { if (workout.items.isNotEmpty()) GuideBar(vm, next, unit) },
+        bottomBar = { if (workout.items.isNotEmpty()) GuideBar(vm, workout, next, unit) },
+        snackbarHost = { SnackbarHost(undo.host) },
     ) { padding ->
         LazyColumn(
             Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding).imePadding(),
@@ -234,7 +239,7 @@ private fun ActiveWorkout(
                 }
             }
             items(workout.items, key = { it.exercise.id }) { item ->
-                ActiveExerciseCard(vm, item, unit, onOpen = { onOpenExercise(item.exercise.exerciseId) })
+                ActiveExerciseCard(vm, workout, item, unit, undo, onOpen = { onOpenExercise(item.exercise.exerciseId) })
             }
             item {
                 OutlinedButton(onAddExercise, Modifier.fillMaxWidth()) {
@@ -248,18 +253,20 @@ private fun ActiveWorkout(
         ConfirmDialog(
             "Discard workout?", "Everything logged in this workout is deleted.", "Discard",
             onDismiss = { discarding = false },
-        ) { vm.endRest(); vm.write { dao.deleteWorkout(id) } }
+        ) { vm.rest.cancel(); vm.write { dao.deleteWorkout(id) } }
     }
     if (finishing) {
         ConfirmDialog(
             "Finish workout?", "Unchecked sets will not be saved: $undone.", "Finish",
             onDismiss = { finishing = false },
-        ) { vm.endRest(); vm.write { finish(id) } }
+        ) { vm.rest.cancel(); vm.write { finish(id) } }
     }
 }
 
 @Composable
-private fun ActiveExerciseCard(vm: GymViewModel, item: WorkoutItem, unit: WeightUnit, onOpen: () -> Unit) {
+private fun ActiveExerciseCard(
+    vm: GymViewModel, workout: WorkoutFull, item: WorkoutItem, unit: WeightUnit, undo: Undo, onOpen: () -> Unit,
+) {
     val exercise = item.exercise
     val logged by remember(exercise.exerciseId) { vm.dao.loggedSets(exercise.exerciseId) }
         .collectAsStateWithLifecycle(emptyList())
@@ -283,6 +290,7 @@ private fun ActiveExerciseCard(vm: GymViewModel, item: WorkoutItem, unit: Weight
                 }
                 IconButton({ removing = true }) { Icon(Icons.Default.Delete, "Remove ${exercise.name}") }
             }
+            if (isPair(exercise.exerciseId)) PairNote()
             item.sets.forEachIndexed { index, set ->
                 // Keyed so removing a row doesn't hand its text to the row below.
                 androidx.compose.runtime.key(set.id) {
@@ -291,7 +299,7 @@ private fun ActiveExerciseCard(vm: GymViewModel, item: WorkoutItem, unit: Weight
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        Text("${index + 1}", Modifier.width(20.dp), style = MaterialTheme.typography.titleSmall)
+                        Text("${index + 1}", Modifier.widthIn(min = 20.dp), style = MaterialTheme.typography.titleSmall)
                         WeightField(set.id, set.weightKg, unit, Modifier.weight(1f)) {
                             vm.write { dao.setWeight(set.id, it) }
                         }
@@ -301,12 +309,14 @@ private fun ActiveExerciseCard(vm: GymViewModel, item: WorkoutItem, unit: Weight
                         Checkbox(
                             checked = set.done, enabled = set.reps > 0,
                             onCheckedChange = { done ->
-                                vm.write { dao.setDone(set.id, done) }
-                                if (done) vm.rest(restSeconds(set.reps, exercise.measure))
+                                if (done) vm.completeSet(workout, set) else vm.write { dao.setDone(set.id, false) }
                             },
                             modifier = Modifier.semantics { contentDescription = "Set ${index + 1} done" },
                         )
-                        IconButton({ vm.write { dao.deleteSet(set.id) } }) {
+                        IconButton({
+                            vm.write { dao.deleteSet(set.id) }
+                            undo.offer("Set ${index + 1} removed") { vm.write { restoreSet(set) } }
+                        }) {
                             Icon(Icons.Default.Close, "Remove set ${index + 1}")
                         }
                     }

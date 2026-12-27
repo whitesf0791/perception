@@ -113,7 +113,7 @@ fun GymLogUi(vm: GymViewModel = viewModel()) = GymTheme {
             }
             composable("log/{id}", longId) {
                 WorkoutLogScreen(
-                    vm, it.arguments!!.getLong("id"), back,
+                    vm, it.arguments!!.getLong("id"), back, onEdit = { nav.navigate("edit") },
                     onGoToWorkout = { back(); nav.openTab(Tab.WORKOUT.route) },
                 )
             }
@@ -127,6 +127,13 @@ fun GymLogUi(vm: GymViewModel = viewModel()) = GymTheme {
                     vm, back, onOpenExercise = { nav.navigate("exercise/$it") },
                     onStarted = { nav.popBackStack(Tab.WORKOUT.route, inclusive = false) },
                 )
+            }
+            composable("edit") { WorkoutEditScreen(vm, back, onAddExercise = { nav.navigate("pick/edit") }) }
+            composable("pick/edit") {
+                ExercisesScreen(vm, title = "Add to workout", onBack = back, onSelect = { e ->
+                    vm.editDraft { it.copy(exercises = it.exercises + e.toDraft()) }
+                    back()
+                })
             }
             composable("settings") { SettingsScreen(vm, back) }
         }

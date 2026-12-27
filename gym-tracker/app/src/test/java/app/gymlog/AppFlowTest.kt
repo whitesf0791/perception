@@ -18,6 +18,7 @@ import androidx.compose.ui.test.performTextReplacement
 import app.gymlog.data.Profile
 import app.gymlog.data.Routine
 import app.gymlog.data.WeightUnit
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -96,7 +97,12 @@ class AppFlowTest {
         waitText("1 of 4 sets done")
         rule.onNodeWithContentDescription("Set 2 done").performClick()
         waitText("2 of 4 sets done")
+        rule.onNodeWithContentDescription("Remove set 4").performClick()
+        waitText("2 of 3 sets done")
+        waitText("Set 4 removed")
         shot("workout")
+        tap("Undo")
+        waitText("2 of 4 sets done")
         tap("Finish")
         waitText("not be saved: 2")
         rule.onAllNodesWithText("Finish")[1].performClick()
@@ -107,6 +113,14 @@ class AppFlowTest {
         tap("Push day")
         waitText("132.5 lb × 8")
         shot("log")
+        rule.onNodeWithContentDescription("Edit workout").performClick()
+        waitText("Sets with 0 reps")
+        rule.onAllNodes(hasSetTextAction() and hasText("Reps"))[0].performTextReplacement("10")
+        rule.onNodeWithContentDescription("Remove set 2").performClick()
+        shot("edit")
+        tap("Save")
+        waitText("132.5 lb × 10")
+        assertEquals(1, runBlocking { app.gym.dao.history().first().single().doneSets })
         rule.onNodeWithContentDescription("Back").performClick()
 
         tap("Exercises")
@@ -123,7 +137,7 @@ class AppFlowTest {
         waitText("Full movement")
         tap("Show positions")
         waitText("Halfway")
-        rule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Best set: 132.5 lb × 8"))
+        rule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Best set: 132.5 lb × 10"))
         shot("exercise-history")
         rule.onNodeWithContentDescription("Back").performClick()
         tap("Legs")

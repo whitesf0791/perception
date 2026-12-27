@@ -11,7 +11,7 @@ import app.gymlog.data.MuscleGroup
 private val lightColors = lightColorScheme(
     primary = Color(0xFF2447D8), onPrimary = Color.White,
     primaryContainer = Color(0xFFDCE3FF), onPrimaryContainer = Color(0xFF061A66),
-    secondary = Color(0xFFC2410C), onSecondary = Color.White,
+    secondary = Color(0xFFB03A0A), onSecondary = Color.White,
     secondaryContainer = Color(0xFFFFDCC8), onSecondaryContainer = Color(0xFF5A1C00),
     tertiary = Color(0xFF0F766E), onTertiary = Color.White,
     tertiaryContainer = Color(0xFFBFF3E9), onTertiaryContainer = Color(0xFF00332E),

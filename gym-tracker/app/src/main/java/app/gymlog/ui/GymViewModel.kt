@@ -1,18 +1,26 @@
 package app.gymlog.ui
 
 import android.app.Application
+import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import app.gymlog.GymLogApp
+import app.gymlog.data.BackupException
 import app.gymlog.data.GymRepository
 import app.gymlog.data.HealthTopic
 import app.gymlog.data.Plan
 import app.gymlog.data.PlanItem
 import app.gymlog.data.PlanRequest
 import app.gymlog.data.Profile
+import app.gymlog.data.SetEntry
+import app.gymlog.data.WorkoutFull
 import app.gymlog.data.generatePlan
+import app.gymlog.data.readBackup
+import app.gymlog.data.restSeconds
 import app.gymlog.data.swapItem
+import app.gymlog.data.writeBackup
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -23,6 +31,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import java.time.LocalDate
 
 sealed interface HealthState {
@@ -71,13 +80,68 @@ class GymViewModel(app: Application) : AndroidViewModel(app) {
         else _plan.value = plan.copy(items = plan.items.toMutableList().also { it[index] = next })
     }
 
-    /** When the current rest ends, in wall-clock milliseconds, or null when not resting. */
-    private val _restUntil = MutableStateFlow<Long?>(null)
-    val restUntil = _restUntil.asStateFlow()
+    val rest = container.rest
 
-    fun rest(seconds: Int) { _restUntil.value = System.currentTimeMillis() + seconds * 1000L }
-    fun extendRest(seconds: Int) = _restUntil.update { it?.plus(seconds * 1000L) }
-    fun endRest() { _restUntil.value = null }
+    /** Ticks off a set and starts the rest before the next one, if there is one. */
+    fun completeSet(workout: WorkoutFull, set: SetEntry) {
+        write { dao.setDone(set.id, true) }
+        val measure = workout.items.first { it.exercise.id == set.workoutExerciseId }.exercise.measure
+        val next = nextSet(workout, after = set)
+        if (next == null) rest.cancel()
+        else rest.start(restSeconds(set.reps, measure), "Next: ${next.describe(profile.value.unit)}")
+    }
+
+    /** The finished workout being edited. */
+    private val _draft = MutableStateFlow<WorkoutDraft?>(null)
+    val draft = _draft.asStateFlow()
+
+    fun startDraft(workout: WorkoutFull) { _draft.value = workout.toDraft() }
+    fun editDraft(change: (WorkoutDraft) -> WorkoutDraft) = _draft.update { it?.let(change)?.copy(changed = true) }
+    fun saveDraft() {
+        val draft = _draft.value ?: return
+        write { rewriteWorkout(draft.workoutId, draft.name.trim(), draft.rows()) }
+    }
+
+    /** Result of the last export or import, for the settings screen. */
+    private val _backupMessage = MutableStateFlow<String?>(null)
+    val backupMessage = _backupMessage.asStateFlow()
+
+    fun exportTo(uri: Uri) = backup("Couldn't save the backup.") {
+        val text = writeBackup(export(profile.value))
+        withContext(Dispatchers.IO) {
+            // "wt" clears an existing file first; otherwise a longer old backup would leave a tail behind.
+            checkNotNull(container.contentResolver.openOutputStream(uri, "wt")).use { it.write(text.toByteArray()) }
+        }
+        "Backup saved."
+    }
+
+    fun importFrom(uri: Uri) = backup("Couldn't read that file.") {
+        val backup = withContext(Dispatchers.IO) {
+            readBackup(checkNotNull(container.contentResolver.openInputStream(uri)).use { it.readBytes().decodeToString() })
+        }
+        val (workouts, routines) = import(backup)
+        val mine = profile.value
+        saveProfile(
+            if (mine.name.isBlank() && mine.birthYear == null && mine.heightCm == null && mine.weightKg == null) backup.profile
+            else mine.copy(
+                name = mine.name.ifBlank { backup.profile.name }, birthYear = mine.birthYear ?: backup.profile.birthYear,
+                heightCm = mine.heightCm ?: backup.profile.heightCm, weightKg = mine.weightKg ?: backup.profile.weightKg,
+            ),
+        )
+        if (workouts + routines == 0) "Nothing new in that backup." else "Added workouts: $workouts, routines: $routines."
+    }
+
+    private fun backup(failure: String, block: suspend GymRepository.() -> String) = write {
+        _backupMessage.value = try {
+            block()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: BackupException) {
+            e.message
+        } catch (_: Exception) {
+            failure
+        }
+    }
 
     init {
         write { seedExercises() }

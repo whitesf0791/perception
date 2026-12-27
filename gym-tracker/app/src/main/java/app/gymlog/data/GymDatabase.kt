@@ -61,6 +61,12 @@ interface GymDao {
     @Query("UPDATE routines SET name = :name WHERE id = :id")
     suspend fun renameRoutine(id: Long, name: String)
 
+    @Query("UPDATE workouts SET name = :name WHERE id = :id")
+    suspend fun renameWorkout(id: Long, name: String)
+
+    @Query("DELETE FROM workout_exercises WHERE workoutId = :workoutId")
+    suspend fun deleteWorkoutExercises(workoutId: Long)
+
     @Query("DELETE FROM routines WHERE id = :id")
     suspend fun deleteRoutine(id: Long)
 
@@ -122,6 +128,9 @@ interface GymDao {
 
     @Insert
     suspend fun insertSet(set: SetEntry): Long
+
+    @Query("SELECT EXISTS(SELECT 1 FROM workout_exercises WHERE id = :id)")
+    suspend fun hasWorkoutExercise(id: Long): Boolean
 
     @Query("SELECT * FROM sets WHERE workoutExerciseId = :workoutExerciseId ORDER BY id DESC LIMIT 1")
     suspend fun lastSet(workoutExerciseId: Long): SetEntry?

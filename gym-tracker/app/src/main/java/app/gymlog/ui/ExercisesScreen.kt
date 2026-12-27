@@ -23,6 +23,7 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -34,6 +35,7 @@ import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
@@ -58,6 +60,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -171,8 +174,8 @@ fun ExercisesScreen(vm: GymViewModel, title: String, onBack: (() -> Unit)? = nul
             }
         }
     }
-    if (creating) CreateExerciseDialog(equipments, { creating = false }) { name, muscle, gear, measure ->
-        vm.write { addCustomExercise(name, muscle, gear, measure) }
+    if (creating) CreateExerciseDialog(equipments, { creating = false }) { name, muscle, gear, measure, pair ->
+        vm.write { addCustomExercise(name, muscle, gear, measure, pair) }
         query = name
         group = null
         equipment = null
@@ -219,12 +222,14 @@ private fun FavoriteButton(vm: GymViewModel, exercise: Exercise) {
 
 @Composable
 private fun CreateExerciseDialog(
-    equipments: List<String>, onDismiss: () -> Unit, onSave: (String, String, String, Measure) -> Unit,
+    equipments: List<String>, onDismiss: () -> Unit, onSave: (String, String, String, Measure, Boolean) -> Unit,
 ) {
     var name by rememberSaveable { mutableStateOf("") }
     var muscle by rememberSaveable { mutableStateOf(allMuscles.first()) }
     var equipment by rememberSaveable { mutableStateOf("other") }
     var measure by rememberSaveable { mutableStateOf(Measure.REPS) }
+    var pair by rememberSaveable { mutableStateOf(true) }
+    val canPair = equipment == "dumbbell" || equipment == "kettlebells"
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text("Create exercise") },
@@ -237,12 +242,21 @@ private fun CreateExerciseDialog(
                 Dropdown("Muscle", allMuscles, muscle, { it.titled() }) { muscle = it }
                 Dropdown("Equipment", equipments, equipment, { it.titled() }) { equipment = it }
                 Dropdown("Count in", Measure.entries, measure, { it.label }) { measure = it }
+                if (canPair) {
+                    Row(
+                        Modifier.fillMaxWidth().toggleable(pair, role = Role.Checkbox) { pair = it },
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Checkbox(pair, null, Modifier.padding(12.dp))
+                        Text("Uses two at once. I'll log the weight of one.")
+                    }
+                }
             }
         },
         confirmButton = {
             TextButton(
                 enabled = name.isNotBlank(),
-                onClick = { onDismiss(); onSave(name.trim(), muscle, equipment, measure) },
+                onClick = { onDismiss(); onSave(name.trim(), muscle, equipment, measure, pair && canPair) },
             ) { Text("Save") }
         },
         dismissButton = { TextButton(onDismiss) { Text("Cancel") } },

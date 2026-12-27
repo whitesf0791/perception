@@ -26,6 +26,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -76,16 +77,18 @@ fun BodyFields(profile: Profile, onSave: (Profile) -> Unit) {
     val heightTyped = if (metric) cm.length >= 3 else feet.isNotEmpty()
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        // The labels are only units, because longer ones get cut off with large text.
+        Text("Height and weight", style = MaterialTheme.typography.titleMedium)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             val bad = heightTyped && profile.heightCm == null
             if (metric) {
-                NumberField("Height (cm)", cm, bad, Modifier.weight(1f)) { cm = it; saveHeight() }
+                NumberField("cm", cm, bad, Modifier.weight(1f)) { cm = it; saveHeight() }
             } else {
-                NumberField("Height (ft)", feet, bad, Modifier.weight(1f)) { feet = it; saveHeight() }
+                NumberField("Feet", feet, bad, Modifier.weight(1f)) { feet = it; saveHeight() }
                 NumberField("Inches", inch, bad, Modifier.weight(1f)) { inch = it; saveHeight() }
             }
             NumberField(
-                "Weight (${profile.unit.label})", weight, weight.length >= 2 && profile.weightKg == null, Modifier.weight(1.2f),
+                if (metric) "kg" else "Pounds", weight, weight.length >= 2 && profile.weightKg == null, Modifier.weight(1.2f),
             ) {
                 weight = it
                 onSave(profile.copy(weightKg = number(it)?.let(profile.unit::toKg)?.takeIf { kg -> kg in 30.0..300.0 }))
@@ -186,10 +189,12 @@ fun PlanScreen(vm: GymViewModel, onBack: () -> Unit, onOpenExercise: (String) ->
     val exercises by vm.exercises.collectAsStateWithLifecycle()
     val active by vm.active.collectAsStateWithLifecycle()
     val busy = active?.value != null
+    val undo = rememberUndo()
     var saved by rememberSaveable(current?.version) { mutableStateOf(false) }
     var noSwap by rememberSaveable(current?.version) { mutableStateOf<String?>(null) }
 
     Scaffold(
+        snackbarHost = { SnackbarHost(undo.host) },
         topBar = {
             GymTopBar(current?.name ?: "Workout", onBack) {
                 current?.let { plan ->
@@ -248,7 +253,18 @@ fun PlanScreen(vm: GymViewModel, onBack: () -> Unit, onOpenExercise: (String) ->
                     onSets = { n -> edit(item.exerciseId) { it.copy(sets = n) } },
                     onReps = { n -> edit(item.exerciseId) { it.copy(reps = n) } },
                     onWeight = { kg -> edit(item.exerciseId) { it.copy(weightKg = kg) } },
-                    onRemove = { vm.editPlan { items -> items.filter { it.exerciseId != item.exerciseId } }; saved = false },
+                    onRemove = {
+                        val index = plan.items.indexOf(item)
+                        vm.editPlan { items -> items.filter { it.exerciseId != item.exerciseId } }
+                        saved = false
+                        undo.offer("${e.name} removed") {
+                            vm.editPlan { items ->
+                                if (items.any { it.exerciseId == item.exerciseId }) items
+                                else items.toMutableList().apply { add(index.coerceAtMost(size), item) }
+                            }
+                            saved = false
+                        }
+                    },
                     onOpen = { onOpenExercise(item.exerciseId) },
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {

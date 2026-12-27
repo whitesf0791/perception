@@ -115,10 +115,13 @@ data class WorkoutFull(
     val items get() = unorderedItems.sortedBy { it.exercise.position }
     val doneSets get() = unorderedItems.sumOf { item -> item.unorderedSets.count { it.done } }
 
-    /** Total load moved: weight x reps over completed, rep-counted sets. */
+    /** Total load moved: weight x reps over completed, rep-counted sets, counting both weights of a pair. */
     val volumeKg
         get() = unorderedItems.filter { it.exercise.measure == Measure.REPS }
-            .sumOf { item -> item.unorderedSets.filter { it.done }.sumOf { it.reps * it.weightKg } }
+            .sumOf { item ->
+                val weights = if (isPair(item.exercise.exerciseId)) 2 else 1
+                item.unorderedSets.filter { it.done }.sumOf { it.reps * it.weightKg * weights }
+            }
 }
 
 /** One completed set from a finished workout. */

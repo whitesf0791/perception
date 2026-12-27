@@ -2,8 +2,9 @@ package app.gymlog
 
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.hasAnyDescendant
+import androidx.compose.ui.test.SemanticsMatcher.Companion.keyIsDefined
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
@@ -33,7 +34,8 @@ import java.io.File
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "w411dp-h891dp-xhdpi")
-class BuilderFlowTest {
+open class BuilderFlowTest {
+    protected open val shots = "screenshots"
     @get:Rule val rule = createAndroidComposeRule<MainActivity>()
 
     private fun waitText(text: String) = rule.waitUntilAtLeastOneExists(hasText(text, substring = true), 15_000)
@@ -41,7 +43,7 @@ class BuilderFlowTest {
 
     private fun shot(name: String) {
         rule.waitForIdle()
-        val file = File("build/screenshots/$name.png").apply { parentFile!!.mkdirs() }
+        val file = File("build/$shots/$name.png").apply { parentFile!!.mkdirs() }
         rule.runOnUiThread {
             val view = rule.activity.window.decorView
             val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
@@ -57,9 +59,9 @@ class BuilderFlowTest {
         tap("Build me a workout")
         waitText("Still needed: height, weight")
         fun field(label: String) = rule.onNode(hasSetTextAction() and hasText(label))
-        field("Height (ft)").performTextInput("5")
+        field("Feet").performTextInput("5")
         field("Inches").performTextInput("11")
-        field("Weight (lb)").performTextInput("180")
+        field("Pounds").performTextInput("180")
         tap("Chest")
         tap("Arms")
         waitText("Build workout")
@@ -104,9 +106,16 @@ class BuilderFlowTest {
         runBlocking { app.gym.dao.insertRoutine(Routine(name = "Added later")) }
         rule.waitUntil(15_000) {
             runCatching {
-                rule.onNode(hasScrollToNodeAction() and hasAnyDescendant(hasText("Start empty workout")))
+                rule.onNode(hasScrollToNodeAction() and keyIsDefined(SemanticsProperties.VerticalScrollAxisRange))
                     .performScrollToNode(hasText("Added later"))
             }.isSuccess
         }
     }
+}
+
+/** The same walk on a small phone with text at 150%. */
+@Config(sdk = [35], qualifiers = "w360dp-h740dp-xhdpi")
+class BuilderFlowLargeTextTest : BuilderFlowTest() {
+    override val shots = "large-text"
+    init { org.robolectric.RuntimeEnvironment.setFontScale(1.5f) }
 }
