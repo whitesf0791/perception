@@ -366,17 +366,8 @@ fun ExerciseDetailScreen(vm: GymViewModel, id: String, onBack: () -> Unit) {
                     itemsIndexed(e.instructions.lines()) { i, step -> Step(i + 1, step, accent) }
                 }
             }
-            item { Text("Your history", style = MaterialTheme.typography.titleMedium) }
-            if (logged.isEmpty()) {
-                item { Text("Not logged yet.", color = MaterialTheme.colorScheme.onSurfaceVariant) }
-            } else {
-                val best = logged.maxWith(compareBy({ it.weightKg }, { it.reps }))
-                item { Text("Best set: ${formatSet(best, profile.unit)}", color = MaterialTheme.colorScheme.primary) }
-                items(logged.groupBy { it.workoutId }.values.toList()) { sets ->
-                    Text(formatDate(sets.first().startedAt), style = MaterialTheme.typography.labelLarge)
-                    Text(sets.joinToString(", ") { formatSet(it, profile.unit) })
-                }
-            }
+            item { Text("Your progress", style = MaterialTheme.typography.titleLarge) }
+            exerciseProgress(id, logged, profile.unit)
         }
     }
     if (deleting) {

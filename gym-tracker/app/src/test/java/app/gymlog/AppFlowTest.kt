@@ -140,7 +140,7 @@ class AppFlowTest {
         waitText("Full movement")
         tap("Show positions")
         waitText("Halfway")
-        rule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Best set: 132.5 lb × 10"))
+        rule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Personal bests"))
         shot("exercise-history")
         rule.onNodeWithContentDescription("Back").performClick()
         tap("Legs")

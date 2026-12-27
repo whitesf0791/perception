@@ -177,6 +177,11 @@ private val dateFormat = DateTimeFormatter.ofPattern("EEE, MMM d, yyyy")
 
 fun formatDate(millis: Long): String = dateFormat.format(Instant.ofEpochMilli(millis).atZone(ZoneId.systemDefault()))
 
+private val shortDateFormat = DateTimeFormatter.ofPattern("MMM d, yyyy")
+
+fun formatShortDate(millis: Long): String =
+    shortDateFormat.format(Instant.ofEpochMilli(millis).atZone(ZoneId.systemDefault()))
+
 fun formatTime(millis: Long): String = DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT)
     .format(Instant.ofEpochMilli(millis).atZone(ZoneId.systemDefault()))
 

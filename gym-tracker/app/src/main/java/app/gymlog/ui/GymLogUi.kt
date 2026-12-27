@@ -89,7 +89,7 @@ fun GymLogUi(vm: GymViewModel = viewModel()) = GymTheme {
             composable(Tab.EXERCISES.route) {
                 ExercisesScreen(vm, title = "Exercises", onSelect = { nav.navigate("exercise/${it.id}") })
             }
-            composable(Tab.HISTORY.route) { HistoryScreen(vm, onOpen = { nav.navigate("log/$it") }) }
+            composable(Tab.HISTORY.route) { HistoryScreen(vm, onOpen = { nav.navigate("log/$it") }, onOpenProgress = { nav.navigate("progress/$it") }) }
             composable(Tab.HEALTH.route) { HealthScreen(vm, onSettings = { nav.navigate("settings") }) }
 
             composable("pick/workout/{id}", longId) { stack ->
@@ -109,6 +109,7 @@ fun GymLogUi(vm: GymViewModel = viewModel()) = GymTheme {
             composable("exercise/{id}") {
                 ExerciseDetailScreen(vm, it.arguments!!.getString("id")!!, back)
             }
+            composable("progress/{id}") { ExerciseProgressScreen(vm, it.arguments!!.getString("id")!!, back) }
             composable("routine/{id}", longId) { stack ->
                 val id = stack.arguments!!.getLong("id")
                 RoutineScreen(vm, id, back, onAddExercise = { nav.navigate("pick/routine/$id") })
@@ -116,6 +117,7 @@ fun GymLogUi(vm: GymViewModel = viewModel()) = GymTheme {
             composable("log/{id}", longId) {
                 WorkoutLogScreen(
                     vm, it.arguments!!.getLong("id"), back, onEdit = { nav.navigate("edit") },
+                    onOpenProgress = { nav.navigate("progress/$it") },
                     onGoToWorkout = { back(); nav.openTab(Tab.WORKOUT.route) },
                 )
             }
