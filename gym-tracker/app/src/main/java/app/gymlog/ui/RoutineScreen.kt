@@ -1,5 +1,6 @@
 package app.gymlog.ui
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -33,6 +34,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.gymlog.data.Exercise
 import app.gymlog.data.RoutineItem
 import app.gymlog.data.WeightUnit
 
@@ -81,32 +83,50 @@ fun RoutineScreen(vm: GymViewModel, id: Long, onBack: () -> Unit, onAddExercise:
 @Composable
 private fun RoutineExerciseCard(vm: GymViewModel, row: RoutineItem, unit: WeightUnit) {
     val item = row.item
-    Card(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 16.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(row.exercise.name, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
-                IconButton({ vm.write { dao.deleteRoutineExercise(item.id) } }) {
-                    Icon(Icons.Default.Close, "Remove ${row.exercise.name}")
+    TargetCard(
+        row.exercise, item.id, item.sets, item.reps, item.weightKg, unit,
+        onSets = { vm.write { dao.setRoutineSets(item.id, it) } },
+        onReps = { vm.write { dao.setRoutineReps(item.id, it) } },
+        onWeight = { vm.write { dao.setRoutineWeight(item.id, it) } },
+        onRemove = { vm.write { dao.deleteRoutineExercise(item.id) } },
+    )
+}
+
+/** Editable sets, reps and weight for one exercise. [key] must change when the values are replaced from outside. */
+@Composable
+fun TargetCard(
+    exercise: Exercise, key: Any, sets: Int, reps: Int, weightKg: Double, unit: WeightUnit,
+    onSets: (Int) -> Unit, onReps: (Int) -> Unit, onWeight: (Double) -> Unit, onRemove: () -> Unit,
+    onOpen: (() -> Unit)? = null, footer: @Composable () -> Unit = {},
+) = Card(Modifier.fillMaxWidth()) {
+    Column(Modifier.padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 12.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                Modifier.weight(1f).clickable(enabled = onOpen != null) { onOpen?.invoke() },
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                ExerciseThumb(exercise.id, exercise.muscle, exercise.equipment)
+                Column {
+                    Text(exercise.name, style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        exercise.muscle.titled(), style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
             }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Sets", Modifier.weight(1f))
-                FilledTonalIconButton(
-                    { vm.write { dao.setRoutineSets(item.id, item.sets - 1) } }, enabled = item.sets > 1,
-                ) { Text("−") }
-                Text("${item.sets}", Modifier.padding(horizontal = 12.dp), style = MaterialTheme.typography.titleMedium)
-                FilledTonalIconButton(
-                    { vm.write { dao.setRoutineSets(item.id, item.sets + 1) } }, enabled = item.sets < 20,
-                ) { Text("+") }
-            }
-            Row(Modifier.padding(end = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                WeightField(item.id, item.weightKg, unit, Modifier.weight(1f)) {
-                    vm.write { dao.setRoutineWeight(item.id, it) }
-                }
-                CountField(item.id, item.reps, row.exercise.measure, Modifier.weight(1f)) {
-                    vm.write { dao.setRoutineReps(item.id, it) }
-                }
-            }
+            IconButton(onRemove) { Icon(Icons.Default.Close, "Remove ${exercise.name}") }
         }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text("Sets", Modifier.weight(1f))
+            FilledTonalIconButton({ onSets(sets - 1) }, enabled = sets > 1) { Text("−") }
+            Text("$sets", Modifier.padding(horizontal = 12.dp), style = MaterialTheme.typography.titleMedium)
+            FilledTonalIconButton({ onSets(sets + 1) }, enabled = sets < 20) { Text("+") }
+        }
+        Row(Modifier.padding(end = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            WeightField(key, weightKg, unit, Modifier.weight(1f), onWeight)
+            CountField(key, reps, exercise.measure, Modifier.weight(1f), onReps)
+        }
+        footer()
     }
 }

@@ -6,7 +6,12 @@ import androidx.lifecycle.viewModelScope
 import app.gymlog.GymLogApp
 import app.gymlog.data.GymRepository
 import app.gymlog.data.HealthTopic
+import app.gymlog.data.Plan
+import app.gymlog.data.PlanItem
+import app.gymlog.data.PlanRequest
 import app.gymlog.data.Profile
+import app.gymlog.data.generatePlan
+import app.gymlog.data.swapItem
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
@@ -14,6 +19,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -46,6 +52,32 @@ class GymViewModel(app: Application) : AndroidViewModel(app) {
     private val _health = MutableStateFlow<HealthState>(HealthState.Loading)
     val health = _health.asStateFlow()
     private var healthJob: Job? = null
+
+    private val _plan = MutableStateFlow<Plan?>(null)
+    val plan = _plan.asStateFlow()
+
+    fun generate(request: PlanRequest, version: Int = 0) =
+        write { _plan.value = generatePlan(request, lastSessions(), version) }
+
+    fun editPlan(change: (List<PlanItem>) -> List<PlanItem>) = _plan.update { it?.copy(items = change(it.items)) }
+
+    /** [onNone] runs when no other exercise fits the same target and equipment. */
+    fun swap(exerciseId: String, onNone: () -> Unit) = write {
+        val plan = _plan.value ?: return@write
+        val index = plan.items.indexOfFirst { it.exerciseId == exerciseId }
+        if (index < 0) return@write
+        val next = swapItem(plan, index, lastSessions())
+        if (next == null) onNone()
+        else _plan.value = plan.copy(items = plan.items.toMutableList().also { it[index] = next })
+    }
+
+    /** When the current rest ends, in wall-clock milliseconds, or null when not resting. */
+    private val _restUntil = MutableStateFlow<Long?>(null)
+    val restUntil = _restUntil.asStateFlow()
+
+    fun rest(seconds: Int) { _restUntil.value = System.currentTimeMillis() + seconds * 1000L }
+    fun extendRest(seconds: Int) = _restUntil.update { it?.plus(seconds * 1000L) }
+    fun endRest() { _restUntil.value = null }
 
     init {
         write { seedExercises() }

@@ -41,5 +41,6 @@ val illustrations: Map<String, Illustration> = buildMap {
     draw(Movement.OVERHEAD_EXTENSION, Load.DUMBBELL, "Standing_Dumbbell_Triceps_Extension")
     draw(Movement.CRUNCH, Load.NONE, "Crunches")
     draw(Movement.PLANK, Load.NONE, "Plank")
+    draw(Movement.SUPERMAN, Load.NONE, "Superman")
     draw(Movement.LEG_RAISE, Load.NONE, "Hanging_Leg_Raise")
 }

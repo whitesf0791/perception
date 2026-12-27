@@ -69,6 +69,7 @@ class AppFlowTest {
         tap("Save and customize")
         waitText("Now in My routines")
         rule.onNodeWithContentDescription("Back").performClick()
+        waitText("Push day")
         rule.onNode(hasScrollToNodeAction() and hasAnyDescendant(hasText("Start empty workout")))
             .performScrollToNode(hasText("Push day"))
         rule.onAllNodesWithText("Edit")[0].performClick()

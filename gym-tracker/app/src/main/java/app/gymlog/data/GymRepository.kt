@@ -9,6 +9,9 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.util.UUID
 
+/** What to do for one exercise, before it becomes a routine or a workout. */
+data class Target(val exerciseId: String, val sets: Int, val reps: Int, val weightKg: Double)
+
 class GymRepository(private val context: Context, private val db: GymDatabase) {
     val dao = db.dao()
 
@@ -60,27 +63,36 @@ class GymRepository(private val context: Context, private val db: GymDatabase) {
         }
     }
 
-    // Ready-made programs. Weights come from the last time each exercise was logged.
+    // Ready-made programs and generated plans
 
-    suspend fun saveProgram(program: Program) = db.withTransaction {
-        val routineId = dao.insertRoutine(Routine(name = program.name))
-        program.items.forEachIndexed { i, item ->
+    /** Ready-made weights come from the last time each exercise was logged. */
+    suspend fun targets(program: Program) =
+        program.items.map { Target(it.exerciseId, it.sets, it.count, lastWeight(it.exerciseId)) }
+
+    /** The most recent session of each exercise the generator knows. */
+    suspend fun lastSessions(): Map<String, List<LoggedSet>> = generatorExerciseIds.associateWith { id ->
+        val logged = dao.loggedSets(id).first()
+        logged.takeWhile { it.workoutId == logged.first().workoutId }
+    }
+
+    suspend fun saveTargets(name: String, targets: List<Target>) = db.withTransaction {
+        val routineId = dao.insertRoutine(Routine(name = name))
+        targets.forEachIndexed { i, item ->
             dao.insertRoutineExercise(
                 RoutineExercise(
                     routineId = routineId, exerciseId = item.exerciseId, position = i,
-                    sets = item.sets, reps = item.count, weightKg = lastWeight(item.exerciseId),
+                    sets = item.sets, reps = item.reps, weightKg = item.weightKg,
                 ),
             )
         }
     }
 
-    suspend fun startProgram(program: Program) = start(program.name) { workoutId ->
-        program.items.forEachIndexed { i, item ->
+    suspend fun startTargets(name: String, targets: List<Target>) = start(name) { workoutId ->
+        targets.forEachIndexed { i, item ->
             val exercise = checkNotNull(dao.getExercise(item.exerciseId))
             val id = dao.insertWorkoutExercise(exercise.toWorkoutExercise(workoutId, i))
-            val weightKg = lastWeight(item.exerciseId)
             repeat(item.sets) {
-                dao.insertSet(SetEntry(workoutExerciseId = id, reps = item.count, weightKg = weightKg))
+                dao.insertSet(SetEntry(workoutExerciseId = id, reps = item.reps, weightKg = item.weightKg))
             }
         }
     }

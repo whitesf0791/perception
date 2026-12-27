@@ -28,7 +28,14 @@ fun parseWeight(text: String): Double? =
     if (text.isBlank()) 0.0
     else text.replace(',', '.').toDoubleOrNull()?.takeIf { it.isFinite() && it in 0.0..9999.0 }
 
-data class Profile(val name: String, val birthYear: Int?, val unit: WeightUnit)
+data class Profile(
+    val name: String,
+    val birthYear: Int?,
+    val unit: WeightUnit,
+    val heightCm: Double? = null,
+    val weightKg: Double? = null,
+    val experience: Experience = Experience.NEW,
+)
 
 class ProfileStore(context: Context) {
     private val prefs = context.getSharedPreferences("profile", Context.MODE_PRIVATE)
@@ -38,6 +45,9 @@ class ProfileStore(context: Context) {
             birthYear = prefs.getInt("birthYear", 0).takeIf { it > 0 },
             unit = prefs.getString("unit", null)?.let(WeightUnit::valueOf)
                 ?: if (Locale.getDefault().country == "US") WeightUnit.LB else WeightUnit.KG,
+            heightCm = prefs.getFloat("heightCm", 0f).toDouble().takeIf { it > 0 },
+            weightKg = prefs.getFloat("weightKg", 0f).toDouble().takeIf { it > 0 },
+            experience = prefs.getString("experience", null)?.let(Experience::valueOf) ?: Experience.NEW,
         ),
     )
     val profile = state.asStateFlow()
@@ -47,6 +57,9 @@ class ProfileStore(context: Context) {
             putString("name", profile.name)
             putInt("birthYear", profile.birthYear ?: 0)
             putString("unit", profile.unit.name)
+            putFloat("heightCm", profile.heightCm?.toFloat() ?: 0f)
+            putFloat("weightKg", profile.weightKg?.toFloat() ?: 0f)
+            putString("experience", profile.experience.name)
         }
         state.value = profile
     }

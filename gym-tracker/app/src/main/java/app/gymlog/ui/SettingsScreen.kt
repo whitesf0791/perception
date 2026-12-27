@@ -57,7 +57,7 @@ fun SettingsScreen(vm: GymViewModel, onBack: () -> Unit) {
                 },
                 Modifier.fillMaxWidth(), label = { Text("Birth year") }, singleLine = true,
                 isError = year.length == 4 && validYear == null,
-                supportingText = { Text("Selects the men's health guidance for your age.") },
+                supportingText = { Text("Used for health guidance and suggested weights.") },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -65,6 +65,7 @@ fun SettingsScreen(vm: GymViewModel, onBack: () -> Unit) {
                     FilterChip(profile.unit == it, { vm.saveProfile(profile.copy(unit = it)) }, { Text(it.label) })
                 }
             }
+            BodyFields(profile, vm::saveProfile)
             Text(
                 "Your profile and workouts are stored on this phone. The Health tab sends only your age " +
                     "and sex (male) to health.gov.\n\nExercise data: Free Exercise DB (public domain). Muscle map: react-native-body-highlighter, © 2022 ELABBASSI Hicham (MIT).",

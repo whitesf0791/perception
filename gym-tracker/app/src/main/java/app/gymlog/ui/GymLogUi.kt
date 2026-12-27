@@ -81,6 +81,7 @@ fun GymLogUi(vm: GymViewModel = viewModel()) = GymTheme {
                     onEditRoutine = { nav.navigate("routine/$it") },
                     onOpenExercise = { nav.navigate("exercise/$it") },
                     onOpenProgram = { nav.navigate("program/$it") },
+                    onBuild = { nav.navigate("build") },
                 )
             }
             composable(Tab.EXERCISES.route) {
@@ -119,6 +120,13 @@ fun GymLogUi(vm: GymViewModel = viewModel()) = GymTheme {
             composable("program/{id}") { stack ->
                 val program = programs.first { it.id == stack.arguments!!.getString("id") }
                 ProgramScreen(vm, program, back, onOpenExercise = { nav.navigate("exercise/$it") })
+            }
+            composable("build") { BuilderScreen(vm, back, onBuilt = { nav.navigate("plan") }) }
+            composable("plan") {
+                PlanScreen(
+                    vm, back, onOpenExercise = { nav.navigate("exercise/$it") },
+                    onStarted = { nav.popBackStack(Tab.WORKOUT.route, inclusive = false) },
+                )
             }
             composable("settings") { SettingsScreen(vm, back) }
         }

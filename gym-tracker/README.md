@@ -3,6 +3,9 @@
 Native Android workout tracker (Kotlin, Jetpack Compose, Material 3). Requires Android 8.0 or later.
 
 - **Workout**: start empty, from one of 8 ready-made routines, or from your own; adjust weight, reps and sets; tick off sets as you go.
+- **Builder**: generates a full workout from height, weight, experience, goal, target muscles, equipment and time.
+  Suggested weights are estimates until an exercise has been logged, then follow your results. See `data/Generator.kt`.
+- **Follow along**: during a workout a bar shows the current set, logs it, and counts down the rest.
 - **Exercises**: 897 exercises grouped by target muscle on a body map. Common ones have start/halfway diagrams that
   animate, three short steps and the most common mistake. Includes search, equipment filters, favorites and your own additions.
 - **History**: every finished workout, with repeat and save-as-routine; per-exercise history and best set.

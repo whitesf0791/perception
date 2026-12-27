@@ -270,6 +270,12 @@ enum class Movement(
         listOf("Rest on your forearms and toes, elbows under your shoulders.", "Make one straight line from head to heels.", "Squeeze your belly and glutes and keep breathing."),
         "Letting your hips sag or pike up.",
     ),
+    SUPERMAN(
+        Pose(pt(43, 86), 90f, pt(94, 88), pt(4, 88)), Pose(pt(43, 87), 74f, pt(92, 70), pt(5, 77)),
+        setOf(Part.TORSO, Part.LEG),
+        listOf("Lie face down with your arms stretched out in front.", "Lift your arms, chest and legs a little off the floor.", "Hold for a second, then lower."),
+        "Cranking your neck up. Look at the floor.",
+    ),
     LEG_RAISE(
         Pose(pt(50, 52), 0f, pt(50, 1), pt(48, 90)), Pose(pt(50, 52), 0f, pt(50, 1), pt(87.5, 40)),
         setOf(Part.TORSO, Part.LEG),

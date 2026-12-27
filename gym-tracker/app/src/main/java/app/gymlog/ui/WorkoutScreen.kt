@@ -5,14 +5,17 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
@@ -21,6 +24,7 @@ import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -31,6 +35,8 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -38,6 +44,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -50,6 +57,7 @@ import app.gymlog.data.WorkoutFull
 import app.gymlog.data.WorkoutItem
 import app.gymlog.data.illustrations
 import app.gymlog.data.programs
+import app.gymlog.data.restSeconds
 
 @Composable
 fun WorkoutScreen(
@@ -59,6 +67,7 @@ fun WorkoutScreen(
     onEditRoutine: (Long) -> Unit,
     onOpenExercise: (String) -> Unit,
     onOpenProgram: (String) -> Unit,
+    onBuild: () -> Unit,
 ) {
     val active by vm.active.collectAsStateWithLifecycle()
     val profile by vm.profile.collectAsStateWithLifecycle()
@@ -66,14 +75,14 @@ fun WorkoutScreen(
     when {
         active == null -> Scaffold(topBar = { GymTopBar("Workout") }) { it.hashCode() }
         workout != null -> ActiveWorkout(vm, workout, profile.unit, { onAddExercise(workout.workout.id) }, onOpenExercise)
-        else -> StartWorkout(vm, profile, onSettings, onEditRoutine, onOpenProgram)
+        else -> StartWorkout(vm, profile, onSettings, onEditRoutine, onOpenProgram, onBuild)
     }
 }
 
 @Composable
 private fun StartWorkout(
     vm: GymViewModel, profile: Profile, onSettings: () -> Unit,
-    onEditRoutine: (Long) -> Unit, onOpenProgram: (String) -> Unit,
+    onEditRoutine: (Long) -> Unit, onOpenProgram: (String) -> Unit, onBuild: () -> Unit,
 ) {
     val exercises by vm.exercises.collectAsStateWithLifecycle()
     val routines by vm.routines.collectAsStateWithLifecycle()
@@ -92,7 +101,21 @@ private fun StartWorkout(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item {
-                Button({ vm.write { startEmpty() } }, Modifier.fillMaxWidth()) { Text("Start empty workout") }
+                Card(
+                    onBuild, Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.onPrimary),
+                ) {
+                    Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text("Build me a workout", style = MaterialTheme.typography.titleLarge)
+                            Text("Weights and reps suggested for your body, goal and equipment.")
+                        }
+                        Icon(DumbbellIcon, null, Modifier.padding(start = 12.dp).size(40.dp))
+                    }
+                }
+            }
+            item {
+                OutlinedButton({ vm.write { startEmpty() } }, Modifier.fillMaxWidth()) { Text("Start empty workout") }
             }
             item {
                 Text("Ready-made", Modifier.padding(top = 12.dp, bottom = 12.dp), style = MaterialTheme.typography.titleLarge)
@@ -111,7 +134,7 @@ private fun StartWorkout(
             if (routines?.isEmpty() == true) {
                 item {
                     Text(
-                        "Build your own, or open a ready-made one and save it to customize.",
+                        "Save one from the builder or the ready-made list, or create your own.",
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
@@ -165,21 +188,36 @@ private fun ActiveWorkout(
     var discarding by rememberSaveable { mutableStateOf(false) }
     var finishing by rememberSaveable { mutableStateOf(false) }
     val undone = workout.items.sumOf { it.sets.size } - workout.doneSets
+    val next = nextSet(workout)
+    val list = rememberLazyListState()
+
+    // Follow along: keep the current exercise in view and the screen awake.
+    val nextIndex = workout.items.indexOfFirst { it.exercise.id == next?.item?.exercise?.id }
+    LaunchedEffect(next?.item?.exercise?.id) {
+        if (nextIndex >= 0 && workout.doneSets > 0) list.animateScrollToItem(nextIndex + 1)
+    }
+    val view = LocalView.current
+    DisposableEffect(view) {
+        view.keepScreenOn = true
+        onDispose { view.keepScreenOn = false }
+    }
 
     Scaffold(
         topBar = {
             GymTopBar(workout.workout.name) {
                 IconButton({ discarding = true }) { Icon(Icons.Default.Delete, "Discard workout") }
                 Button(
-                    onClick = { if (undone > 0) finishing = true else vm.write { finish(id) } },
+                    onClick = { if (undone > 0) finishing = true else { vm.endRest(); vm.write { finish(id) } } },
                     enabled = workout.doneSets > 0,
                     modifier = Modifier.padding(end = 8.dp),
                 ) { Text("Finish") }
             }
         },
+        bottomBar = { if (workout.items.isNotEmpty()) GuideBar(vm, next, unit) },
     ) { padding ->
         LazyColumn(
-            Modifier.fillMaxSize().padding(padding).imePadding(),
+            Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding).imePadding(),
+            state = list,
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
@@ -188,6 +226,12 @@ private fun ActiveWorkout(
                     "Started ${formatTime(workout.workout.startedAt)}  ·  ${workout.doneSets} of ${workout.doneSets + undone} sets done",
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                if (workout.doneSets == 0 && workout.items.isNotEmpty()) {
+                    Text(
+                        "Warm up first: 5 minutes of easy movement, then a light set of your first exercise at about half weight.",
+                        Modifier.padding(top = 8.dp),
+                    )
+                }
             }
             items(workout.items, key = { it.exercise.id }) { item ->
                 ActiveExerciseCard(vm, item, unit, onOpen = { onOpenExercise(item.exercise.exerciseId) })
@@ -204,13 +248,13 @@ private fun ActiveWorkout(
         ConfirmDialog(
             "Discard workout?", "Everything logged in this workout is deleted.", "Discard",
             onDismiss = { discarding = false },
-        ) { vm.write { dao.deleteWorkout(id) } }
+        ) { vm.endRest(); vm.write { dao.deleteWorkout(id) } }
     }
     if (finishing) {
         ConfirmDialog(
             "Finish workout?", "Unchecked sets will not be saved: $undone.", "Finish",
             onDismiss = { finishing = false },
-        ) { vm.write { finish(id) } }
+        ) { vm.endRest(); vm.write { finish(id) } }
     }
 }
 
@@ -256,7 +300,10 @@ private fun ActiveExerciseCard(vm: GymViewModel, item: WorkoutItem, unit: Weight
                         }
                         Checkbox(
                             checked = set.done, enabled = set.reps > 0,
-                            onCheckedChange = { vm.write { dao.setDone(set.id, it) } },
+                            onCheckedChange = { done ->
+                                vm.write { dao.setDone(set.id, done) }
+                                if (done) vm.rest(restSeconds(set.reps, exercise.measure))
+                            },
                             modifier = Modifier.semantics { contentDescription = "Set ${index + 1} done" },
                         )
                         IconButton({ vm.write { dao.deleteSet(set.id) } }) {

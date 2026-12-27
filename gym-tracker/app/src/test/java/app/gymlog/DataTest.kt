@@ -128,12 +128,12 @@ class DataTest {
         dao.setWeight(set.id, 70.0); dao.setDone(set.id, true)
         repo.finish(first)
 
-        repo.startProgram(program)
+        repo.startTargets(program.name, repo.targets(program))
         val items = active()!!.items
         assertEquals(program.items.map { it.exerciseId to it.sets }, items.map { it.exercise.exerciseId to it.sets.size })
         assertTrue(items[0].sets.all { it.reps == 8 && it.weightKg == 70.0 && !it.done })
 
-        repo.saveProgram(program)
+        repo.saveTargets(program.name, repo.targets(program))
         val saved = dao.routines().first().single().items
         assertEquals(program.items.map { it.exerciseId to it.count }, saved.map { it.item.exerciseId to it.item.reps })
         assertEquals(70.0, saved[0].item.weightKg, 0.0)

@@ -77,10 +77,10 @@ fun ProgramScreen(
             item {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(
-                        { vm.write { startProgram(program) }; onBack() },
+                        { vm.write { startTargets(program.name, targets(program)) }; onBack() },
                         enabled = loaded && active != null && !busy,
                     ) { Text("Start now") }
-                    OutlinedButton({ vm.write { saveProgram(program) }; saved = true }, enabled = loaded && !saved) {
+                    OutlinedButton({ vm.write { saveTargets(program.name, targets(program)) }; saved = true }, enabled = loaded && !saved) {
                         Text(if (saved) "Saved" else "Save and customize")
                     }
                 }
