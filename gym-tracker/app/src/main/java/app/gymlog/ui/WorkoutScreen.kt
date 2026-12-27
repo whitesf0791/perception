@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -47,6 +48,8 @@ import app.gymlog.data.RoutineFull
 import app.gymlog.data.WeightUnit
 import app.gymlog.data.WorkoutFull
 import app.gymlog.data.WorkoutItem
+import app.gymlog.data.illustrations
+import app.gymlog.data.programs
 
 @Composable
 fun WorkoutScreen(
@@ -55,6 +58,7 @@ fun WorkoutScreen(
     onAddExercise: (Long) -> Unit,
     onEditRoutine: (Long) -> Unit,
     onOpenExercise: (String) -> Unit,
+    onOpenProgram: (String) -> Unit,
 ) {
     val active by vm.active.collectAsStateWithLifecycle()
     val profile by vm.profile.collectAsStateWithLifecycle()
@@ -62,12 +66,16 @@ fun WorkoutScreen(
     when {
         active == null -> Scaffold(topBar = { GymTopBar("Workout") }) { it.hashCode() }
         workout != null -> ActiveWorkout(vm, workout, profile.unit, { onAddExercise(workout.workout.id) }, onOpenExercise)
-        else -> StartWorkout(vm, profile, onSettings, onEditRoutine)
+        else -> StartWorkout(vm, profile, onSettings, onEditRoutine, onOpenProgram)
     }
 }
 
 @Composable
-private fun StartWorkout(vm: GymViewModel, profile: Profile, onSettings: () -> Unit, onEditRoutine: (Long) -> Unit) {
+private fun StartWorkout(
+    vm: GymViewModel, profile: Profile, onSettings: () -> Unit,
+    onEditRoutine: (Long) -> Unit, onOpenProgram: (String) -> Unit,
+) {
+    val exercises by vm.exercises.collectAsStateWithLifecycle()
     val routines by vm.routines.collectAsStateWithLifecycle()
     var naming by rememberSaveable { mutableStateOf(false) }
 
@@ -87,15 +95,23 @@ private fun StartWorkout(vm: GymViewModel, profile: Profile, onSettings: () -> U
                 Button({ vm.write { startEmpty() } }, Modifier.fillMaxWidth()) { Text("Start empty workout") }
             }
             item {
+                Text("Ready-made", Modifier.padding(top = 12.dp, bottom = 12.dp), style = MaterialTheme.typography.titleLarge)
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    items(programs, key = { it.id }) {
+                        ProgramCard(it, exercises.orEmpty(), Modifier.width(300.dp).clickable { onOpenProgram(it.id) })
+                    }
+                }
+            }
+            item {
                 Row(Modifier.padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text("Routines", Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
+                    Text("My routines", Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
                     TextButton({ naming = true }) { Text("New routine") }
                 }
             }
             if (routines?.isEmpty() == true) {
                 item {
                     Text(
-                        "A routine is a saved list of exercises with target sets, reps and weight.",
+                        "Build your own, or open a ready-made one and save it to customize.",
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
@@ -209,7 +225,10 @@ private fun ActiveExerciseCard(vm: GymViewModel, item: WorkoutItem, unit: Weight
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(start = 16.dp, end = 4.dp, top = 8.dp, bottom = 8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f).clickable(onClick = onOpen)) {
+                if (exercise.exerciseId in illustrations) {
+                    ExerciseThumb(exercise.exerciseId, exercise.muscle, "", 52.dp)
+                }
+                Column(Modifier.weight(1f).padding(horizontal = 12.dp).clickable(onClick = onOpen)) {
                     Text(exercise.name, style = MaterialTheme.typography.titleMedium)
                     Text(
                         if (last.isEmpty()) exercise.muscle.titled()

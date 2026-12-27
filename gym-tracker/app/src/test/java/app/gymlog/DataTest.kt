@@ -12,6 +12,7 @@ import app.gymlog.data.Routine
 import app.gymlog.data.WeightUnit
 import app.gymlog.data.allMuscles
 import app.gymlog.data.parseWeight
+import app.gymlog.data.programs
 import app.gymlog.ui.filterExercises
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -116,6 +117,26 @@ class DataTest {
         repo.repeatWorkout(workout.workout.id)
         assertEquals(4, active()!!.items.single().sets.size)
         assertEquals(0, active()!!.doneSets)
+    }
+
+    @Test fun `programs start and save with the last weight used`() = runBlocking {
+        val program = programs.first { it.id == "push" }
+        repo.startEmpty()
+        val first = active()!!.workout.id
+        repo.addToWorkout(first, bench)
+        val set = active()!!.items[0].sets[0]
+        dao.setWeight(set.id, 70.0); dao.setDone(set.id, true)
+        repo.finish(first)
+
+        repo.startProgram(program)
+        val items = active()!!.items
+        assertEquals(program.items.map { it.exerciseId to it.sets }, items.map { it.exercise.exerciseId to it.sets.size })
+        assertTrue(items[0].sets.all { it.reps == 8 && it.weightKg == 70.0 && !it.done })
+
+        repo.saveProgram(program)
+        val saved = dao.routines().first().single().items
+        assertEquals(program.items.map { it.exerciseId to it.count }, saved.map { it.item.exerciseId to it.item.reps })
+        assertEquals(70.0, saved[0].item.weightKg, 0.0)
     }
 
     @Test fun `deleting a custom exercise keeps its history`() = runBlocking {

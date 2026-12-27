@@ -4,19 +4,20 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -26,10 +27,13 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import app.gymlog.data.programs
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 private enum class Tab(val route: String, val label: String, val icon: ImageVector) {
-    WORKOUT("workout", "Workout", Icons.Default.PlayArrow),
-    EXERCISES("exercises", "Exercises", Icons.AutoMirrored.Filled.List),
+    WORKOUT("workout", "Workout", DumbbellIcon),
+    EXERCISES("exercises", "Exercises", BodyIcon),
     HISTORY("history", "History", Icons.Default.DateRange),
     HEALTH("health", "Health", Icons.Default.Favorite),
 }
@@ -41,7 +45,12 @@ fun GymLogUi(vm: GymViewModel = viewModel()) = GymTheme {
     val route = entry?.destination?.route
     val back: () -> Unit = { nav.popBackStack() }
 
-    Scaffold(
+    val context = LocalContext.current.applicationContext
+    val bodyArt by produceState<BodyArt?>(null) {
+        value = withContext(Dispatchers.Default) { loadBodyArt(context) }
+    }
+
+    CompositionLocalProvider(LocalBodyArt provides bodyArt) { Scaffold(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         bottomBar = {
             if (Tab.entries.any { it.route == route }) {
@@ -71,6 +80,7 @@ fun GymLogUi(vm: GymViewModel = viewModel()) = GymTheme {
                     onAddExercise = { nav.navigate("pick/workout/$it") },
                     onEditRoutine = { nav.navigate("routine/$it") },
                     onOpenExercise = { nav.navigate("exercise/$it") },
+                    onOpenProgram = { nav.navigate("program/$it") },
                 )
             }
             composable(Tab.EXERCISES.route) {
@@ -106,9 +116,13 @@ fun GymLogUi(vm: GymViewModel = viewModel()) = GymTheme {
                     onGoToWorkout = { back(); nav.openTab(Tab.WORKOUT.route) },
                 )
             }
+            composable("program/{id}") { stack ->
+                val program = programs.first { it.id == stack.arguments!!.getString("id") }
+                ProgramScreen(vm, program, back, onOpenExercise = { nav.navigate("exercise/$it") })
+            }
             composable("settings") { SettingsScreen(vm, back) }
         }
-    }
+    } }
 }
 
 private fun NavController.openTab(route: String) = navigate(route) {

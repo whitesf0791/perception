@@ -67,7 +67,7 @@ fun SettingsScreen(vm: GymViewModel, onBack: () -> Unit) {
             }
             Text(
                 "Your profile and workouts are stored on this phone. The Health tab sends only your age " +
-                    "and sex (male) to health.gov.\n\nExercise data: Free Exercise DB (public domain).",
+                    "and sex (male) to health.gov.\n\nExercise data: Free Exercise DB (public domain). Muscle map: react-native-body-highlighter, © 2022 ELABBASSI Hicham (MIT).",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

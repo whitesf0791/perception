@@ -2,8 +2,9 @@
 
 Native Android workout tracker (Kotlin, Jetpack Compose, Material 3). Requires Android 8.0 or later.
 
-- **Workout**: start empty or from a routine; adjust weight, reps and sets; tick off sets as you go.
-- **Exercises**: 897 exercises grouped by target muscle, with search, equipment filters, favorites and your own additions.
+- **Workout**: start empty, from one of 8 ready-made routines, or from your own; adjust weight, reps and sets; tick off sets as you go.
+- **Exercises**: 897 exercises grouped by target muscle on a body map. Common ones have start/halfway diagrams that
+  animate, three short steps and the most common mistake. Includes search, equipment filters, favorites and your own additions.
 - **History**: every finished workout, with repeat and save-as-routine; per-exercise history and best set.
 - **Health**: preventive-care guidance for men of your age.
 
@@ -23,5 +24,9 @@ only when both have the same signature. It is not a secret. Use a private key be
 
 - [Free Exercise DB](https://github.com/yuhonas/free-exercise-db): public domain (Unlicense). Bundled without its
   images, whose copyright status is unclear.
+- [react-native-body-highlighter](https://www.npmjs.com/package/react-native-body-highlighter): body map outlines, MIT
+  (`app/src/main/assets/body-LICENSE.txt`).
+- Exercise diagrams are original, drawn by the app from poses in `data/Movements.kt`. To give another exercise a diagram,
+  add its ID to `data/Illustrations.kt`.
 - [MyHealthfinder API v4](https://odphp.health.gov/myhealthfinder): U.S. Department of Health and Human Services.
   Free, no key.

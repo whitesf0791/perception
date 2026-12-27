@@ -3,6 +3,8 @@ package app.gymlog
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.hasAnyDescendant
+import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -10,6 +12,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import app.gymlog.data.Profile
@@ -57,8 +60,18 @@ class AppFlowTest {
         // Not typed into the dialog: at phone size Robolectric never goes idle with a text
         // field in any dialog, stock ones included. NameDialogTest covers the typing.
         runBlocking { app.gym.dao.insertRoutine(Routine(name = "Push day")) }
-        waitText("Push day")
-        tap("Edit")
+        waitText("Ready-made")
+        rule.waitUntilAtLeastOneExists(hasText("Full Body A"), 15_000)
+        shot("home")
+        tap("Full Body A")
+        waitText("Goblet Squat")
+        shot("program")
+        tap("Save and customize")
+        waitText("Now in My routines")
+        rule.onNodeWithContentDescription("Back").performClick()
+        rule.onNode(hasScrollToNodeAction() and hasAnyDescendant(hasText("Start empty workout")))
+            .performScrollToNode(hasText("Push day"))
+        rule.onAllNodesWithText("Edit")[0].performClick()
         tap("Add exercise")
         waitText("Search")
         tap("Chest")
@@ -75,8 +88,8 @@ class AppFlowTest {
         rule.onNodeWithContentDescription("Back").performClick()
 
         waitText("4 × Barbell Bench Press")
-        shot("home")
-        tap("Start")
+        shot("home-routines")
+        rule.onAllNodesWithText("Start")[0].performClick()
         waitText("Finish")
         rule.onNodeWithContentDescription("Set 1 done").performClick()
         waitText("1 of 4 sets done")
@@ -97,11 +110,20 @@ class AppFlowTest {
 
         tap("Exercises")
         waitText("Search")
-        rule.waitUntilAtLeastOneExists(hasText("Chest (", substring = true), 15_000)
+        waitText("Legs")
         shot("browse")
+        tap("Chest")
+        waitText("Chest (")
+        shot("chest")
         tap("Barbell Bench Press - Medium Grip")
-        waitText("Best set: 132.5 lb × 8")
+        waitText("Common mistake")
         shot("exercise")
+        tap("Play movement")
+        waitText("Full movement")
+        tap("Show positions")
+        waitText("Halfway")
+        rule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Best set: 132.5 lb × 8"))
+        shot("exercise-history")
         rule.onNodeWithContentDescription("Back").performClick()
         tap("Legs")
         waitText("Quadriceps (")

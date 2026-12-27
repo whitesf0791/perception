@@ -60,6 +60,34 @@ class GymRepository(private val context: Context, private val db: GymDatabase) {
         }
     }
 
+    // Ready-made programs. Weights come from the last time each exercise was logged.
+
+    suspend fun saveProgram(program: Program) = db.withTransaction {
+        val routineId = dao.insertRoutine(Routine(name = program.name))
+        program.items.forEachIndexed { i, item ->
+            dao.insertRoutineExercise(
+                RoutineExercise(
+                    routineId = routineId, exerciseId = item.exerciseId, position = i,
+                    sets = item.sets, reps = item.count, weightKg = lastWeight(item.exerciseId),
+                ),
+            )
+        }
+    }
+
+    suspend fun startProgram(program: Program) = start(program.name) { workoutId ->
+        program.items.forEachIndexed { i, item ->
+            val exercise = checkNotNull(dao.getExercise(item.exerciseId))
+            val id = dao.insertWorkoutExercise(exercise.toWorkoutExercise(workoutId, i))
+            val weightKg = lastWeight(item.exerciseId)
+            repeat(item.sets) {
+                dao.insertSet(SetEntry(workoutExerciseId = id, reps = item.count, weightKg = weightKg))
+            }
+        }
+    }
+
+    private suspend fun lastWeight(exerciseId: String) =
+        dao.loggedSets(exerciseId).first().firstOrNull()?.weightKg ?: 0.0
+
     // Workouts. Only one can be in progress; starting another is a no-op.
 
     suspend fun startEmpty() = start("Workout") {}

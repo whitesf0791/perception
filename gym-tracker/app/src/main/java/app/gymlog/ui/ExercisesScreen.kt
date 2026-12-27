@@ -1,19 +1,30 @@
 package app.gymlog.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -21,6 +32,7 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -42,7 +54,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -50,19 +65,25 @@ import app.gymlog.data.Exercise
 import app.gymlog.data.Measure
 import app.gymlog.data.MuscleGroup
 import app.gymlog.data.allMuscles
+import app.gymlog.data.groupOf
+import app.gymlog.data.illustrations
 
 /** Matches every typed word in any order, so "press dumbbell" finds "Dumbbell Bench Press". */
 fun filterExercises(
     all: List<Exercise>, query: String, group: MuscleGroup?, equipment: String?, favorites: Boolean,
+    illustrated: Boolean = false,
 ): Map<String, List<Exercise>> {
     val words = query.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
     val hits = all.filter { e ->
         (group == null || e.muscle in group.muscles) &&
             (equipment == null || e.equipment == equipment) &&
             (!favorites || e.favorite) &&
+            (!illustrated || e.id in illustrations) &&
             words.all { e.name.contains(it, ignoreCase = true) }
     }.groupBy { it.muscle }
-    return allMuscles.filter { it in hits }.associateWith { hits.getValue(it) }
+    // Exercises with a diagram are the common ones, so they lead each section.
+    return allMuscles.filter { it in hits }
+        .associateWith { muscle -> hits.getValue(muscle).sortedByDescending { it.id in illustrations } }
 }
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -73,11 +94,18 @@ fun ExercisesScreen(vm: GymViewModel, title: String, onBack: (() -> Unit)? = nul
     var group by rememberSaveable { mutableStateOf<MuscleGroup?>(null) }
     var equipment by rememberSaveable { mutableStateOf<String?>(null) }
     var favorites by rememberSaveable { mutableStateOf(false) }
+    var illustrated by rememberSaveable { mutableStateOf(false) }
     var creating by rememberSaveable { mutableStateOf(false) }
 
     val equipments = remember(all) { all.orEmpty().map { it.equipment }.filter { it.isNotEmpty() }.distinct().sorted() }
-    val sections = remember(all, query, group, equipment, favorites) {
-        filterExercises(all.orEmpty(), query, group, equipment, favorites)
+    val sections = remember(all, query, group, equipment, favorites, illustrated) {
+        filterExercises(all.orEmpty(), query, group, equipment, favorites, illustrated)
+    }
+
+    // With nothing chosen, start from a picture of the body instead of 897 names.
+    val landing = query.isBlank() && group == null && equipment == null && !favorites && !illustrated
+    BackHandler(enabled = !landing) {
+        query = ""; group = null; equipment = null; favorites = false; illustrated = false
     }
 
     Scaffold(
@@ -95,26 +123,28 @@ fun ExercisesScreen(vm: GymViewModel, title: String, onBack: (() -> Unit)? = nul
                 leadingIcon = { Icon(Icons.Default.Search, null) },
                 singleLine = true,
             )
-            // Wraps so every muscle group stays in view; the longer equipment list scrolls.
-            FlowRow(
+            // Wraps so every muscle group stays in view; the longer second row scrolls.
+            if (!landing) FlowRow(
                 Modifier.padding(horizontal = 16.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 MuscleGroup.entries.forEach {
                     FilterChip(group == it, { group = if (group == it) null else it }, { Text(it.label) })
                 }
-                FilterChip(favorites, { favorites = !favorites }, { Text("Favorites") })
             }
             LazyRow(
                 contentPadding = PaddingValues(horizontal = 16.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                items(equipments) {
+                item { FilterChip(illustrated, { illustrated = !illustrated }, { Text("With diagram") }) }
+                item { FilterChip(favorites, { favorites = !favorites }, { Text("Favorites") }) }
+                if (!landing) items(equipments) {
                     FilterChip(equipment == it, { equipment = if (equipment == it) null else it }, { Text(it.titled()) })
                 }
             }
             when {
                 all.isNullOrEmpty() -> EmptyMessage("Loading exercises…")
+                landing -> GroupGrid(all.orEmpty()) { group = it }
                 sections.isEmpty() -> EmptyMessage("No exercises match these filters.")
                 else -> LazyColumn(Modifier.fillMaxSize()) {
                     sections.forEach { (muscle, exercises) ->
@@ -124,11 +154,12 @@ fun ExercisesScreen(vm: GymViewModel, title: String, onBack: (() -> Unit)? = nul
                                 Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface)
                                     .padding(horizontal = 16.dp, vertical = 8.dp),
                                 style = MaterialTheme.typography.titleSmall,
-                                color = MaterialTheme.colorScheme.primary,
+                                color = groupOf(muscle).color,
                             )
                         }
                         items(exercises, key = { it.id }) { e ->
                             ListItem(
+                                leadingContent = { ExerciseThumb(e.id, e.muscle, e.equipment) },
                                 headlineContent = { Text(e.name) },
                                 supportingContent = { Text(e.tagline()) },
                                 trailingContent = { FavoriteButton(vm, e) },
@@ -146,6 +177,29 @@ fun ExercisesScreen(vm: GymViewModel, title: String, onBack: (() -> Unit)? = nul
         group = null
         equipment = null
         favorites = false
+    }
+}
+
+@Composable
+private fun GroupGrid(all: List<Exercise>, onSelect: (MuscleGroup) -> Unit) = LazyVerticalGrid(
+    GridCells.Fixed(2), Modifier.fillMaxSize(),
+    contentPadding = PaddingValues(16.dp),
+    horizontalArrangement = Arrangement.spacedBy(12.dp),
+    verticalArrangement = Arrangement.spacedBy(12.dp),
+) {
+    items(MuscleGroup.entries) { group ->
+        val color = group.color
+        Row(
+            Modifier.clip(RoundedCornerShape(20.dp)).background(color.copy(alpha = 0.14f))
+                .clickable { onSelect(group) }.padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text(group.label, style = MaterialTheme.typography.titleMedium, color = color)
+                Text("${all.count { it.muscle in group.muscles }}", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            BodyMap(group.back, group.muscles, emptyList(), color, Modifier.height(116.dp))
+        }
     }
 }
 
@@ -212,11 +266,35 @@ private fun <T> Dropdown(label: String, options: List<T>, selected: T, text: (T)
 }
 
 @Composable
+private fun Step(number: Int, text: String, accent: Color) = Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+    Box(
+        Modifier.size(28.dp).clip(CircleShape).background(accent.copy(alpha = 0.16f)),
+        contentAlignment = Alignment.Center,
+    ) { Text("$number", style = MaterialTheme.typography.labelLarge, color = accent) }
+    Text(text, Modifier.weight(1f).padding(top = 2.dp))
+}
+
+@Composable
+private fun Avoid(text: String) = Row(
+    Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp))
+        .background(MaterialTheme.colorScheme.secondaryContainer).padding(16.dp),
+    horizontalArrangement = Arrangement.spacedBy(12.dp),
+) {
+    val color = MaterialTheme.colorScheme.onSecondaryContainer
+    Icon(Icons.Default.Warning, null, tint = color)
+    Column {
+        Text("Common mistake", style = MaterialTheme.typography.labelLarge, color = color)
+        Text(text, color = color)
+    }
+}
+
+@Composable
 fun ExerciseDetailScreen(vm: GymViewModel, id: String, onBack: () -> Unit) {
     val exercise by remember(id) { vm.dao.exercise(id) }.collectAsStateWithLifecycle(null)
     val logged by remember(id) { vm.dao.loggedSets(id) }.collectAsStateWithLifecycle(emptyList())
     val profile by vm.profile.collectAsStateWithLifecycle()
     var deleting by rememberSaveable { mutableStateOf(false) }
+    var detailed by rememberSaveable { mutableStateOf(false) }
     val e = exercise
 
     Scaffold(
@@ -230,6 +308,8 @@ fun ExerciseDetailScreen(vm: GymViewModel, id: String, onBack: () -> Unit) {
         },
     ) { padding ->
         if (e == null) return@Scaffold
+        val accent = groupOf(e.muscle).color
+        val art = illustrations[e.id]
         LazyColumn(
             Modifier.fillMaxSize().padding(padding),
             contentPadding = PaddingValues(16.dp),
@@ -239,13 +319,38 @@ fun ExerciseDetailScreen(vm: GymViewModel, id: String, onBack: () -> Unit) {
                 Text(e.name, style = MaterialTheme.typography.headlineSmall)
                 Text(e.tagline(), color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
+            if (art != null) {
+                item { FigurePanel(art, e.name, accent) }
+                itemsIndexed(art.movement.steps) { i, step -> Step(i + 1, step, accent) }
+                item { Avoid(art.movement.avoid) }
+            }
             item {
-                Text("Targets: ${e.muscle.titled()}")
-                if (e.secondaryMuscles.isNotEmpty()) Text("Also works: ${e.secondaryMuscles}")
+                val secondary = e.secondaryMuscles.split(", ").filter { it.isNotEmpty() }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text("Main muscle", style = MaterialTheme.typography.labelMedium)
+                        Text(e.muscle.titled(), style = MaterialTheme.typography.titleMedium, color = accent)
+                        if (secondary.isNotEmpty()) {
+                            Text("Also works", Modifier.padding(top = 8.dp), style = MaterialTheme.typography.labelMedium)
+                            Text(secondary.joinToString(", ").titled())
+                        }
+                    }
+                    listOf(false, true).forEach { BodyMap(it, listOf(e.muscle), secondary, accent, Modifier.height(180.dp)) }
+                }
             }
             if (e.instructions.isNotEmpty()) {
-                item { Text("How to", style = MaterialTheme.typography.titleMedium) }
-                items(e.instructions.lines().mapIndexed { i, step -> "${i + 1}. $step" }) { Text(it) }
+                if (art != null) {
+                    item {
+                        TextButton({ detailed = !detailed }) {
+                            Text(if (detailed) "Hide full instructions" else "Read full instructions")
+                        }
+                    }
+                } else {
+                    item { Text("How to do it", style = MaterialTheme.typography.titleMedium) }
+                }
+                if (art == null || detailed) {
+                    itemsIndexed(e.instructions.lines()) { i, step -> Step(i + 1, step, accent) }
+                }
             }
             item { Text("Your history", style = MaterialTheme.typography.titleMedium) }
             if (logged.isEmpty()) {
