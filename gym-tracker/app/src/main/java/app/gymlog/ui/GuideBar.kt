@@ -25,6 +25,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.core.content.edit
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -99,10 +101,46 @@ fun GuideBar(vm: GymViewModel, workout: WorkoutFull, next: NextSet?, unit: Weigh
                 // Full width, so long names wrap instead of being cut off.
                 Text("${if (left > 0) "Next" else "Now"}: ${next.item.exercise.name}", style = MaterialTheme.typography.titleSmall)
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text(next.progress(unit), Modifier.weight(1f))
-                    Button({ vm.completeSet(workout, next.set) }, enabled = next.set.reps > 0) { Text("Set done") }
+                    SetSteppers(vm, next, unit, Modifier.weight(1f))
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text("Set ${next.number} of ${next.item.sets.size}")
+                        Button({ vm.completeSet(workout, next.set) }, enabled = next.set.reps > 0) { Text("Set done") }
+                    }
                 }
             }
         }
     }
 }
+
+/** Adjusts the current set without typing. */
+@Composable
+private fun SetSteppers(vm: GymViewModel, next: NextSet, unit: WeightUnit, modifier: Modifier) {
+    val exercises by vm.exercises.collectAsStateWithLifecycle()
+    val focus = LocalFocusManager.current
+    val set = next.set
+    val measure = next.item.exercise.measure
+    val name = "set ${next.number} of ${next.item.exercise.name}"
+    val step = weightStep(exercises?.find { it.id == next.item.exercise.exerciseId }?.equipment, unit)
+    // Leaving the text field first lets it show the new value.
+    fun weight(by: Double) { focus.clearFocus(); vm.write { changeSet(set.id, weight = { addWeight(it, by, unit) }) } }
+    fun count(by: Int) { focus.clearFocus(); vm.write { changeSet(set.id, reps = { addCount(it, by) }) } }
+
+    Column(modifier) {
+        Stepper(
+            if (set.weightKg > 0) "${unit.format(set.weightKg)} ${unit.label}" else "No weight",
+            "weight for $name", set.weightKg > 0, { weight(-step) }, { weight(step) },
+        )
+        Stepper(
+            formatSet(set.reps, 0.0, measure, unit), "${measure.label.lowercase()} for $name", set.reps > 1,
+            { count(-countStep(measure)) }, { count(countStep(measure)) },
+        )
+    }
+}
+
+@Composable
+private fun Stepper(value: String, what: String, canLower: Boolean, onLower: () -> Unit, onRaise: () -> Unit) =
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        StepButton("−", "Lower $what", canLower, onLower)
+        Text(value, Modifier.weight(1f), textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium)
+        StepButton("+", "Raise $what", onClick = onRaise)
+    }

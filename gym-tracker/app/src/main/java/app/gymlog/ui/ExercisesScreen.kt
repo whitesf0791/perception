@@ -360,13 +360,13 @@ fun ExerciseDetailScreen(vm: GymViewModel, id: String, onBack: () -> Unit) {
                         }
                     }
                 } else {
-                    item { Text("How to do it", style = MaterialTheme.typography.titleMedium) }
+                    item { Text("How to do it", Modifier.heading(), style = MaterialTheme.typography.titleMedium) }
                 }
                 if (art == null || detailed) {
                     itemsIndexed(e.instructions.lines()) { i, step -> Step(i + 1, step, accent) }
                 }
             }
-            item { Text("Your progress", style = MaterialTheme.typography.titleLarge) }
+            item { Text("Your progress", Modifier.heading(), style = MaterialTheme.typography.titleLarge) }
             exerciseProgress(id, logged, profile.unit)
         }
     }

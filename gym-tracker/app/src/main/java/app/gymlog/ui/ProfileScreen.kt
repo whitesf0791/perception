@@ -4,7 +4,6 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -29,7 +28,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -55,9 +53,7 @@ fun ProfileScreen(vm: GymViewModel) {
                 BodyFields(profile, vm::saveProfile)
             }
             Section("App settings") {
-                Choice("Units", WeightUnit.entries, { if (it == WeightUnit.KG) "Metric (kg, cm)" else "US (lb, ft)" }, { it == profile.unit }) {
-                    vm.saveProfile(profile.copy(unit = it))
-                }
+                UnitChoice(profile, vm::saveProfile)
             }
             Section("Backup") { BackupControls(vm) }
             Section("Privacy and credits") {
@@ -73,10 +69,10 @@ fun ProfileScreen(vm: GymViewModel) {
 }
 
 @Composable
-private fun Section(title: String, content: @Composable () -> Unit) = Card(Modifier.fillMaxWidth()) {
+fun Section(title: String, content: @Composable () -> Unit) = Card(Modifier.fillMaxWidth()) {
     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Text(
-            title, Modifier.semantics { heading() },
+            title, Modifier.heading(),
             style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary,
         )
         content()
@@ -84,7 +80,7 @@ private fun Section(title: String, content: @Composable () -> Unit) = Card(Modif
 }
 
 @Composable
-private fun NameAndYear(profile: Profile, onSave: (Profile) -> Unit) {
+fun NameAndYear(profile: Profile, onSave: (Profile) -> Unit) {
     var name by rememberSaveable { mutableStateOf(profile.name) }
     var year by rememberSaveable { mutableStateOf(profile.birthYear?.toString().orEmpty()) }
     val thisYear = LocalDate.now().year
@@ -114,26 +110,37 @@ private fun NameAndYear(profile: Profile, onSave: (Profile) -> Unit) {
 }
 
 @Composable
+fun UnitChoice(profile: Profile, onSave: (Profile) -> Unit) =
+    Choice("Units", WeightUnit.entries, { if (it == WeightUnit.KG) "Metric (kg, cm)" else "US (lb, ft)" }, { it == profile.unit }) {
+        onSave(profile.copy(unit = it))
+    }
+
+@Composable
 private fun BackupControls(vm: GymViewModel) {
-    val message by vm.backupMessage.collectAsStateWithLifecycle()
     val export = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) {
         if (it != null) vm.exportTo(it)
     }
+    Text(
+        "Export saves your workouts, routines, exercises and profile to a file you choose. The file isn't encrypted.",
+        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    Button({ export.launch("gymlog-backup-${LocalDate.now()}.json") }) { Text("Export") }
+    ImportControls(vm)
+}
+
+/** Also shows the result of an export, so there is one message at a time. */
+@Composable
+fun ImportControls(vm: GymViewModel) {
+    val message by vm.backupMessage.collectAsStateWithLifecycle()
     val import = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) {
         if (it != null) vm.importFrom(it)
     }
     DisposableEffect(Unit) { onDispose { vm.clearBackupMessage() } }
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(
-            "Saves your workouts, routines, exercises and profile to a file you choose. Importing adds what's " +
-                "missing and never overwrites what's on this phone. The file isn't encrypted.",
-            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button({ export.launch("gymlog-backup-${LocalDate.now()}.json") }) { Text("Export") }
-            // Some file apps don't recognize .json, so accept the types they report instead.
-            OutlinedButton({ import.launch(arrayOf("application/json", "application/octet-stream", "text/plain")) }) { Text("Import") }
-        }
-        message?.let { Text(it, Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
-    }
+    Text(
+        "Import adds what's missing from a backup and never overwrites what's on this phone.",
+        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    // Some file apps don't recognize .json, so accept the types they report instead.
+    OutlinedButton({ import.launch(arrayOf("application/json", "application/octet-stream", "text/plain")) }) { Text("Import") }
+    message?.let { Text(it, Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
 }

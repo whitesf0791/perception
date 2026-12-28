@@ -48,6 +48,8 @@ class GymViewModel(app: Application) : AndroidViewModel(app) {
 
     val dao = repo.dao
     val profile = container.profiles.profile
+    val setupDone = container.profiles.setupDone
+    fun finishSetup() = container.profiles.finishSetup()
 
     // Null means "not loaded yet", so screens don't flash an empty state.
     val exercises = dao.exercises().state()
@@ -63,13 +65,18 @@ class GymViewModel(app: Application) : AndroidViewModel(app) {
     val health = _health.asStateFlow()
     private var healthJob: Job? = null
 
-    private val _plan = MutableStateFlow<Plan?>(null)
+    private val _plan = MutableStateFlow(container.plans.load())
     val plan = _plan.asStateFlow()
+
+    init { viewModelScope.launch { _plan.collect(container.plans::save) } }
+
+    fun discardPlan() { _plan.value = null }
+    fun planUsed() = _plan.update { it?.copy(used = true) }
 
     fun generate(request: PlanRequest, version: Int = 0) =
         write { _plan.value = generatePlan(request, lastSessions(), version) }
 
-    fun editPlan(change: (List<PlanItem>) -> List<PlanItem>) = _plan.update { it?.copy(items = change(it.items)) }
+    fun editPlan(change: (List<PlanItem>) -> List<PlanItem>) = _plan.update { it?.copy(items = change(it.items), used = false) }
 
     /** [onNone] runs when no other exercise fits the same target and equipment. */
     fun swap(exerciseId: String, onNone: () -> Unit) = write {
@@ -78,7 +85,7 @@ class GymViewModel(app: Application) : AndroidViewModel(app) {
         if (index < 0) return@write
         val next = swapItem(plan, index, lastSessions())
         if (next == null) onNone()
-        else _plan.value = plan.copy(items = plan.items.toMutableList().also { it[index] = next })
+        else _plan.value = plan.copy(items = plan.items.toMutableList().also { it[index] = next }, used = false)
     }
 
     val rest = container.rest

@@ -61,6 +61,16 @@ class ProfileStore(context: Context) {
     )
     val profile = state.asStateFlow()
 
+    private val setup = MutableStateFlow(prefs.contains("setup") || prefs.contains("name"))
+
+    /** False only on a phone where the app has never been used. */
+    val setupDone = setup.asStateFlow()
+
+    fun finishSetup() {
+        prefs.edit { putBoolean("setup", true) }
+        setup.value = true
+    }
+
     fun save(profile: Profile) {
         prefs.edit {
             putString("name", profile.name)

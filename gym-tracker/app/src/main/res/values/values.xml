@@ -2,5 +2,9 @@
 <resources>
     <string name="app_name">Gym Log</string>
     <color name="ic_launcher_background">#2447D8</color>
-    <style name="Theme.GymLog" parent="android:Theme.Material.Light.NoActionBar" />
+    <!-- Matches the app's own background, so starting up doesn't flash. The dark one is in values-night. -->
+    <color name="window_background">#F7F8FF</color>
+    <style name="Theme.GymLog" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window_background</item>
+    </style>
 </resources>

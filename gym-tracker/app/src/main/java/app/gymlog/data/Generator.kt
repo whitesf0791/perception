@@ -155,9 +155,13 @@ data class PlanItem(
     val sets: Int, val reps: Int, val weightKg: Double, val fromHistory: Boolean,
 )
 
-/** [missing] lists targets that nothing in the chosen equipment can train. */
+/**
+ * [missing] lists targets that nothing in the chosen equipment can train.
+ * [used] means it was started or saved as it is, so there is nothing left to lose.
+ */
 data class Plan(
     val request: PlanRequest, val items: List<PlanItem>, val missing: List<MuscleGroup>, val version: Int,
+    val used: Boolean = false,
 ) {
     val name
         get() = request.groups.sortedBy { it.ordinal }.let { groups ->

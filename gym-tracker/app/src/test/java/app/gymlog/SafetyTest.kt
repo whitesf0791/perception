@@ -9,20 +9,27 @@ import androidx.test.core.app.ApplicationProvider
 import app.gymlog.data.Backup
 import app.gymlog.data.BackupException
 import app.gymlog.data.Experience
+import app.gymlog.data.Gear
+import app.gymlog.data.Goal
 import app.gymlog.data.GymDatabase
 import app.gymlog.data.GymRepository
 import app.gymlog.data.Measure
 import app.gymlog.data.MuscleGroup
+import app.gymlog.data.PlanRequest
+import app.gymlog.data.PlanStore
 import app.gymlog.data.Profile
 import app.gymlog.data.RestTimer
 import app.gymlog.data.ProfileStore
 import app.gymlog.data.Sex
 import app.gymlog.data.Target
 import app.gymlog.data.WeightUnit
+import app.gymlog.data.generatePlan
 import app.gymlog.data.isPair
 import app.gymlog.data.parseExercises
 import app.gymlog.data.readBackup
 import app.gymlog.data.writeBackup
+import app.gymlog.ui.addCount
+import app.gymlog.ui.addWeight
 import app.gymlog.ui.rows
 import app.gymlog.ui.toDraft
 import kotlinx.coroutines.flow.first
@@ -115,6 +122,58 @@ class SafetyTest {
             assertEquals(Sex.MALE, readBackup(file.replace("\"sex\"", "\"other\"")).profile.sex)
         }
     }
+
+    @Test fun `exercises keep a new order and later additions go last`() = runBlocking {
+        val repo = repo()
+        val ids = listOf(press, "Barbell_Squat", "Plank")
+        repo.saveTargets("R", ids.map { Target(it, 3, 10, 0.0) })
+        suspend fun routine() = repo.dao.routines().first().single()
+        repo.orderRoutine(routine().items.map { it.item.id }.reversed())
+        assertEquals(ids.reversed(), routine().items.map { it.item.exerciseId })
+        repo.addToRoutine(routine().routine.id, "Pushups")
+        assertEquals(ids.reversed() + "Pushups", routine().items.map { it.item.exerciseId })
+
+        repo.startRoutine(routine().routine.id)
+        suspend fun active() = repo.dao.activeWorkout().first()!!
+        repo.orderWorkout(active().items.map { it.exercise.id }.let { it.drop(1) + it.first() })
+        assertEquals(listOf("Barbell_Squat", press, "Pushups", "Plank"), active().items.map { it.exercise.exerciseId })
+    }
+
+    @Test fun `a built workout survives a restart, and a damaged one is ignored`() {
+        val request = PlanRequest(
+            170.0, 70.0, null, Experience.SOME, Goal.STRENGTH, setOf(MuscleGroup.LEGS, MuscleGroup.CORE), Gear.entries.toSet(), 45,
+            WeightUnit.LB, Sex.FEMALE,
+        )
+        for (plan in listOf(generatePlan(request, emptyMap(), 2), generatePlan(request.copy(age = 40, gear = emptySet()), emptyMap()).copy(used = true))) {
+            PlanStore(context).save(plan)
+            assertEquals(plan, PlanStore(context).load())
+        }
+        context.getSharedPreferences("plan", Context.MODE_PRIVATE).edit().putString("plan", "{\"items\":[]}").commit()
+        assertNull(PlanStore(context).load())
+        PlanStore(context).save(null)
+        assertNull(PlanStore(context).load())
+    }
+
+    @Test fun `weight steps stay exact in either unit`() {
+        var kg = WeightUnit.LB.toKg(132.5)
+        repeat(200) { kg = addWeight(kg, 5.0, WeightUnit.LB) }
+        repeat(200) { kg = addWeight(kg, -5.0, WeightUnit.LB) }
+        assertEquals("132.5", WeightUnit.LB.format(kg))
+        assertEquals(0.0, addWeight(1.0, -2.5, WeightUnit.KG), 0.0)
+        assertEquals(1, addCount(3, -5))
+    }
+
+    @Test fun `setup is only for phones where the app was never used`() {
+        assertFalse(ProfileStore(context).setupDone.value)
+        ProfileStore(context).finishSetup()
+        assertTrue(ProfileStore(context).setupDone.value)
+        val prefs = context.getSharedPreferences("profile", Context.MODE_PRIVATE)
+        prefs.edit().clear().putString("name", "").commit()
+        assertTrue(ProfileStore(context).setupDone.value)
+    }
+
+    @Test @Config(qualifiers = "night") fun `starting in dark mode has a dark background`() =
+        assertEquals(0xFF0F1220.toInt(), context.getColor(R.color.window_background))
 
     @Test fun `a pair counts both weights`() = runBlocking {
         val repo = repo()

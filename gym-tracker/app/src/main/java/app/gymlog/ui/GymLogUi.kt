@@ -56,6 +56,11 @@ fun GymLogUi(vm: GymViewModel = viewModel()) = GymTheme {
         value = withContext(Dispatchers.Default) { loadBodyArt(context, profile.sex) }
     }
 
+    val setupDone by vm.setupDone.collectAsStateWithLifecycle()
+    if (!setupDone) {
+        SetupScreen(vm)
+        return@GymTheme
+    }
     CompositionLocalProvider(LocalBodyArt provides bodyArt) { Scaffold(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         bottomBar = {
@@ -94,6 +99,7 @@ fun GymLogUi(vm: GymViewModel = viewModel()) = GymTheme {
                     onOpenExercise = { nav.navigate("exercise/$it") },
                     onOpenProgram = { nav.navigate("program/$it") },
                     onBuild = { nav.navigate("build") },
+                    onOpenPlan = { nav.navigate("plan") },
                 )
             }
             composable(Tab.EXERCISES.route) {

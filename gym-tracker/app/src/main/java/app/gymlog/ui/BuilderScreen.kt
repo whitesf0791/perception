@@ -98,7 +98,7 @@ fun BodyFields(profile: Profile, onSave: (Profile) -> Unit) {
             )
         }
         // The labels are only units, because longer ones get cut off with large text.
-        Text("Height and weight", style = MaterialTheme.typography.titleMedium)
+        Text("Height and weight", Modifier.heading(), style = MaterialTheme.typography.titleMedium)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             val bad = heightTyped && profile.heightCm == null
             if (metric) {
@@ -131,7 +131,7 @@ private fun NumberField(label: String, value: String, isError: Boolean, modifier
 @Composable
 fun <T> Choice(title: String, options: List<T>, label: (T) -> String, selected: (T) -> Boolean, onClick: (T) -> Unit) =
     Column {
-        Text(title, style = MaterialTheme.typography.titleMedium)
+        Text(title, Modifier.heading(), style = MaterialTheme.typography.titleMedium)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             options.forEach { FilterChip(selected(it), { onClick(it) }, { Text(label(it)) }) }
         }
@@ -157,7 +157,7 @@ fun BuilderScreen(vm: GymViewModel, onBack: () -> Unit, onBuilt: () -> Unit) {
             BodyFields(profile, vm::saveProfile)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text("Target muscles", style = MaterialTheme.typography.titleMedium)
+                    Text("Target muscles", Modifier.heading(), style = MaterialTheme.typography.titleMedium)
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         val all = groups.size == trainableGroups.size
                         FilterChip(all, { groups = if (all) emptySet() else trainableGroups.toSet() }, { Text("Full body") })
@@ -211,7 +211,9 @@ fun PlanScreen(vm: GymViewModel, onBack: () -> Unit, onOpenExercise: (String) ->
     val active by vm.active.collectAsStateWithLifecycle()
     val busy = active?.value != null
     val undo = rememberUndo()
-    var saved by rememberSaveable(current?.version) { mutableStateOf(false) }
+    // Any edit clears "used", so an edited plan can be saved again.
+    var savedOnce by rememberSaveable(current?.version) { mutableStateOf(false) }
+    val saved = savedOnce && current?.used == true
     var noSwap by rememberSaveable(current?.version) { mutableStateOf<String?>(null) }
 
     Scaffold(
@@ -230,7 +232,6 @@ fun PlanScreen(vm: GymViewModel, onBack: () -> Unit, onOpenExercise: (String) ->
         val targets = plan.items.map { Target(it.exerciseId, it.sets, it.reps, it.weightKg) }
         fun edit(id: String, change: (PlanItem) -> PlanItem) {
             vm.editPlan { items -> items.map { if (it.exerciseId == id) change(it) else it } }
-            saved = false
         }
         LazyColumn(
             Modifier.fillMaxSize().padding(padding).imePadding(),
@@ -257,11 +258,11 @@ fun PlanScreen(vm: GymViewModel, onBack: () -> Unit, onOpenExercise: (String) ->
             item {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(
-                        { vm.write { startTargets(plan.name, targets) }; onStarted() },
+                        { vm.write { startTargets(plan.name, targets) }; vm.planUsed(); onStarted() },
                         enabled = active != null && !busy && targets.isNotEmpty(),
                     ) { Text("Start now") }
                     OutlinedButton(
-                        { vm.write { saveTargets(plan.name, targets) }; saved = true },
+                        { vm.write { saveTargets(plan.name, targets) }; vm.planUsed(); savedOnce = true },
                         enabled = !saved && targets.isNotEmpty(),
                     ) { Text(if (saved) "Saved" else "Save routine") }
                 }
@@ -277,13 +278,11 @@ fun PlanScreen(vm: GymViewModel, onBack: () -> Unit, onOpenExercise: (String) ->
                     onRemove = {
                         val index = plan.items.indexOf(item)
                         vm.editPlan { items -> items.filter { it.exerciseId != item.exerciseId } }
-                        saved = false
                         undo.offer("${e.name} removed") {
                             vm.editPlan { items ->
                                 if (items.any { it.exerciseId == item.exerciseId }) items
                                 else items.toMutableList().apply { add(index.coerceAtMost(size), item) }
                             }
-                            saved = false
                         }
                     },
                     onOpen = { onOpenExercise(item.exerciseId) },
@@ -294,7 +293,7 @@ fun PlanScreen(vm: GymViewModel, onBack: () -> Unit, onOpenExercise: (String) ->
                             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                         TextButton(
-                            { saved = false; vm.swap(item.exerciseId) { noSwap = item.exerciseId } },
+                            { vm.swap(item.exerciseId) { noSwap = item.exerciseId } },
                             enabled = noSwap != item.exerciseId,
                         ) { Text(if (noSwap == item.exerciseId) "No alternative" else "Swap") }
                     }
@@ -306,6 +305,11 @@ fun PlanScreen(vm: GymViewModel, onBack: () -> Unit, onOpenExercise: (String) ->
                         "add a little weight next time. The builder does this for you once you've logged an exercise.",
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+            }
+            item {
+                AddOrReorder(null, plan.items.mapIndexed { i, item -> i.toLong() to exercises?.find { it.id == item.exerciseId }?.name.orEmpty() }) { order ->
+                    vm.editPlan { items -> order.map { items[it.toInt()] } }
+                }
             }
         }
     }

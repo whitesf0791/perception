@@ -75,6 +75,7 @@ open class ProgressFlowTest {
     @Test fun `see progress by week and by exercise`() {
         val app = rule.activity.application as GymLogApp
         app.profiles.save(Profile("Sam", 1990, WeightUnit.LB, sex = Sex.MALE))
+        app.profiles.finishSetup()
         waitText("Ready, Sam")
         rule.onNodeWithText("History").performClick()
         waitText("Finished workouts appear here.")

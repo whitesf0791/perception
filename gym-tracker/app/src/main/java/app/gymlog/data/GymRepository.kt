@@ -169,6 +169,19 @@ class GymRepository(private val context: Context, private val db: GymDatabase) {
         dao.setFinished(workoutId, System.currentTimeMillis())
     }
 
+    suspend fun orderRoutine(ids: List<Long>) =
+        db.withTransaction { ids.forEachIndexed { i, id -> dao.setRoutinePosition(id, i) } }
+
+    suspend fun orderWorkout(ids: List<Long>) =
+        db.withTransaction { ids.forEachIndexed { i, id -> dao.setWorkoutPosition(id, i) } }
+
+    /** Changes a set based on what is stored now, so quick repeated taps all count. */
+    suspend fun changeSet(id: Long, weight: (Double) -> Double = { it }, reps: (Int) -> Int = { it }) = db.withTransaction {
+        val set = dao.getSet(id) ?: return@withTransaction
+        dao.setWeight(id, weight(set.weightKg))
+        dao.setReps(id, reps(set.reps))
+    }
+
     /** Undoes a removal. Keeps the ID, so the set returns to its place; its exercise may be gone by now. */
     suspend fun restoreSet(set: SetEntry) = db.withTransaction {
         if (dao.hasWorkoutExercise(set.workoutExerciseId)) dao.insertSet(set)

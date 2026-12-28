@@ -17,11 +17,9 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.Card
-import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.Text
@@ -64,9 +62,8 @@ fun RoutineScreen(vm: GymViewModel, id: Long, onBack: () -> Unit, onAddExercise:
         ) {
             items(routine?.items.orEmpty(), key = { it.item.id }) { RoutineExerciseCard(vm, it, profile.unit, undo) }
             item {
-                OutlinedButton(onAddExercise, Modifier.fillMaxWidth()) {
-                    Icon(Icons.Default.Add, null)
-                    Text("Add exercise", Modifier.padding(start = 8.dp))
+                AddOrReorder(onAddExercise, routine?.items.orEmpty().map { it.item.id to it.exercise.name }) {
+                    vm.write { orderRoutine(it) }
                 }
             }
         }
@@ -126,14 +123,15 @@ fun TargetCard(
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text("Sets", Modifier.weight(1f))
-            FilledTonalIconButton({ onSets(sets - 1) }, enabled = sets > 1) { Text("−") }
+            StepButton("−", "Remove a set of ${exercise.name}", sets > 1) { onSets(sets - 1) }
             Text("$sets", Modifier.padding(horizontal = 12.dp), style = MaterialTheme.typography.titleMedium)
-            FilledTonalIconButton({ onSets(sets + 1) }, enabled = sets < 20) { Text("+") }
+            StepButton("+", "Add a set of ${exercise.name}", sets < 20) { onSets(sets + 1) }
         }
-        Row(Modifier.padding(end = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            WeightField(key, weightKg, unit, Modifier.weight(1f), isPair(exercise.id), onWeight)
-            CountField(key, reps, exercise.measure, Modifier.weight(1f), onReps)
-        }
+        WeightField(
+            key, weightKg, unit, Modifier.fillMaxWidth(), isPair(exercise.id),
+            step = weightStep(exercise.equipment, unit), name = exercise.name, onChange = onWeight,
+        )
+        CountField(key, reps, exercise.measure, Modifier.fillMaxWidth(), steps = true, name = exercise.name, onChange = onReps)
         footer()
     }
 }

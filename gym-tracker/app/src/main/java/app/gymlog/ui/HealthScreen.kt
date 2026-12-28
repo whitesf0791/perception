@@ -148,7 +148,7 @@ private fun TopicList(topics: List<HealthTopic>, age: Int, sex: Sex, onOpen: (He
         val category = categoryOf(name)
         item(key = "category-$name") {
             Text(
-                category.title, Modifier.padding(top = 14.dp),
+                category.title, Modifier.heading().padding(top = 14.dp),
                 style = MaterialTheme.typography.titleMedium, color = category.color,
             )
         }
@@ -219,7 +219,7 @@ private fun TopicDetail(topic: HealthTopic, screenTitle: String, onBack: () -> U
             cards.forEachIndexed { i, card ->
                 if (card.group.isNotEmpty() && card.group != cards.getOrNull(i - 1)?.group) {
                     item(key = "group-$i") {
-                        Text(card.group, Modifier.padding(top = 14.dp), style = MaterialTheme.typography.titleMedium, color = color)
+                        Text(card.group, Modifier.heading().padding(top = 14.dp), style = MaterialTheme.typography.titleMedium, color = color)
                     }
                 }
                 item(key = "card-$i") {
@@ -240,7 +240,7 @@ private fun SectionCard(card: HealthCard, color: Color, open: Boolean, onToggle:
         Modifier.fillMaxWidth().clickable(onClickLabel = if (open) "Collapse" else "Expand", onClick = onToggle).padding(16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(card.title, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+        Text(card.title, Modifier.weight(1f).heading(), style = MaterialTheme.typography.titleMedium)
         Icon(if (open) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown, null, tint = color)
     }
     if (open) {

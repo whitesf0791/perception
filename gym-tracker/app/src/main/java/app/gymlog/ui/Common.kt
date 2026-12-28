@@ -1,6 +1,7 @@
 package app.gymlog.ui
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -20,6 +21,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -28,6 +30,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
@@ -44,11 +49,14 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
+/** Lets screen reader users jump from section to section. */
+fun Modifier.heading() = semantics { heading() }
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun GymTopBar(title: String, onBack: (() -> Unit)? = null, actions: @Composable RowScope.() -> Unit = {}) {
     TopAppBar(
-        title = { Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+        title = { Text(title, Modifier.heading(), maxLines = 1, overflow = TextOverflow.Ellipsis) },
         navigationIcon = {
             if (onBack != null) {
                 IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") }
@@ -100,37 +108,78 @@ fun NameDialog(title: String, initial: String = "", onDismiss: () -> Unit, onSav
 /**
  * Number fields own their text while on screen and push valid values out. Feeding the stored
  * value back in on every keystroke would eat input such as a trailing decimal point.
+ * With [live], a field that isn't being typed in follows changes made elsewhere, such as by the follow-along bar.
  */
 @Composable
 fun WeightField(
-    key: Any, weightKg: Double, unit: WeightUnit, modifier: Modifier, pair: Boolean = false, onChange: (Double) -> Unit,
+    key: Any, weightKg: Double, unit: WeightUnit, modifier: Modifier, pair: Boolean = false, live: Boolean = false,
+    step: Double? = null, name: String = "", onChange: (Double) -> Unit,
 ) {
     var text by rememberSaveable(key, unit) {
         mutableStateOf(if (weightKg == 0.0) "" else unit.format(weightKg))
     }
     val valid = parseWeight(text) != null
-    OutlinedTextField(
+    var focused by remember { mutableStateOf(false) }
+    if (live) {
+        LaunchedEffect(weightKg, focused) {
+            if (!focused && parseWeight(text)?.let(unit::toKg) != weightKg) text = if (weightKg == 0.0) "" else unit.format(weightKg)
+        }
+    }
+    val field = @Composable { m: Modifier -> OutlinedTextField(
         value = text,
         onValueChange = { text = it; parseWeight(it)?.let { value -> onChange(unit.toKg(value)) } },
-        modifier = modifier, singleLine = true, isError = !valid,
+        modifier = m.onFocusChanged { focused = it.isFocused }, singleLine = true, isError = !valid,
         label = { Text(if (pair) "${unit.label} each" else unit.label, maxLines = 1) }, placeholder = { Text("0") },
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-    )
+    ) }
+    if (step == null) {
+        field(modifier)
+        return
+    }
+    val value = unit.toKg(parseWeight(text) ?: 0.0)
+    fun change(by: Double) = addWeight(value, by, unit).let { text = if (it == 0.0) "" else unit.format(it); onChange(it) }
+    Stepped(modifier, "weight for $name", value > 0, { change(-step) }, { change(step) }, field)
 }
 
 @Composable
-fun CountField(key: Any, count: Int, measure: Measure, modifier: Modifier, onChange: (Int) -> Unit) {
+private fun Stepped(
+    modifier: Modifier, what: String, canLower: Boolean, onLower: () -> Unit, onRaise: () -> Unit,
+    field: @Composable (Modifier) -> Unit,
+) = Row(modifier, verticalAlignment = Alignment.CenterVertically) {
+    StepButton("−", "Lower $what", canLower, onLower)
+    field(Modifier.weight(1f).padding(horizontal = 4.dp))
+    StepButton("+", "Raise $what", onClick = onRaise)
+}
+
+@Composable
+fun CountField(
+    key: Any, count: Int, measure: Measure, modifier: Modifier, live: Boolean = false, steps: Boolean = false,
+    name: String = "", onChange: (Int) -> Unit,
+) {
     var text by rememberSaveable(key) { mutableStateOf(if (count == 0) "" else "$count") }
-    OutlinedTextField(
+    var focused by remember { mutableStateOf(false) }
+    if (live) {
+        LaunchedEffect(count, focused) {
+            if (!focused && (text.toIntOrNull() ?: 0) != count) text = if (count == 0) "" else "$count"
+        }
+    }
+    val field = @Composable { m: Modifier -> OutlinedTextField(
         value = text,
         onValueChange = { input ->
             text = input.filter(Char::isDigit).take(4)
             onChange(text.toIntOrNull() ?: 0)
         },
-        modifier = modifier, singleLine = true,
+        modifier = m.onFocusChanged { focused = it.isFocused }, singleLine = true,
         label = { Text(measure.label) }, placeholder = { Text("0") },
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-    )
+    ) }
+    if (!steps) {
+        field(modifier)
+        return
+    }
+    val value = text.toIntOrNull() ?: 0
+    fun change(by: Int) = addCount(value, by).let { text = "$it"; onChange(it) }
+    Stepped(modifier, "${measure.label.lowercase()} for $name", value > 1, { change(-countStep(measure)) }, { change(countStep(measure)) }, field)
 }
 
 @Composable

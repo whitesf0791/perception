@@ -21,7 +21,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -82,9 +81,8 @@ fun WorkoutEditScreen(vm: GymViewModel, onBack: () -> Unit, onAddExercise: () ->
             }
             items(draft.exercises, key = { it.key }) { DraftCard(vm, it, profile.unit) }
             item {
-                OutlinedButton(onAddExercise, Modifier.fillMaxWidth()) {
-                    Icon(Icons.Default.Add, null)
-                    Text("Add exercise", Modifier.padding(start = 8.dp))
+                AddOrReorder(onAddExercise, draft.exercises.map { it.key to it.name }) { order ->
+                    vm.editDraft { d -> d.copy(exercises = order.mapNotNull { key -> d.exercises.find { it.key == key } }) }
                 }
             }
         }

@@ -5,6 +5,7 @@ import android.graphics.Canvas
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher.Companion.keyIsDefined
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
@@ -56,6 +57,7 @@ open class BuilderFlowTest {
     @Test fun `build a workout from body measurements and follow it to the end`() {
         val app = rule.activity.application as GymLogApp
         app.profiles.save(Profile("Sam", 1990, WeightUnit.LB))
+        app.profiles.finishSetup()
         waitText("Build me a workout")
         tap("Build me a workout")
         waitText("Still needed: height, weight")
@@ -78,7 +80,15 @@ open class BuilderFlowTest {
         val before = app.gym.let { runBlocking { it.dao.routines().first().single().items } }
         rule.onAllNodesWithText("Swap")[0].performClick()
         rule.waitUntilDoesNotExist(hasText("Dumbbell Bench Press"), 15_000)
-        rule.onAllNodesWithText("+")[0].performClick()
+        rule.onAllNodes(hasContentDescription("Add a set of", substring = true))[0].performClick()
+        waitText("Save routine") // An edited workout can be saved again.
+        // Leaving without starting it keeps it on the first screen.
+        rule.onNode(hasContentDescription("Back")).performClick()
+        rule.onNode(hasContentDescription("Back")).performClick()
+        waitText("Not started yet: ")
+        shot("unfinished")
+        tap("Open")
+        waitText("sets · about")
         tap("Start now")
         waitText("Warm up first")
         shot("follow")
@@ -87,6 +97,15 @@ open class BuilderFlowTest {
         assertEquals(before.size, planned.items.size)
         assertEquals(before[0].item.sets + 1, planned.items[0].sets.size)
         val total = planned.items.sumOf { it.sets.size }
+
+        // Quick repeated taps must all count, and the row above must follow.
+        val set = planned.items[0].sets[0]
+        repeat(3) { rule.onNode(hasContentDescription("Raise weight for", substring = true)).performClick() }
+        repeat(2) { rule.onNode(hasContentDescription("Lower reps for", substring = true)).performClick() }
+        val heavier = WeightUnit.LB.format(set.weightKg + WeightUnit.LB.toKg(15.0))
+        waitText("$heavier lb")
+        waitText("${set.reps - 2} reps")
+        rule.waitUntilAtLeastOneExists(hasSetTextAction() and hasText(heavier), 5_000)
         val steps = planned.items.flatMap { item -> item.sets.indices.map { item to it + 1 } }
         steps.forEachIndexed { i, (item, number) ->
             waitText(": ${item.exercise.name}")

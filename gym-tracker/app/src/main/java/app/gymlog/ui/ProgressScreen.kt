@@ -91,7 +91,7 @@ fun LazyListScope.progressOverview(history: List<WorkoutFull>, onOpen: (String) 
     item(key = "weeks") { WeeklySets(history) }
     item(key = "title") {
         Column(Modifier.padding(top = 12.dp)) {
-            Text("By exercise", style = MaterialTheme.typography.titleLarge)
+            Text("By exercise", Modifier.heading(), style = MaterialTheme.typography.titleLarge)
             Text("Charts and personal bests.", color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
@@ -132,7 +132,7 @@ private fun WeeklySets(history: List<WorkoutFull>) {
 
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp)) {
-            Text("Sets per week", style = MaterialTheme.typography.titleLarge)
+            Text("Sets per week", Modifier.heading(), style = MaterialTheme.typography.titleLarge)
             Text(
                 "Tap a week to see it by muscle.", Modifier.padding(bottom = 12.dp),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -254,7 +254,7 @@ private fun ProgressPanel(id: String, logged: List<LoggedSet>, unit: WeightUnit)
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Column {
-            Text("Personal bests", style = MaterialTheme.typography.titleMedium)
+            Text("Personal bests", Modifier.heading(), style = MaterialTheme.typography.titleMedium)
             if (metrics.size > 1) Text("Tap one to chart it.", color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -312,7 +312,7 @@ private fun ProgressPanel(id: String, logged: List<LoggedSet>, unit: WeightUnit)
                 }
             }
         }
-        Text("Every workout", style = MaterialTheme.typography.titleMedium)
+        Text("Every workout", Modifier.heading(), style = MaterialTheme.typography.titleMedium)
     }
 }
 

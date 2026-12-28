@@ -56,6 +56,7 @@ class AppFlowTest {
     @Test fun `build a routine, log it, and review it`() {
         val app = rule.activity.application as GymLogApp
         app.profiles.save(Profile("Sam", 1990, WeightUnit.LB, sex = Sex.MALE))
+        app.profiles.finishSetup()
         val json = javaClass.getResource("/myhealthfinder.json")!!.readText()
         listOf("male", "female").forEach {
             File(app.cacheDir, "health-$it-${java.time.LocalDate.now().year - 1990}.json").writeText(json)
@@ -88,8 +89,12 @@ class AppFlowTest {
         waitText("Sets")
         rule.onNode(hasSetTextAction() and hasText("lb")).performTextInput("132.5")
         rule.onNode(hasSetTextAction() and hasText("Reps")).performTextReplacement("8")
-        tap("+")
+        rule.onNodeWithContentDescription("Add a set of", substring = true).performClick()
         waitText("4")
+        rule.onNodeWithContentDescription("Raise weight for", substring = true).performClick()
+        rule.onNode(hasSetTextAction() and hasText("137.5")).assertExists()
+        rule.onNodeWithContentDescription("Lower weight for", substring = true).performClick()
+        rule.onNode(hasSetTextAction() and hasText("132.5")).assertExists()
         shot("routine")
         rule.onNodeWithContentDescription("Back").performClick()
 

@@ -68,6 +68,7 @@ fun WorkoutScreen(
     onOpenExercise: (String) -> Unit,
     onOpenProgram: (String) -> Unit,
     onBuild: () -> Unit,
+    onOpenPlan: () -> Unit,
 ) {
     val active by vm.active.collectAsStateWithLifecycle()
     val profile by vm.profile.collectAsStateWithLifecycle()
@@ -75,17 +76,18 @@ fun WorkoutScreen(
     when {
         active == null -> Scaffold(topBar = { GymTopBar("Workout") }) { it.hashCode() }
         workout != null -> ActiveWorkout(vm, workout, profile.unit, { onAddExercise(workout.workout.id) }, onOpenExercise)
-        else -> StartWorkout(vm, profile, onEditRoutine, onOpenProgram, onBuild)
+        else -> StartWorkout(vm, profile, onEditRoutine, onOpenProgram, onBuild, onOpenPlan)
     }
 }
 
 @Composable
 private fun StartWorkout(
     vm: GymViewModel, profile: Profile,
-    onEditRoutine: (Long) -> Unit, onOpenProgram: (String) -> Unit, onBuild: () -> Unit,
+    onEditRoutine: (Long) -> Unit, onOpenProgram: (String) -> Unit, onBuild: () -> Unit, onOpenPlan: () -> Unit,
 ) {
     val exercises by vm.exercises.collectAsStateWithLifecycle()
     val routines by vm.routines.collectAsStateWithLifecycle()
+    val plan by vm.plan.collectAsStateWithLifecycle()
     var naming by rememberSaveable { mutableStateOf(false) }
 
     Scaffold(
@@ -112,11 +114,28 @@ private fun StartWorkout(
                     }
                 }
             }
+            plan?.takeIf { !it.used }?.let { plan ->
+                item {
+                    Card(Modifier.fillMaxWidth()) {
+                        Column(Modifier.padding(16.dp)) {
+                            Text("Not started yet: ${plan.name}", style = MaterialTheme.typography.titleMedium)
+                            Text(
+                                "The workout you built, ${plan.items.size} exercises, about ${plan.minutes} min.",
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Button(onOpenPlan) { Text("Open") }
+                                TextButton(vm::discardPlan) { Text("Discard") }
+                            }
+                        }
+                    }
+                }
+            }
             item {
                 OutlinedButton({ vm.write { startEmpty() } }, Modifier.fillMaxWidth()) { Text("Start empty workout") }
             }
             item {
-                Text("Ready-made", Modifier.padding(top = 12.dp, bottom = 12.dp), style = MaterialTheme.typography.titleLarge)
+                Text("Ready-made", Modifier.heading().padding(top = 12.dp, bottom = 12.dp), style = MaterialTheme.typography.titleLarge)
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     items(programsFor(profile.sex), key = { it.id }) {
                         ProgramCard(it, exercises.orEmpty(), Modifier.width(300.dp).clickable { onOpenProgram(it.id) })
@@ -125,7 +144,7 @@ private fun StartWorkout(
             }
             item {
                 Row(Modifier.padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text("My routines", Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
+                    Text("My routines", Modifier.weight(1f).heading(), style = MaterialTheme.typography.titleLarge)
                     TextButton({ naming = true }) { Text("New routine") }
                 }
             }
@@ -238,9 +257,8 @@ private fun ActiveWorkout(
                 ActiveExerciseCard(vm, workout, item, unit, undo, onOpen = { onOpenExercise(item.exercise.exerciseId) })
             }
             item {
-                OutlinedButton(onAddExercise, Modifier.fillMaxWidth()) {
-                    Icon(Icons.Default.Add, null)
-                    Text("Add exercise", Modifier.padding(start = 8.dp))
+                AddOrReorder(onAddExercise, workout.items.map { it.exercise.id to it.exercise.name }) {
+                    vm.write { orderWorkout(it) }
                 }
             }
         }
@@ -296,10 +314,10 @@ private fun ActiveExerciseCard(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         Text("${index + 1}", Modifier.widthIn(min = 20.dp), style = MaterialTheme.typography.titleSmall)
-                        WeightField(set.id, set.weightKg, unit, Modifier.weight(1f)) {
+                        WeightField(set.id, set.weightKg, unit, Modifier.weight(1f), live = true) {
                             vm.write { dao.setWeight(set.id, it) }
                         }
-                        CountField(set.id, set.reps, exercise.measure, Modifier.weight(1f)) {
+                        CountField(set.id, set.reps, exercise.measure, Modifier.weight(1f), live = true) {
                             vm.write { dao.setReps(set.id, it) }
                         }
                         Checkbox(

@@ -85,6 +85,15 @@ interface GymDao {
     @Query("UPDATE routine_exercises SET weightKg = :weightKg WHERE id = :id")
     suspend fun setRoutineWeight(id: Long, weightKg: Double)
 
+    @Query("UPDATE routine_exercises SET position = :position WHERE id = :id")
+    suspend fun setRoutinePosition(id: Long, position: Int)
+
+    @Query("UPDATE workout_exercises SET position = :position WHERE id = :id")
+    suspend fun setWorkoutPosition(id: Long, position: Int)
+
+    @Query("SELECT * FROM sets WHERE id = :id")
+    suspend fun getSet(id: Long): SetEntry?
+
     @Query("DELETE FROM routine_exercises WHERE id = :id")
     suspend fun deleteRoutineExercise(id: Long)
 
