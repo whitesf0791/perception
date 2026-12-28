@@ -1,7 +1,7 @@
 package app.gymlog.ui
 
 import android.content.Context
-import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
@@ -24,6 +24,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -35,10 +36,14 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Matrix
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -52,15 +57,21 @@ import app.gymlog.data.Hold
 import app.gymlog.data.Illustration
 import app.gymlog.data.LEG
 import app.gymlog.data.Load
-import app.gymlog.data.Part
+import app.gymlog.data.Movement
 import app.gymlog.data.Pose
 import app.gymlog.data.Pt
+import app.gymlog.data.Sex
+import app.gymlog.data.TORSO
+import app.gymlog.data.Tempo
+import app.gymlog.data.Zone
 import app.gymlog.data.bodyRegions
 import app.gymlog.data.groupOf
-import app.gymlog.data.Sex
 import app.gymlog.data.illustrations
 import app.gymlog.data.joint
+import app.gymlog.data.lerp
 import app.gymlog.data.pt
+import kotlin.math.abs
+import kotlin.math.max
 import org.json.JSONObject
 
 // ---- Exercise figures ----
@@ -68,16 +79,21 @@ import org.json.JSONObject
 private fun Pt.o() = Offset(x, y)
 private fun Pt.mirrored() = Pt(100 - x, y)
 
-private class FigureColors(val body: Color, val far: Color, val accent: Color, val gear: Color)
+/** [edge] matches the background, to separate limbs from what is behind them. */
+private class FigureColors(val body: Color, val far: Color, val accent: Color, val gear: Color, val edge: Color)
 
+/** [arrow] shows where the weight goes from here. */
 @Composable
-fun Figure(art: Illustration, progress: Float, accent: Color, modifier: Modifier = Modifier) {
+fun Figure(art: Illustration, progress: Float, accent: Color, modifier: Modifier = Modifier, arrow: Boolean = false) {
     val scheme = MaterialTheme.colorScheme
     val body = scheme.onSurface.copy(alpha = 1f)
+    // Accents are pale in dark mode, so the body has to be dim for them to stand out.
+    val dark = scheme.surface.luminance() < 0.5f
     val colors = FigureColors(
-        body = androidx.compose.ui.graphics.lerp(scheme.surface, body, 0.72f),
-        far = androidx.compose.ui.graphics.lerp(scheme.surface, body, 0.42f),
+        body = androidx.compose.ui.graphics.lerp(scheme.surface, body, if (dark) 0.4f else 0.72f),
+        far = androidx.compose.ui.graphics.lerp(scheme.surface, body, if (dark) 0.24f else 0.42f),
         accent = accent, gear = scheme.outline,
+        edge = accent.copy(alpha = 0.12f).compositeOver(scheme.surface),
     )
     Canvas(modifier) {
         val scale = size.minDimension / 108
@@ -85,31 +101,69 @@ fun Figure(art: Illustration, progress: Float, accent: Color, modifier: Modifier
             translate((size.width - 108 * scale) / 2, (size.height - 108 * scale) / 2)
             scale(scale, scale, Offset.Zero)
             translate(4f, 11f)
-        }) { drawFigure(art, art.movement.at(progress), colors) }
+        }) {
+            drawFigure(art, art.movement.at(progress), colors)
+            if (arrow) drawArrow(art.movement, colors)
+        }
     }
 }
 
 private fun DrawScope.segment(a: Pt, b: Pt, color: Color, width: Float) =
     drawLine(color, a.o(), b.o(), width, StrokeCap.Round)
 
-private fun DrawScope.limb(root: Pt, target: Pt, bone: Float, bend: Int, color: Color) {
-    val middle = joint(root, target, bone, bend)
-    segment(root, middle, color, 6.5f)
-    segment(middle, target, color, 5.5f)
+/** A limb section that narrows from [ra] to [rb]. */
+private fun DrawScope.taper(a: Pt, ra: Float, b: Pt, rb: Float, color: Color) {
+    val along = b - a
+    val across = Pt(-along.y, along.x) * (1 / max(along.length, 0.01f))
+    val points = listOf(a + across * ra, b + across * rb, b - across * rb, a - across * ra)
+    drawPath(Path().apply { moveTo(points[0].x, points[0].y); points.drop(1).forEach { lineTo(it.x, it.y) }; close() }, color)
+    drawCircle(color, ra, a.o())
+    drawCircle(color, rb, b.o())
 }
 
-/** Flat on the ground when low, otherwise square to the shin. */
-private fun DrawScope.foot(knee: Pt, ankle: Pt, color: Color, toes: Pt? = null) {
-    val shin = ankle - knee
-    val toe = if (ankle.y >= 85) pt(7, 1.5) else Pt(shin.y, -shin.x) * (7 / shin.length)
-    segment(ankle, toes ?: (ankle + toe), color, 4.5f)
+/** The side of a limb that its middle joint points toward: kneecap or elbow. */
+private fun outer(a: Pt, b: Pt, bend: Int) = (b - a).let { Pt(it.y, -it.x) * (bend / max(it.length, 0.01f)) }
+
+/** A muscle along part of a limb section, pushed to one side of it. */
+private fun DrawScope.muscle(a: Pt, b: Pt, from: Float, to: Float, side: Pt, width: Float, color: Color) =
+    segment(lerp(a, b, from) + side, lerp(a, b, to) + side, color, width)
+
+private fun DrawScope.leg(hip: Pt, foot: Pt, bend: Int, color: Color, edge: Color? = null, toes: Pt? = null) {
+    val knee = joint(hip, foot, LEG, bend)
+    // Flat on the ground when low, otherwise square to the shin.
+    val shin = foot - knee
+    val toe = toes ?: (foot + if (foot.y >= 85) pt(7.5, 1.5) else Pt(shin.y, -shin.x) * (7.5f / shin.length))
+    for ((grow, c) in listOf(1.1f to edge, 0f to color)) {
+        if (c == null) continue
+        taper(hip, 4.9f + grow, knee, 3.5f + grow, c)
+        taper(knee, 3.5f + grow, foot, 2.3f + grow, c)
+        taper(foot, 2.6f + grow, toe, 1.9f + grow, c)
+    }
+}
+
+private fun DrawScope.arm(shoulder: Pt, hand: Pt, bend: Int, color: Color, edge: Color? = null) {
+    val elbow = joint(shoulder, hand, ARM, bend)
+    for ((grow, c) in listOf(1.1f to edge, 0f to color)) {
+        if (c == null) continue
+        taper(shoulder, 3.7f + grow, elbow, 2.7f + grow, c)
+        taper(elbow, 2.7f + grow, hand, 2f + grow, c)
+        drawCircle(c, 2.7f + grow, hand.o())
+    }
+}
+
+private fun DrawScope.armMuscles(shoulder: Pt, hand: Pt, bend: Int, works: Set<Zone>, color: Color) {
+    val elbow = joint(shoulder, hand, ARM, bend)
+    val back = outer(shoulder, elbow, bend)
+    if (Zone.TRICEPS in works) muscle(shoulder, elbow, 0.2f, 0.9f, back * 1.1f, 4f, color)
+    if (Zone.BICEPS in works) muscle(shoulder, elbow, 0.2f, 0.9f, back * -1.1f, 4f, color)
+    if (Zone.SHOULDERS in works) taper(shoulder, 4.2f, lerp(shoulder, elbow, 0.4f), 2.6f, color)
 }
 
 private fun DrawScope.drawFigure(art: Illustration, pose: Pose, c: FigureColors) {
     val m = art.movement
-    fun color(part: Part) = if (part in m.works) c.accent else c.body
     if (m.floor) segment(pt(2, 93), pt(98, 93), c.gear.copy(alpha = 0.5f), 1.2f)
-    m.props.forEach { segment(it.from, it.to, c.gear, 3f) }
+    // Pads are thicker than the legs that hold them up.
+    m.props.forEach { segment(it.from, it.to, c.gear, if (it.to.y > 90 || m.hold == Hold.HAND && !m.floor) 2.4f else 4.2f) }
     m.cable?.let { segment(it, pose.hand, c.gear, 1f) }
 
     if (m.front) {
@@ -117,60 +171,126 @@ private fun DrawScope.drawFigure(art: Illustration, pose: Pose, c: FigureColors)
         val hip = pose.hip + pt(4, 0)
         for (side in listOf<(Pt) -> Pt>({ it }, { it.mirrored() })) {
             val flip = if (side(shoulder) == shoulder) 1 else -1
-            limb(side(hip), side(pose.foot), LEG, flip, color(Part.LEG))
-            segment(side(pose.foot), side(pose.foot + pt(4, 2)), color(Part.LEG), 4.5f)
+            leg(side(hip), side(pose.foot), flip, c.body, toes = side(pose.foot + pt(4, 2)))
         }
         val torso = Path().apply {
-            moveTo(shoulder.x, shoulder.y); lineTo(hip.x, hip.y)
-            lineTo(hip.mirrored().x, hip.y); lineTo(shoulder.mirrored().x, shoulder.y); close()
+            moveTo(shoulder.x, shoulder.y); lineTo(hip.x + 0.5f, hip.y - 9); lineTo(hip.x + 1, hip.y)
+            lineTo(hip.mirrored().x - 1, hip.y); lineTo(hip.mirrored().x - 0.5f, hip.y - 9)
+            lineTo(shoulder.mirrored().x, shoulder.y); close()
         }
-        drawPath(torso, color(Part.TORSO))
-        drawPath(torso, color(Part.TORSO), style = Stroke(6f, join = androidx.compose.ui.graphics.StrokeJoin.Round))
-        drawCircle(c.body, 6.5f, pose.head.o())
-        limb(shoulder, pose.hand, ARM, -1, color(Part.ARM))
-        limb(shoulder.mirrored(), pose.hand.mirrored(), ARM, 1, color(Part.ARM))
+        drawPath(torso, c.body)
+        drawPath(torso, c.body, style = Stroke(6f, join = StrokeJoin.Round))
+        segment(pose.shoulder, pose.head, c.body, 5f)
+        drawCircle(c.body, 6.3f, pose.head.o())
         if (art.load == Load.BARBELL) {
             segment(Pt(8f, pose.hand.y), Pt(92f, pose.hand.y), c.gear, 2f)
             for (x in listOf(12f, 88f)) segment(Pt(x, pose.hand.y - 8), Pt(x, pose.hand.y + 8), c.gear, 4f)
         } else {
-            load(art.load, pose.hand, pose, c)
-            load(art.load, pose.hand.mirrored(), pose, c)
+            load(art.load, pose.hand, c)
+            load(art.load, pose.hand.mirrored(), c)
         }
+        arm(shoulder, pose.hand, -1, c.body, c.edge)
+        arm(shoulder.mirrored(), pose.hand.mirrored(), 1, c.body, c.edge)
+        armMuscles(shoulder, pose.hand, -1, m.works, c.accent)
+        armMuscles(shoulder.mirrored(), pose.hand.mirrored(), 1, m.works, c.accent)
         return
     }
 
-    // Far side first, so the near side overlaps it.
-    if (pose.foot2 != pose.foot) {
-        limb(pose.hip, pose.foot2, LEG, m.kneeBend, c.far)
-        foot(joint(pose.hip, pose.foot2, LEG, m.kneeBend), pose.foot2, c.far)
+    // Far side first, so the near side overlaps it. Paired limbs are shifted a little to show there are two.
+    val depth = pt(2.6, -1)
+    if (pose.foot2 == pose.foot) leg(pose.hip + depth, pose.foot + depth, m.kneeBend, c.far, toes = m.toes?.plus(depth))
+    else leg(pose.hip, pose.foot2, m.kneeBend, c.far)
+    if (pose.hand2 == pose.hand) arm(pose.shoulder + depth, pose.hand + depth, -1, c.far)
+    else arm(pose.shoulder, pose.hand2, -1, c.far)
+
+    val up = (pose.shoulder - pose.hip) * (1 / TORSO)
+    val front = Pt(-up.y, up.x)
+    fun on(along: Float, across: Float) = pose.hip + up * (TORSO * along) + front * across
+
+    // Chest and hips fuller than the waist. The stroke rounds it off.
+    val torso = Path().apply {
+        val hipBack = on(0f, -2.6f); moveTo(hipBack.x, hipBack.y)
+        fun curve(by: Pt, to: Pt) = quadraticTo(by.x, by.y, to.x, to.y)
+        curve(on(0.45f, -0.8f), on(0.95f, -2.4f))
+        curve(on(1.08f, 0f), on(0.95f, 2f))
+        curve(on(0.72f, 4.4f), on(0.45f, 1.6f))
+        curve(on(0.2f, 1.4f), on(0f, 1.8f))
+        close()
     }
-    if (pose.hand2 != pose.hand) limb(pose.shoulder, pose.hand2, ARM, -1, c.far)
-    limb(pose.hip, pose.foot, LEG, m.kneeBend, color(Part.LEG))
-    foot(joint(pose.hip, pose.foot, LEG, m.kneeBend), pose.foot, color(Part.LEG), m.toes)
-    segment(pose.shoulder, pose.hip, color(Part.TORSO), 10f)
-    drawCircle(c.body, 6.5f, pose.head.o())
+    drawPath(torso, c.body)
+    drawPath(torso, c.body, style = Stroke(5.6f, join = StrokeJoin.Round))
+    segment(pose.shoulder, pose.head, c.body, 4.8f)
+    drawCircle(c.body, 6.3f, pose.head.o())
+    // The nose shows which way the figure faces.
+    drawCircle(c.body, 1.7f, (pose.head + front * 6f).o())
+    if (Zone.CHEST in m.works) segment(on(0.66f, 3f), on(0.84f, 2.8f), c.accent, 5f)
+    if (Zone.ABS in m.works) segment(on(0.2f, 1.8f), on(0.7f, 2.6f), c.accent, 5f)
+    if (Zone.BACK in m.works) segment(on(0.48f, -1.8f), on(0.88f, -2.6f), c.accent, 5f)
+    if (Zone.LOWER_BACK in m.works) segment(on(0.2f, -1.6f), on(0.62f, -1.5f), c.accent, 5f)
+
+    leg(pose.hip, pose.foot, m.kneeBend, c.body, c.edge, m.toes)
+    // The leg's outline would otherwise cut the hips off from the torso.
+    taper(on(0.02f, 0f), 4.4f, on(0.2f, -0.2f), 3.6f, c.body)
+    val knee = joint(pose.hip, pose.foot, LEG, m.kneeBend)
+    val thighFront = outer(pose.hip, knee, m.kneeBend)
+    if (Zone.QUADS in m.works) muscle(pose.hip, knee, 0.2f, 0.88f, thighFront * 1.5f, 4.8f, c.accent)
+    if (Zone.HAMSTRINGS in m.works) muscle(pose.hip, knee, 0.25f, 0.88f, thighFront * -1.5f, 4.6f, c.accent)
+    if (Zone.CALVES in m.works) muscle(knee, pose.foot, 0.14f, 0.55f, outer(knee, pose.foot, m.kneeBend) * -1.2f, 4.4f, c.accent)
+    if (Zone.GLUTES in m.works) drawCircle(c.accent, 3.9f, on(0.02f, -1.9f).o())
+
     val held = when (m.hold) {
         Hold.HAND -> pose.hand
         Hold.SHOULDER -> pose.shoulder + pt(-3, -2)
         Hold.HIP -> pose.hip + pt(1, -8)
         Hold.FOOT -> pose.foot
     }
-    load(art.load, held, pose, c)
-    // An arm in the working color would vanish against a torso in the same color.
-    if (Part.ARM in m.works && Part.TORSO in m.works) {
-        val elbow = joint(pose.shoulder, pose.hand, ARM, -1)
-        segment(pose.shoulder, elbow, c.body, 8f)
-        segment(elbow, pose.hand, c.body, 7f)
-    }
-    limb(pose.shoulder, pose.hand, ARM, -1, color(Part.ARM))
+    load(art.load, held, c)
+    arm(pose.shoulder, pose.hand, -1, c.body, c.edge)
+    armMuscles(pose.shoulder, pose.hand, -1, m.works, c.accent)
 }
 
-private fun DrawScope.load(load: Load, at: Pt, pose: Pose, c: FigureColors) {
+/** A dashed arrow beside the figure, following the path the load takes. */
+private fun DrawScope.drawArrow(m: Movement, c: FigureColors) {
+    val path = (0..12).map { m.loadPoint(m.at(it / 12f)) }
+    val move = path.last() - path.first()
+    // Clear of the figure, as checked by eye in the sheet ArtTest renders.
+    val shift = when (m) {
+        Movement.BODY_SQUAT -> pt(-17, -4)
+        Movement.LEG_PRESS -> pt(-14, -12)
+        Movement.LEG_CURL -> pt(4, -13)
+        Movement.HIP_THRUST -> pt(2, -30)
+        Movement.GLUTE_BRIDGE -> pt(0, -19)
+        Movement.DIP -> pt(-20, 0)
+        Movement.LATERAL_RAISE -> pt(12, -2)
+        Movement.OVERHEAD_EXTENSION -> pt(-10, -6)
+        Movement.CRUNCH -> pt(2, -22)
+        Movement.SUPERMAN -> pt(0, -17)
+        Movement.LEG_RAISE -> pt(11, 0)
+        Movement.DEADLIFT -> pt(28, 0)
+        Movement.BENT_ROW, Movement.ONE_ARM_ROW -> pt(21, 0)
+        else -> if (abs(move.y) >= abs(move.x)) pt(17, 0) else pt(0, -15)
+    }
+    val line = path.map { it + shift }
+    val tip = line.last()
+    val back = (line[line.size - 3] - tip).let { it * (5.5f / max(it.length, 0.01f)) }
+    val side = Pt(-back.y, back.x) * 0.7f
+    drawPath(
+        Path().apply { moveTo(line[0].x, line[0].y); line.drop(1).dropLast(1).forEach { lineTo(it.x, it.y) } },
+        c.accent, style = Stroke(1.8f, cap = StrokeCap.Round, pathEffect = PathEffect.dashPathEffect(floatArrayOf(3f, 3.6f))),
+    )
+    drawPath(
+        Path().apply { moveTo(tip.x, tip.y); (tip + back + side).let { lineTo(it.x, it.y) }; (tip + back - side).let { lineTo(it.x, it.y) }; close() },
+        c.accent,
+    )
+}
+
+private fun DrawScope.load(load: Load, at: Pt, c: FigureColors) {
     when (load) {
         Load.NONE -> Unit
         Load.BARBELL -> {
             drawCircle(c.gear.copy(alpha = 0.35f), 11f, at.o())
             drawCircle(c.gear, 11f, at.o(), style = Stroke(2f))
+            drawCircle(c.gear.copy(alpha = 0.6f), 6.5f, at.o(), style = Stroke(1f))
             drawCircle(c.gear, 2.5f, at.o())
         }
         Load.DUMBBELL -> {
@@ -195,20 +315,30 @@ private fun DrawScope.load(load: Load, at: Pt, pose: Pose, c: FigureColors) {
 @Composable
 fun FigurePanel(art: Illustration, name: String, accent: Color) {
     var playing by rememberSaveable { mutableStateOf(false) }
-    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Alignment.CenterHorizontally) {
         when {
             art.movement.still -> Frame("Hold this position", name, accent, Modifier.fillMaxWidth(0.6f)) { Figure(art, 0f, accent, it) }
             playing -> {
-                val progress by rememberInfiniteTransition(label = "rep").animateFloat(
-                    0f, 1f, infiniteRepeatable(tween(1_300, delayMillis = 250), RepeatMode.Reverse), label = "rep",
+                val tempo = remember(art.movement) { Tempo(art.movement) }
+                val time by rememberInfiniteTransition(label = "rep").animateFloat(
+                    0f, tempo.length.toFloat(), infiniteRepeatable(tween(tempo.length, easing = LinearEasing)), label = "rep",
                 )
-                Frame("Full movement", name, accent, Modifier.fillMaxWidth(0.7f)) { Figure(art, progress, accent, it) }
+                val beat = tempo.at(time)
+                val half = if (beat.effort) art.movement.effort else art.movement.release
+                val seconds = if (beat.seconds == 1) "1 second" else "${beat.seconds} seconds"
+                Frame("$half, $seconds", name, accent, Modifier.fillMaxWidth(0.7f), "Full movement") {
+                    Figure(art, beat.progress, accent, it)
+                }
             }
             else -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Frame("Start", name, accent, Modifier.weight(1f)) { Figure(art, 0f, accent, it) }
+                Frame("Start", name, accent, Modifier.weight(1f)) { Figure(art, 0f, accent, it, arrow = true) }
                 Frame("Halfway", name, accent, Modifier.weight(1f)) { Figure(art, 1f, accent, it) }
             }
         }
+        Text(
+            "Color shows the main muscles.",
+            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
         if (!art.movement.still) {
             FilledTonalButton({ playing = !playing }) { Text(if (playing) "Show positions" else "Play movement") }
         }
@@ -217,12 +347,13 @@ fun FigurePanel(art: Illustration, name: String, accent: Color) {
 
 @Composable
 private fun Frame(
-    caption: String, name: String, accent: Color, modifier: Modifier, content: @Composable (Modifier) -> Unit,
+    caption: String, name: String, accent: Color, modifier: Modifier, description: String = caption,
+    content: @Composable (Modifier) -> Unit,
 ) = Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
     Box(
         Modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(20.dp))
             .background(accent.copy(alpha = 0.12f))
-            .semantics { contentDescription = "Diagram of $name: $caption" }
+            .semantics { contentDescription = "Diagram of $name: $description" }
             .padding(8.dp),
     ) { content(Modifier.fillMaxWidth().aspectRatio(1f)) }
     Text(caption, Modifier.padding(top = 4.dp), style = MaterialTheme.typography.labelLarge)
@@ -237,7 +368,7 @@ fun ExerciseThumb(id: String, muscle: String, equipment: String, size: Dp = 56.d
         Modifier.size(size).clip(RoundedCornerShape(14.dp)).background(accent.copy(alpha = 0.14f)),
         contentAlignment = Alignment.Center,
     ) {
-        if (art != null) Figure(art, if (art.movement == app.gymlog.data.Movement.DEADLIFT) 0f else 0.85f, accent, Modifier.size(size - 6.dp))
+        if (art != null) Figure(art, if (art.movement == Movement.DEADLIFT) 0f else 0.85f, accent, Modifier.size(size - 6.dp))
         else Icon(equipmentIcon(equipment), null, Modifier.size(size / 2), tint = accent)
     }
 }

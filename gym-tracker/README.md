@@ -8,7 +8,7 @@ Native Android workout tracker (Kotlin, Jetpack Compose, Material 3). Requires A
 - **Follow along**: during a workout a bar shows the current set, logs it, adjusts weight and reps, and counts down the rest.
   The rest timer is also a notification and ends on time with the phone locked.
 - **Exercises**: 897 exercises grouped by target muscle on a body map. Common ones have start/halfway diagrams that
-  animate, three short steps and the most common mistake. Includes search, equipment filters, favorites and your own additions.
+  color in the main muscles and animate at the right tempo, three short steps and the most common mistake. Includes search, equipment filters, favorites and your own additions.
 - **History**: every finished workout, with edit, repeat and save-as-routine; personal bests are marked.
 - **Progress**: sets per week by muscle, and for each exercise a chart, personal bests and every logged workout.
 - **Backup**: export everything to a JSON file and import it on any phone (Profile tab). Importing only adds what is missing.

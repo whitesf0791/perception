@@ -19,6 +19,7 @@ import app.gymlog.data.ARM
 import app.gymlog.data.LEG
 import app.gymlog.data.Movement
 import app.gymlog.data.Sex
+import app.gymlog.data.Tempo
 import app.gymlog.data.allMuscles
 import app.gymlog.data.bodyRegions
 import app.gymlog.data.illustrations
@@ -40,7 +41,7 @@ import java.io.File
 
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], application = android.app.Application::class, qualifiers = "w900dp-h1300dp-mdpi")
+@Config(sdk = [35], application = android.app.Application::class, qualifiers = "w900dp-h1300dp-xhdpi")
 class ArtTest {
     @get:Rule val rule = createAndroidComposeRule<ComponentActivity>()
     private val context get() = ApplicationProvider.getApplicationContext<Context>()
@@ -57,6 +58,30 @@ class ArtTest {
         val ids = programs.flatMap { p -> p.items.map { it.exerciseId } }.toSet()
         assertEquals(emptySet<String>(), ids - exercises.keys)
         assertEquals(emptySet<String>(), ids - illustrations.keys)
+    }
+
+    @Test fun `diagrams color in the main muscle of their exercise`() {
+        val wrong = illustrations.filter { (id, art) -> art.movement.works.none { exercises.getValue(id).muscle in it.muscles } }
+        assertEquals(emptyList<String>(), wrong.map { (id, art) -> "$id is ${exercises.getValue(id).muscle}, drawn ${art.movement.works}" })
+    }
+
+    @Test fun `animated reps lower slowly and loop without a jump`() {
+        assertEquals(
+            setOf(
+                Movement.SQUAT, Movement.BODY_SQUAT, Movement.GOBLET_SQUAT, Movement.HINGE, Movement.LUNGE, Movement.LEG_PRESS,
+                Movement.BENCH_PRESS, Movement.INCLINE_PRESS, Movement.PUSH_UP, Movement.DIP,
+            ),
+            Movement.entries.filter { it.lowersFirst }.toSet(),
+        )
+        for (m in Movement.entries.filterNot { it.still }) {
+            val tempo = Tempo(m)
+            val beats = (0..tempo.length step 10).map { tempo.at(it.toFloat()) }
+            assertEquals(0f, beats.first().progress, 0.001f)
+            assertEquals(0f, beats.last().progress, 0.001f)
+            assertEquals(1f, beats.maxOf { it.progress }, 0.001f)
+            assertTrue("$m", beats.zipWithNext().all { (a, b) -> kotlin.math.abs(a.progress - b.progress) < 0.02f })
+            if (m != Movement.SWING) assertTrue("$m", beats.count { !it.effort } > beats.count { it.effort })
+        }
     }
 
     @Test fun `hands and feet stay within reach throughout each movement`() {
@@ -85,7 +110,11 @@ class ArtTest {
         }
     }
 
-    @Test fun `render all diagrams`() {
+    @Test fun `render all diagrams`() = renderAll("diagrams")
+
+    @Test @Config(qualifiers = "+night") fun `render all diagrams in dark mode`() = renderAll("diagrams-dark")
+
+    private fun renderAll(name: String) {
         val shown = Movement.entries.map { m -> illustrations.values.first { it.movement == m } }
         rule.setContent {
             GymTheme {
@@ -96,7 +125,7 @@ class ArtTest {
                                 Column {
                                     Text(art.movement.name, fontSize = 10.sp)
                                     Row {
-                                        Figure(art, 0f, MaterialTheme.colorScheme.primary, Modifier.size(110.dp))
+                                        Figure(art, 0f, MaterialTheme.colorScheme.primary, Modifier.size(110.dp), arrow = !art.movement.still)
                                         Figure(art, 1f, MaterialTheme.colorScheme.primary, Modifier.size(110.dp))
                                     }
                                 }
@@ -111,7 +140,7 @@ class ArtTest {
             val view = rule.activity.window.decorView
             val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
             view.draw(Canvas(bitmap))
-            val file = File("build/screenshots/diagrams.png").apply { parentFile!!.mkdirs() }
+            val file = File("build/screenshots/$name.png").apply { parentFile!!.mkdirs() }
             file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
         }
     }
