@@ -8,6 +8,15 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "c5c9f9662aa3167ae16e4db86520824ec86ba019ac23b4aeea28e2021cc3cd78"
  },
+ "air-fryer-zucchini": {
+  "title": "File:Concia di zucchine.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Concia_di_zucchine.jpg/960px-Concia_di_zucchine.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Concia_di_zucchine.jpg",
+  "author": "Popo le Chien",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "sha256": "499b2595e6312c01310acc98b47e923d9fe6423d4487a00685f10c246f543914"
+ },
  "aljotta": {
   "title": "File:FishSoup.JPG",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/FishSoup.JPG/960px-FishSoup.JPG",
@@ -638,6 +647,15 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
   "sha256": "26f3200ac454194fda596e9259d230768df2b0ca6b316ac72ee8f815d2b36c6f"
  },
+ "collard-greens-with-smoked-duck-and-parnips": {
+  "title": "File:Collard greens on a stovetop.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Collard_greens_on_a_stovetop.jpg/960px-Collard_greens_on_a_stovetop.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Collard_greens_on_a_stovetop.jpg",
+  "author": "Nolabob",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "4811a29e0b8dd0196f3721ed8e4941233758f29567e031e7d9fed8320c1faad7"
+ },
  "cooked-chickpeas": {
   "title": "File:Chana Masala.jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Chana_Masala.jpg/960px-Chana_Masala.jpg",
@@ -746,6 +764,24 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "64a4b92de5ee451843bd96579d4ce2482091dd505c0ed2936083267a50781584"
  },
+ "dried-tomato-plum-spread": {
+  "title": "File:Ајвар и леб.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/%D0%90%D1%98%D0%B2%D0%B0%D1%80_%D0%B8_%D0%BB%D0%B5%D0%B1.jpg/960px-%D0%90%D1%98%D0%B2%D0%B0%D1%80_%D0%B8_%D0%BB%D0%B5%D0%B1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%90%D1%98%D0%B2%D0%B0%D1%80_%D0%B8_%D0%BB%D0%B5%D0%B1.jpg",
+  "author": "Ssofija",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "149cd9596a14301bdc9f89a06c1b63a22584113e5615b4a2f378db319e48d35a"
+ },
+ "drunken-beans": {
+  "title": "File:Blackbeanstew.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Blackbeanstew.jpg/960px-Blackbeanstew.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Blackbeanstew.jpg",
+  "author": "Badagnani",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "sha256": "b23b933da8a0a7890f7a7b9501cc43483d361cf8edd15143f7d1e3cd84108bed"
+ },
  "dulce-de-leche": {
   "title": "File:Süt reçeli (or Dulce de leche).jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/S%C3%BCt_re%C3%A7eli_%28or_Dulce_de_leche%29.jpg/960px-S%C3%BCt_re%C3%A7eli_%28or_Dulce_de_leche%29.jpg",
@@ -763,6 +799,15 @@
   "license": "Public domain",
   "licenseUrl": "",
   "sha256": "3495b14fe48df898338931caa2353445ba35b70c4fb9a52adec349d6afac55a4"
+ },
+ "eggroll-in-a-bowl": {
+  "title": "File:Bigos na patelni - 2025.01.22.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Bigos_na_patelni_-_2025.01.22.jpg/960px-Bigos_na_patelni_-_2025.01.22.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bigos_na_patelni_-_2025.01.22.jpg",
+  "author": "Aw58",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "sha256": "6782b3f63a188ea24ffc2569f838ee045808358bab6543f5d3757344eddbd6fb"
  },
  "eggs": {
   "title": "File:Iri-tamago 002.jpg",
@@ -989,6 +1034,15 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "sha256": "7553c4a4bfe874249220b4ed408dfe1b63c72f18524198f7a51bcee70ca2297d"
  },
+ "gooseberry-pudding": {
+  "title": "File:Pear custard pie slice, November 2008.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Pear_custard_pie_slice%2C_November_2008.jpg/960px-Pear_custard_pie_slice%2C_November_2008.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pear_custard_pie_slice,_November_2008.jpg",
+  "author": "Stacy",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "sha256": "7afd5475c0c62df86f8012ce58f4991c4b1944c987e1e3f447960699179639d2"
+ },
  "granola": {
   "title": "File:2019-07-20 07 49 51 A bowl of granola in milk at the Marriott Residence Inn on Katy Mills Parkway in Katy, Fort Bend County, Texas.jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/2019-07-20_07_49_51_A_bowl_of_granola_in_milk_at_the_Marriott_Residence_Inn_on_Katy_Mills_Parkway_in_Katy%2C_Fort_Bend_County%2C_Texas.jpg/960px-2019-07-20_07_49_51_A_bowl_of_granola_in_milk_at_the_Marriott_Residence_Inn_on_Katy_Mills_Parkway_in_Katy%2C_Fort_Bend_County%2C_Texas.jpg",
@@ -1070,6 +1124,15 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "7752aabf5ea92edf78e6ede408a45a5ba0351db99a75b8435589fd159a9adecf"
  },
+ "hakka-style-meatballs": {
+  "title": "File:Sweet and sour meatball1.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Sweet_and_sour_meatball1.jpg/960px-Sweet_and_sour_meatball1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sweet_and_sour_meatball1.jpg",
+  "author": "Valenzuela400",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "bb73d3838ba31353f69ae95a44652b6877ace568e790b57847872b3fd9795976"
+ },
  "ham-and-lentil-soup": {
   "title": "File:Вариво од црвена леќа.jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/%D0%92%D0%B0%D1%80%D0%B8%D0%B2%D0%BE_%D0%BE%D0%B4_%D1%86%D1%80%D0%B2%D0%B5%D0%BD%D0%B0_%D0%BB%D0%B5%D1%9C%D0%B0.jpg/960px-%D0%92%D0%B0%D1%80%D0%B8%D0%B2%D0%BE_%D0%BE%D0%B4_%D1%86%D1%80%D0%B2%D0%B5%D0%BD%D0%B0_%D0%BB%D0%B5%D1%9C%D0%B0.jpg",
@@ -1132,6 +1195,15 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "a5a7ef441e4e647e6a6f47edcfd38d0239c755f59abab6feea345a710645d7da"
+ },
+ "honey-garlic-chicken": {
+  "title": "File:Pollo teriyaki de Sarku Japan (Colombia).jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Pollo_teriyaki_de_Sarku_Japan_%28Colombia%29.jpg/960px-Pollo_teriyaki_de_Sarku_Japan_%28Colombia%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pollo_teriyaki_de_Sarku_Japan_(Colombia).jpg",
+  "author": "TwainNeverSaidThat",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "6416153f30c22a7e10f0747924e0df536ec1053fdda00c710282a60ba2cda9f2"
  },
  "honey-vanilla-ice-cream": {
   "title": "File:2023-03-18 16 48 33 Bowl and Basket vanilla bean ice cream in Westampton Township, Burlington County, New Jersey.jpg",
@@ -1240,6 +1312,15 @@
   "license": "CC0",
   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "sha256": "d81043826b349febdf3a63050f22ef4b62dddbf91082029e384325b1eb787a7e"
+ },
+ "lemon-juice-salad-dressing": {
+  "title": "File:Salad Dressing-2 (23044326320).jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Salad_Dressing-2_%2823044326320%29.jpg/960px-Salad_Dressing-2_%2823044326320%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Salad_Dressing-2_(23044326320).jpg",
+  "author": "jules",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "sha256": "7adb83299cb4bf0363dd8705a23070dcd486076606c316f21cd3c5e1a2d0ef11"
  },
  "lemon-pudding": {
   "title": "File:Remoulins Hôtel-restaurant du Nord Tarte au citron maison.JPG",
@@ -1366,6 +1447,15 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "d44cb40fc8c437e547221e915e303991ad8296dd1de5796eaef96a7a02bc8299"
+ },
+ "miso-ginger-pork": {
+  "title": "File:Teriyaki butadon of Yoshinoya.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Teriyaki_butadon_of_Yoshinoya.jpg/960px-Teriyaki_butadon_of_Yoshinoya.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Teriyaki_butadon_of_Yoshinoya.jpg",
+  "author": "Tokumeigakarinoaoshima",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "f847602e865daa3bcd681d890ee018bf7fb89dbe0c5a45e0c051153b307e7e04"
  },
  "miso-soup": {
   "title": "File:Pholiota microspora miso soup 001.jpg",
@@ -1528,6 +1618,15 @@
   "license": "CC BY-SA 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "sha256": "c5e2f395caa50338ee5daeef7b385c11f621683695964c807be2cd43236ed31c"
+ },
+ "orange-pudding": {
+  "title": "File:Lemon tart dusted with powdered sugar at a restaurant.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Lemon_tart_dusted_with_powdered_sugar_at_a_restaurant.jpg/960px-Lemon_tart_dusted_with_powdered_sugar_at_a_restaurant.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Lemon_tart_dusted_with_powdered_sugar_at_a_restaurant.jpg",
+  "author": "Prayitno",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "sha256": "16ef856c05c2196159d21df916796e791e42e339e1f82037f90171c637402131"
  },
  "original-gatorade": {
   "title": "File:Lemon water (Unsplash).jpg",
@@ -1889,6 +1988,15 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "2b2656f7f9266ac37c9e1ee3e82c737f4e88c9984ec7c58b6c4a50a33be1c082"
  },
+ "roasted-chicken-breast": {
+  "title": "File:Grilled Chicken Breasts (28905381261).jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Grilled_Chicken_Breasts_%2828905381261%29.jpg/960px-Grilled_Chicken_Breasts_%2828905381261%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Grilled_Chicken_Breasts_(28905381261).jpg",
+  "author": "Sharon Chen from Austin, United States",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "sha256": "08ce26e6fa3dc3c27ed4f30dd8ef43f257a2ab8fadf9ea29cb81840abc2ea71a"
+ },
  "russian-1000-islands-sauce": {
   "title": "File:Frysauce.JPG",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Frysauce.JPG/500px-Frysauce.JPG",
@@ -2068,6 +2176,15 @@
   "license": "CC BY 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "sha256": "4b8a2af18fb6822fd0055b855fa6d863c9e3e9005c97289d7fecc75ef2314b03"
+ },
+ "smoked-salmon-quiche": {
+  "title": "File:Quiche - Lily's Cafe, Brighton 2024-02-03.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Quiche_-_Lily%27s_Cafe%2C_Brighton_2024-02-03.jpg/960px-Quiche_-_Lily%27s_Cafe%2C_Brighton_2024-02-03.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Quiche_-_Lily%27s_Cafe,_Brighton_2024-02-03.jpg",
+  "author": "Andy Li",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "sha256": "b5d514932e39683d313ffbb72c24916b54c8cd58d9058bcf492b0148a81389da"
  },
  "sourdough-starter": {
   "title": "File:Active sourdough starter (49883187806).jpg",
