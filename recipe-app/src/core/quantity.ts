@@ -61,6 +61,8 @@ export function quantities(line: string): Quantity[] {
 }
 
 function push(out: Quantity[], value: number, isRange: boolean, unit: string, fluid: boolean, after: string) {
+  // "2 x 400g" is two of them; "2 x 2 cm" is a size.
+  if (unit === 'x' && /^\s*\d+(?:[.,]\d+)?\s*(?:g|kg|ml|oz|lbs?)\b/.test(after)) { out.push({ value, isRange, unit: 'count', measure: null, exact: false }); return; }
   if (/^(cm|mm|inch|inches|in|min|minutes?|hours?|h|hrs?|days?|people|servings?|x|%|f|degrees?)$/.test(unit)) return;
   if (fluid && /^(oz|ounces?)$/.test(unit)) { out.push({ value: value * 29.5735, isRange, unit: 'ml', measure: null, exact: false }); return; }
   for (const [re, k] of GRAMS) if (re.test(unit)) { out.push({ value: value * k, isRange, unit: 'g', measure: null, exact: true }); return; }

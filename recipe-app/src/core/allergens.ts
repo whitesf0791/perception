@@ -1,10 +1,12 @@
 import type { Allergen, Field, Recipe, Status } from './types.ts';
 import { ALLERGENS } from './types.ts';
 import { ALLERGEN_WORDS, ENTRIES, MAX_PHRASE, NEUTRAL_STEMS, REAL_WORDS, type Entry } from './lexicon.ts';
+import { judgeRaw } from './raw.ts';
 import { editDistance, tokenize, type Token } from './text.ts';
 
 export interface Trigger {
-  status: Exclude<Status, 'NO MATCH FOUND'>;
+  /** INFO never affects the result: it shows, for example, which step cooks the onion. */
+  status: Exclude<Status, 'NO MATCH FOUND'> | 'INFO';
   /** Empty means it applies to every allergen. */
   allergens: Allergen[];
   /** Exact words in the recipe that caused this. */
@@ -91,7 +93,7 @@ export function scanRecipe(r: Scannable): Trigger[] {
   if (!r.ingredients.some((g) => g.items.length)) {
     out.push({ status: 'UNVERIFIED', allergens: [], text: r.title, line: r.title, field: 'ingredients', why: 'recipe has no ingredient list' });
   }
-  return out;
+  return judgeRaw(out, r.ingredients.flatMap((g) => g.items), r.directions);
 }
 
 /** Adds triggers inherited through links to other recipes, however deep. A link that cannot be resolved is UNVERIFIED. */
@@ -130,17 +132,17 @@ function scanCustom(r: Scannable, term: CustomTerm): Trigger[] {
   return out;
 }
 
-const RANK: Record<Status, number> = { 'NO MATCH FOUND': 0, UNVERIFIED: 1, 'CHECK LABEL': 2, CONTAINS: 3 };
+const RANK: Record<Trigger['status'] | 'NO MATCH FOUND', number> = { INFO: 0, 'NO MATCH FOUND': 0, UNVERIFIED: 1, 'CHECK LABEL': 2, CONTAINS: 3 };
 
 /** Overall status is the worst one across everything selected. `triggers` holds only what is relevant to the selection. */
 export function evaluate(all: Trigger[], sel: Selection, recipes: Scannable[]): { status: Status; triggers: Trigger[] } {
   if (!sel.allergens.length && !sel.custom.length) return { status: 'NO MATCH FOUND', triggers: [] };
-  const triggers = all.filter((t) => (t.status === 'UNVERIFIED' && !t.allergens.length) || t.allergens.some((a) => sel.allergens.includes(a)) || (sel.custom.length > 0 && t.compound));
+  const triggers = all.filter((t) => (t.status === 'UNVERIFIED' && !t.allergens.length) || t.allergens.some((a) => sel.allergens.includes(a)) || (sel.custom.length > 0 && t.compound && t.status !== 'INFO'));
   const shown = triggers.map((t) =>
     t.status === 'CONTAINS' && !t.allergens.some((a) => sel.allergens.includes(a)) ? { ...t, status: 'CHECK LABEL' as const, why: `${t.why}: may contain your custom term` } : t);
   for (const term of sel.custom) for (const r of recipes) shown.push(...scanCustom(r, term));
   let status: Status = 'NO MATCH FOUND';
-  for (const t of shown) if (RANK[t.status] > RANK[status]) status = t.status;
+  for (const t of shown) if (t.status !== 'INFO' && RANK[t.status] > RANK[status]) status = t.status;
   return { status, triggers: shown };
 }
 

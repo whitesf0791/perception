@@ -6,7 +6,8 @@ import { parseRecipe, setKindOverrides } from './parse.ts';
 import { similarPairs, type Pair } from './dedupe.ts';
 import { scanWithLinks, type Trigger } from '../src/core/allergens.ts';
 import { ADAPTED, EXCLUDED, KIND_OVERRIDES } from './overrides.ts';
-import { estimate, loadFoods } from './nutrition.ts';
+import { loadFoods, pickerFoods } from './nutrition.ts';
+import { estimate, reviveFoods } from '../src/core/nutrition.ts';
 import { writeReport } from './report.ts';
 
 setKindOverrides(KIND_OVERRIDES);
@@ -58,15 +59,19 @@ for (const p of pairs) {
 }
 
 const triggers = new Map<string, Trigger[]>();
-const foods = loadFoods();
+const foodsJson = loadFoods();
+const foods = reviveFoods(JSON.parse(JSON.stringify(foodsJson)));
 for (const r of recipes.values()) {
   triggers.set(r.id, scanWithLinks(r, recipes));
-  r.nutrition = estimate(r, foods);
+  const { lines: _, ...result } = estimate(r, foods);
+  r.nutrition = result;
 }
 
 const list = [...recipes.values()].sort((a, b) => a.title.localeCompare(b.title));
 fs.mkdirSync(path.join(ROOT, 'data'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'data/recipes.json'), JSON.stringify(list, null, 1) + '\n');
+fs.writeFileSync(path.join(ROOT, 'data/foods.json'), JSON.stringify(foodsJson));
+fs.writeFileSync(path.join(ROOT, 'data/usda.json'), JSON.stringify(pickerFoods()));
 writeReport(path.join(ROOT, 'data/REPORT.md'), {
   list, triggers, warnings, failed, excluded, merged, adapted: ADAPTED.filter((id) => recipes.has(id)),
   near: pairs.filter((p) => p.body < AUTO_MERGE), files, sameNameIdentical, sameNameDifferent,

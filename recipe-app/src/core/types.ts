@@ -1,5 +1,6 @@
 export const ALLERGENS = [
   'milk', 'egg', 'fish', 'shellfish', 'peanut', 'treenut', 'wheat', 'soy', 'sesame', 'gluten',
+  'spinach', 'rawonion', 'rawgarlic',
 ] as const;
 export type Allergen = (typeof ALLERGENS)[number];
 
@@ -19,6 +20,20 @@ export interface NutritionResult {
   /** Why no estimate is given, or what weakens it. */
   reasons: string[];
 }
+
+export interface FoodLite { id: number; d: string; kcal: number; carbs: number; fiber: number | null; protein: number }
+
+/** What the user filled in for one recipe. Keys of `lines` are positions in the flattened ingredient list. */
+export interface NutritionEntry {
+  recipeId: string;
+  servings: number | null;
+  lines: Record<number, 'skip' | { food: FoodLite; grams: number }>;
+  extra: { food: FoodLite; grams: number }[];
+  /** The user confirms that nothing else in the directions or linked recipes needs counting. */
+  complete: boolean;
+}
+
+export interface LineResult { index: number; text: string; state: 'counted' | 'ignored' | 'problem' | 'user'; grams: number | null; food: string | null; reason: string | null }
 
 export interface RecipeSource {
   repo: string; url: string; license: string; author: string; commit: string;

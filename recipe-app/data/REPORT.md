@@ -32,33 +32,40 @@ One allergen selected at a time. "Default view left" counts meals, breakfasts an
 
 | Allergen | CONTAINS | CHECK LABEL | UNVERIFIED | NO MATCH FOUND | Default view left |
 |---|---|---|---|---|---|
-| milk | 282 | 82 | 1 | 81 | 47 |
-| egg | 146 | 123 | 8 | 169 | 115 |
-| fish | 28 | 20 | 16 | 382 | 235 |
-| shellfish | 18 | 7 | 20 | 401 | 252 |
+| milk | 282 | 83 | 1 | 80 | 47 |
+| egg | 146 | 124 | 8 | 168 | 114 |
+| fish | 28 | 19 | 23 | 376 | 232 |
+| shellfish | 11 | 10 | 20 | 405 | 255 |
 | peanut | 13 | 22 | 19 | 392 | 258 |
 | treenut | 21 | 15 | 21 | 389 | 261 |
-| wheat | 257 | 107 | 3 | 79 | 42 |
-| soy | 34 | 293 | 5 | 114 | 66 |
-| sesame | 19 | 91 | 16 | 320 | 205 |
-| gluten | 263 | 105 | 3 | 75 | 39 |
+| wheat | 258 | 107 | 3 | 78 | 42 |
+| soy | 34 | 294 | 5 | 113 | 66 |
+| sesame | 19 | 96 | 16 | 315 | 204 |
+| gluten | 264 | 105 | 3 | 74 | 39 |
+| spinach | 12 | 90 | 12 | 332 | 190 |
+| rawonion | 32 | 31 | 84 | 299 | 167 |
+| rawgarlic | 18 | 38 | 77 | 313 | 183 |
 
-### Allergen named outside the ingredient list only (72 recipes)
+### Allergen named outside the ingredient list only (96 recipes)
 These would be missed by scanning ingredient lists alone. Serving suggestions are included on purpose.
 
 | Recipe | Allergen and trigger |
 |---|---|
 | aljotta | shellfish ("shellfish", description) |
 | arroz-chaufa | sesame ("sesame oil", directions) |
+| babas-feta-pasta | rawonion ("Sweet Onion", directions) |
+| baked-trout | rawgarlic ("garlic", directions) |
 | banana-oatmeal-cookies | wheat ("cookies", title); gluten ("cookies", title) |
 | sweet-potato-fries | milk ("butter", notes) |
 | beef-goulash | wheat ("flour", directions); gluten ("flour", directions) |
 | belgian-pear-syrup | wheat ("bread", description); gluten ("bread", description) |
+| bolinhos-de-coco | wheat ("cupcakes", description); gluten ("cupcakes", description) |
 | bolo-do-caco | milk ("butter", directions) |
 | bolognese-sauce | wheat ("lasagne", description); gluten ("lasagne", description) |
 | breton-crepes | milk ("cheese", description); wheat ("Crêpes", title); gluten ("Crêpes", title) |
 | ginger-garlic-broccoli | sesame ("sesame seed", directions) |
 | butter-chicken-masala | wheat ("naan", directions); gluten ("naan", directions) |
+| ceviche | rawgarlic ("garlic", description) |
 | challah-bread | milk ("Challah", title) |
 | chicken-paprikash | wheat ("roux", directions); gluten ("roux", directions) |
 | chicken-shawarma | wheat ("pita", directions); gluten ("pita", directions) |
@@ -66,35 +73,49 @@ These would be missed by scanning ingredient lists alone. Serving suggestions ar
 | collard-greens-with-smoked-duck-and-parnips | wheat ("bread", description); gluten ("bread", description) |
 | coriander-chicken | wheat ("naan", directions); gluten ("naan", directions) |
 | corn-polenta | milk ("cheese", description); wheat ("cereal", description); gluten ("cereal", description) |
+| creamy-mashed-potatoes | rawonion ("green onions", directions) |
 | dried-tomato-plum-spread | wheat ("bread", title); gluten ("bread", title) |
 | dulce-de-leche | egg ("custard", directions) |
 | easy-pizza-sauce | milk ("pizza", description); wheat ("pizza", description); gluten ("pizza", description) |
 | eggroll-in-a-bowl | peanut ("peanut", directions) |
+| eggs-benedict | rawonion ("Chives", directions) |
+| egyptian-lentils | rawonion ("Onion", directions) |
 | erwtensoep | milk ("cheese", description); egg ("Pancakes", description); wheat ("Pancakes", description); gluten ("rye bread", description) |
 | fajitas | milk ("cheese", directions) |
 | fennel-beans-and-kale-soup | wheat ("toasted bread", directions); gluten ("toasted bread", directions) |
 | fritatem-pomeranciis | milk ("cream", description) |
+| frittata | spinach ("spinach", notes) |
 | full-english-breakfast | milk ("curd", directions) |
 | fume-sauce | wheat ("pasta", description); gluten ("pasta", description) |
 | seafood-pasta | fish ("Seafood", title) |
 | granola | milk ("yogurt", directions) |
 | burger-dressing | wheat ("Hamburger", title); gluten ("Hamburger", title) |
 | hamburger-patties-all-beef | wheat ("Hamburger", title); gluten ("Hamburger", title) |
+| hangover-eggs | rawonion ("onions", directions) |
+| hoisin-pork-belly | rawonion ("spring onion", directions) |
 | honey-vanilla-ice-cream | wheat ("cake", directions); gluten ("cake", directions) |
+| hummus | rawgarlic ("garlic", directions) |
+| japanese-noodle-soup | rawonion ("Spring Onion", directions) |
 | coconut-flour-bread | milk ("butter", directions) |
-| lamb-biriyani | milk ("raitha", description); egg ("Eggs", directions); wheat ("toast", directions); gluten ("toast", directions) |
+| lamb-biriyani | milk ("raitha", description); egg ("Eggs", directions); wheat ("toast", directions); gluten ("toast", directions); rawonion ("Onions", directions) |
 | lemon-pudding | wheat ("flour", directions); gluten ("flour", directions) |
+| lithuanian-cold-borscht | rawonion ("chives", directions) |
 | maque-choux | gluten ("ales", description) |
+| mee-soto | rawonion ("spring onion", directions) |
 | milus-fast-kvass | wheat ("bread", directions) |
+| miso-ginger-pork | rawonion ("green onion", directions) |
 | miso-soup | wheat ("Miso-soup", title); gluten ("Miso-soup", title) |
 | mushroom-risotto | wheat ("toast", directions); gluten ("toast", directions) |
 | naan-bread | egg ("egg", description) |
 | no-knead-pizza-dough | milk ("pizza", description) |
 | oatmeal-pancakes | wheat ("Pancakes", title); gluten ("Pancakes", title) |
+| onion-jam | rawonion ("onions", directions) |
 | orange-pudding | wheat ("flour", directions); gluten ("flour", directions) |
-| paneer-tikka-masala | wheat ("bread", directions); gluten ("bread", directions) |
+| paneer-tikka-masala | wheat ("bread", directions); gluten ("bread", directions); rawgarlic ("garlic paste", directions) |
+| pho-soup | rawonion ("Spring Onions", directions) |
 | plum-pudding | treenut ("almonds", directions) |
 | pulled-rabbit | wheat ("flour", directions); gluten ("flour", directions) |
+| pumpkin-flatbread | rawonion ("red onions", directions) |
 | quesadilla | wheat ("Quesadilla", title); gluten ("Quesadilla", title) |
 | quickbreakfastspaghetti | egg ("Eggs", description) |
 | ravioli | fish ("Seafood", notes) |
@@ -104,19 +125,25 @@ These would be missed by scanning ingredient lists alone. Serving suggestions ar
 | ricotta-lasagna-filling | wheat ("lasagna", title); gluten ("lasagna", title) |
 | roesti | wheat ("cake", directions); gluten ("cake", directions) |
 | sand-tarts | treenut ("almonds", directions) |
-| shrimp-and-chicken-jambalaya | wheat ("french bread", description); gluten ("french bread", description) |
+| savory-squash | rawonion ("Chives", directions) |
+| shrimp-and-chicken-jambalaya | wheat ("french bread", description); gluten ("french bread", description); rawonion ("Green Onions", directions) |
 | gumbo-shrimp-and-sausage | fish ("Seafood", description) |
 | simple-pasta-cream-sauce | egg ("pancake", directions) |
+| chicken-tacos | rawonion ("onions", directions) |
 | soleier | gluten ("beers", description) |
+| spicy-kung-pao-style-chicken | rawonion ("Green Onions", directions) |
 | stracciatella-soup | wheat ("toasted bread", directions); gluten ("toasted bread", directions) |
 | swedish-pancakes | peanut ("peanut butter", directions) |
-| tarta-de-santiago | milk ("buttered", directions); shellfish ("scallop", notes); wheat ("cake", description); gluten ("cake", description) |
+| tarta-de-santiago | milk ("buttered", directions); wheat ("cake", description); gluten ("cake", description) |
 | tiroler-groestl | milk ("butter", directions) |
+| tortellini | spinach ("spinach", directions) |
 | beef-stew | wheat ("flour", directions) |
+| tuhu | rawonion ("leek", directions) |
 | turkish-red-lentil-soup | wheat ("flatbread", description); gluten ("flatbread", description) |
-| turkish-style-spiced-chicken | wheat ("Toast", directions); gluten ("Toast", directions) |
+| turkish-style-spiced-chicken | wheat ("Toast", directions); gluten ("Toast", directions); rawgarlic ("Garlic Salt", directions) |
 | two-ingredient-pancakes | wheat ("Pancakes", title); gluten ("Pancakes", title) |
 | tzatziki | wheat ("crackers", description); gluten ("crackers", description) |
+| baked-rice | rawgarlic ("garlic", directions) |
 | venezuelan-arepa | milk ("butter", directions); egg ("eggs", directions) |
 | wholemeal-wheat-flour-pizza-dough | milk ("pizza", description) |
 | zaatar | wheat ("bread", description); gluten ("bread", description) |
@@ -163,38 +190,212 @@ No file failed to parse.
 
 Servings missing entirely: 160 recipes. Prep and cook time both missing: 123 recipes.
 
-## Unrecognized or vague ingredients (27)
+## Unrecognized or vague ingredients (201)
 Each one makes its recipe UNVERIFIED.
 
 | Recipe | Text | Field | Why | Line |
 |---|---|---|---|---|
+| air-fryer-zucchini | Garlic powder | ingredients | cannot tell whether the garlic is cooked | Put zucchini into a bowl and lightly add olive oil, season salt, garlic powder (optional), and onion powder (o |
+| air-fryer-zucchini | Onion powder | ingredients | cannot tell whether the onion is cooked | Put zucchini into a bowl and lightly add olive oil, season salt, garlic powder (optional), and onion powder (o |
+| aljotta | Garlic | ingredients | cannot tell whether the garlic is cooked | Add the garlic, tomato, herbs and salt if desired. |
+| apple-chicken | Onions | ingredients | cannot tell whether the onion is cooked | Put the chicken, onions and apple in the oven tray. |
 | ardei-umpluti | Condiments | ingredients | does not name a specific ingredient | Condiments of your choice: Parsley, origan or cumin |
+| arroz-chaufa | Welsh onion | ingredients | cannot tell whether the spring onion is cooked | Welsh onion |
+| asian-style-chicken-sticky-sauce | garlic powder | ingredients | cannot tell whether the garlic is cooked | Mix in garlic powder as well as salt and pepper, 1/2 tsp each. |
+| aussie-snags | Onions | ingredients | cannot tell whether the onion is cooked | Add oil of your choice to the hotplate then add the onions |
+| autumn-soup | Onion | ingredients | cannot tell whether the onion is cooked | 1 Small Onion |
+| babas-feta-pasta | Garlic Cloves | ingredients | cannot tell whether the garlic is cooked | Then after a few minutes, when the onion has browned/softened, add in the garlic and wait 1-2 minutes, then yo |
+| basic-meatballs | yellow onion | ingredients | cannot tell whether the onion is cooked | 1/4 cup yellow onion diced (about 1/2 small yellow onion) |
+| basic-meatballs | garlic powder | ingredients | cannot tell whether the garlic is cooked | 1 tbsp garlic powder |
+| beef-and-broccoli | Garlic | ingredients | cannot tell whether the garlic is cooked | 2 cloves Garlic, minced |
+| beef-goulash | garlic cloves | ingredients | cannot tell whether the garlic is cooked | 3-4 garlic cloves |
+| beef-jerky | garlic | ingredients | cannot tell whether the garlic is cooked | ¼ tsp. garlic |
+| beef-kidney | onions | ingredients | cannot tell whether the onion is cooked | 2 onions |
+| beef-kidney | shallots | ingredients | cannot tell whether the shallot is cooked | 2 shallots |
+| beef-tips | garlic powder | directions | cannot tell whether the garlic is cooked | Add a generous amount of salt and pepper to taste along with a tiny pinch of garlic powder and stir (be very c |
+| portuguese-steak-with-beer-sauce | garlic | ingredients | cannot tell whether the garlic is cooked | garlic |
+| bolognese-sauce | onion | ingredients | cannot tell whether the onion is cooked | 1 large onion |
+| broiled-trevally | onion | ingredients | cannot tell whether the onion is cooked | onion |
+| broiled-trevally | garlic | ingredients | cannot tell whether the garlic is cooked | garlic |
+| butter-chicken-masala | Garlic cloves | ingredients | cannot tell whether the garlic is cooked | In a bowl, mix chicken with salt, pepper, 1/2 tbsp ginger-garlic paste, 1/2 tbsp chili powder, turmeric powder |
+| carbonade | garlic cloves | ingredients | cannot tell whether the garlic is cooked | cloves (not garlic cloves, just cloves): 5 |
+| casio-in-pastelletto | Casio | title | possible misspelling of "cacio" | Casio in pastelletto |
+| casio-in-pastelletto | Casio | description | possible misspelling of "cacio" | Casio in pastelletto means roughly "cheese treat" in vernacular Italian. |
+| cheddar-crusted-chicken | Garlic | ingredients | cannot tell whether the garlic is cooked | Combine panko, cheese, and smoked paprika-garlic blend in a shallow dish. |
+| cheesy-meatballs | onion | ingredients | cannot tell whether the onion is cooked | 1/4 of an onion |
+| cheesy-meatballs | garlic cloves | ingredients | cannot tell whether the garlic is cooked | 1-2 garlic cloves |
+| chicken-in-red-wine-vinegar-sauce | shallots | ingredients | cannot tell whether the shallot is cooked | Pour out half of oil from pan, and use other half to brown shallots over medium-high heat. |
+| chicken-paprikash | garlic | ingredients | cannot tell whether the garlic is cooked | Add powdered garlic and tomato paste. |
+| chicken-shawarma | Onions | ingredients | cannot tell whether the onion is cooked | Transfer the chicken to a pita and insert garlic, onions and whatever vegetables you want. |
+| chicken-shawarma | Garlic cloves | ingredients | cannot tell whether the garlic is cooked | Transfer the chicken to a pita and insert garlic, onions and whatever vegetables you want. |
+| chicken-soup | Onion | ingredients | cannot tell whether the onion is cooked | 1 Onion |
 | chicken-stock-bone-broth | optional aromatic ingredients | ingredients | no ingredient recognized in this line | optional aromatic ingredients |
+| chicken-stock-bone-broth | onions | ingredients | cannot tell whether the onion is cooked | onions |
+| chicken-tikka-masala | onion | ingredients | cannot tell whether the onion is cooked | 1/2 large onion, finely chopped |
+| chicken-tikka-masala | garlic cloves | ingredients | cannot tell whether the garlic is cooked | 4 garlic cloves, minced |
+| chili-con-carne | White Onions | ingredients | cannot tell whether the onion is cooked | White Onions |
+| chili-con-carne | Garlic | ingredients | cannot tell whether the garlic is cooked | Garlic |
+| chipolata-in-balsamic-vinegar | red onions | ingredients | cannot tell whether the onion is cooked | 4 red onions |
+| chipolata-in-balsamic-vinegar | garlic cloves | ingredients | cannot tell whether the garlic is cooked | Add the 2 remaining garlic cloves to the oven dish, This can be done with the skin to create a garlic spread f |
+| cochinita-pibil | garlic cloves | ingredients | cannot tell whether the garlic is cooked | 3 garlic cloves, minced |
+| cochinita-pibil | red onion | ingredients | cannot tell whether the onion is cooked | 1 small red onion, finely chopped |
+| cooked-chickpeas | garlic powder | ingredients | cannot tell whether the garlic is cooked | 1 tsp garlic powder |
+| coriander-chicken | Garlic | ingredients | cannot tell whether the garlic is cooked | In a mixer, put 250g coriander leaves, 2/3 green chillies, 250g yoghurt, 20g ginger, 9/10 cloves of garlic, 2  |
+| coriander-chicken | onions | ingredients | cannot tell whether the onion is cooked | In a mixer, put 250g coriander leaves, 2/3 green chillies, 250g yoghurt, 20g ginger, 9/10 cloves of garlic, 2  |
+| crab-salad | Onion | ingredients | cannot tell whether the onion is cooked | Onion (1) |
+| creamy-mashed-potatoes | Garlic powder | ingredients | cannot tell whether the garlic is cooked | Add some salt, black pepper and garlic powder to taste and continue mashing the mix. |
+| croutons | garlic powder | directions | cannot tell whether the garlic is cooked | In a large bowl combine olive oil, spices, and bread squares and gently mix to thoroughly season bread. Spices |
+| demi-glace | onion powder | ingredients | cannot tell whether the onion is cooked | 1/2 teaspoon onion powder (very optional) |
+| drunken-beans | garlic | ingredients | cannot tell whether the garlic is cooked | Add garlic, sauté bit longer. |
 | dulce-de-leche | Nootella | description | possible misspelling of "nutella" | Delicious milk toffee used on desserts or as a spread. Substitute for Nootella or similar "food". It is very d |
+| eggroll-in-a-bowl | garlic | ingredients | cannot tell whether the garlic is cooked | Process with the garlic cloves by grinding with salt under the edge of a knife. |
+| eggroll-in-a-bowl | green onions | directions | cannot tell whether the spring onion is cooked | Serve in a bowl with sweet chili sauce and green onions. |
+| erwtensoep | onion | ingredients | cannot tell whether the onion is cooked | Add the celery, carrots, potato, onion, leek, and celeriac to the soup. |
+| erwtensoep | leek | ingredients | cannot tell whether the leek is cooked | Add the celery, carrots, potato, onion, leek, and celeriac to the soup. |
+| exotic-ginger-cumin-chicken | Garlic | ingredients | cannot tell whether the garlic is cooked | add garlic, onion, and ginger. |
+| exotic-ginger-cumin-chicken | Onion | ingredients | cannot tell whether the onion is cooked | add garlic, onion, and ginger. |
+| fajitas | Garlic | ingredients | cannot tell whether the garlic is cooked | Combine 1/4 cup lime juice, 2 Tbsp of the oil, garlic, 2 tsp soy sauce, the salt, liquid smoke, cayenne pepper |
+| fajitas | Onion | ingredients | cannot tell whether the onion is cooked | In a large skillet over medium-high heat, cook onion and peppers in remaining oil until brown - remove from he |
 | farci-tomatoes | Condiments | ingredients | does not name a specific ingredient | Condiments of your choice: parsley, origan or cumin |
+| farci-tomatoes | onions | ingredients | cannot tell whether the onion is cooked | 1 or 2 onions |
+| fish-curry | onion | ingredients | onion is listed more than once, and only one use is clearly cooked | 1 onion |
+| flammkuchen | onion | ingredients | cannot tell whether the onion is cooked | 1 onion (I prefer the red ones for optical reasons) |
 | french-onion-soup | guereye | ingredients | unrecognized word | Melty cheese, preferably guereye or swiss |
+| french-onion-soup | Garlic cloves | ingredients | cannot tell whether the garlic is cooked | 3 Garlic cloves, finely chopped |
 | fried-anglerfish-fillet | monfish | description | possible misspelling of "monkfish" | This is a simple light-flavoured recipe. Anglerfish (I'm referring specifically to the 'monfish/sea-devil' var |
+| fried-anglerfish-fillet | Chives | ingredients | cannot tell whether the chives is cooked | Chives or green onions |
+| fried-anglerfish-fillet | green onions | ingredients | cannot tell whether the spring onion is cooked | Chives or green onions |
+| frijol-con-puerco | white onion | ingredients | cannot tell whether the onion is cooked | Add the pork, onion, epazote or cilantro, and salt. |
+| garlic-toast | Garlic | ingredients | cannot tell whether the garlic is cooked | Season with garlic salt, to taste. |
+| gluehwein | mulled | title | possible misspelling of "mullet" | Glühwein - mulled wine |
+| gluehwein | mulled | description | possible misspelling of "mullet" | A recipe for Glühwein/mulled wine a beverage you can find at almost every European christmas market. This reci |
+| grilled-mackerel-with-miso-soup-and-squash | Onion | ingredients | cannot tell whether the onion is cooked | 1/2 Onion |
 | grostoli | Crostoli | description | possible misspelling of "crostini" | Very popular fritter in Italian colonies throughout South Brazil. Not to be mistaken with Venetian Crostoli or |
 | grostoli | Crostoli | description | possible misspelling of "crostini" | Very popular fritter in Italian colonies throughout South Brazil. Not to be mistaken with Venetian Crostoli or |
+| ham-and-lentil-soup | Onion | ingredients | cannot tell whether the onion is cooked | 1 Onion, chopped |
+| ham-and-lentil-soup | Garlic | ingredients | cannot tell whether the garlic is cooked | 1 clove Garlic, minced |
+| hamburger-patties-all-beef | Onion | ingredients | cannot tell whether the onion is cooked | Onion, chopped or powder (optional) |
+| hamburger-patties-all-beef | Garlic | ingredients | cannot tell whether the garlic is cooked | Garlic, chopped or powder (optional) |
+| hamburger-patties | onion | ingredients | cannot tell whether the onion is cooked | 1 medium onion, chopped |
+| hangover-eggs | Green onions | ingredients | cannot tell whether the spring onion is cooked | Green onions |
+| hellfire-steak | grilling | directions | possible misspelling of "grayling" | Pour Tabasco Sauce onto both sides of the steak, don't be afraid to put more on than you think you might other |
+| hoisin-pork-belly | garlic | ingredients | cannot tell whether the garlic is cooked | Add diced ginger, smashed garlic cloves and chopped chili and sauté in the remaining lard. |
+| hoisin-tofu-and-broccoli | garlic | ingredients | cannot tell whether the garlic is cooked | Add more oil, garlic, ginger. |
 | homemade-ice-cream | mix-in | ingredients | does not name a specific ingredient | 2 handfuls blended blueberries (or any mix-in of your choice) |
+| irish-potato-casserole | Onion | ingredients | cannot tell whether the onion is cooked | In a medium bowl, combine the potatoes, butter, eggs, onion, salt, and paprika. |
+| italian-mulled-wine | Mulled | title | possible misspelling of "mullet" | Italian Mulled Wine |
+| ketchup | garlic clove | ingredients | cannot tell whether the garlic is cooked | 1 large garlic clove, chopped |
 | kombucha | 5l (1 gallon) jar | ingredients | no ingredient recognized in this line | 5l (1 gallon) jar |
+| lamb-biriyani | Garlic | ingredients | cannot tell whether the garlic is cooked | Grind the ginger and garlic into a paste. |
 | lavacake | creame | directions | possible misspelling of "cream" | Serve hot with berries and vanilla ice-creame. |
+| lemon-and-oregano-chicken-traybake | challots | directions | possible misspelling of "shallot" | In a separate, temporary, tray place the chicken thighs and season them. Cut up the shallots into 1/8 parts, t |
+| lemon-and-oregano-chicken-traybake | shallots | ingredients | cannot tell whether the shallot is cooked | 8 shallots |
+| lenten-chili | onion | ingredients | onion is listed more than once, and only one use is clearly cooked | 1 large onion, chopped |
+| lenten-chili | garlic | ingredients | garlic is listed more than once, and only one use is clearly cooked | 3 cloves garlic, minced |
+| liverpate | Onions | ingredients | cannot tell whether the onion is cooked | 1 Cup Onions |
+| loaded-mexican-rice | Onion | ingredients | cannot tell whether the onion is cooked | if you are adding meat and or onion do so now. |
+| lobster-bisque | onions | ingredients | cannot tell whether the onion is cooked | 2 onions |
+| lobster-bisque | shallot | ingredients | cannot tell whether the shallot is cooked | 1 shallot |
+| lobster-bisque | garlic cloves | ingredients | cannot tell whether the garlic is cooked | 2 garlic cloves |
+| long-cooked-chuck-steak | onion | ingredients | cannot tell whether the onion is cooked | 1 onion. |
+| mapo-tofu | garlic cloves | ingredients | garlic is listed more than once, and only one use is clearly cooked | 2-4 minced garlic cloves |
+| maque-choux | onion | ingredients | cannot tell whether the onion is cooked | Handful of chopped onion |
+| marinated-pork-steaks | garlic | ingredients | cannot tell whether the garlic is cooked | 3 peeled cloves garlic |
 | mazurek | topping | ingredients | does not name a specific ingredient | topping: for example orange jam from 4 oranges |
+| meatloaf | Onion | ingredients | cannot tell whether the onion is cooked | Add garlic salt and onion powder. |
+| meatloaf | Garlic salt | ingredients | cannot tell whether the garlic is cooked | Add garlic salt and onion powder. |
+| mee-soto | garlic | ingredients | cannot tell whether the garlic is cooked | Blend onion, garlic, ginger, galangal and candlenuts till a fine paste |
+| mee-soto | Shallots | ingredients | cannot tell whether the shallot is cooked | 1 tub fried Shallots |
+| menemen | onions | ingredients | cannot tell whether the onion is cooked | Put onions and peppers on the pan |
+| merchants-buckwheat | garlic cloves | ingredients | cannot tell whether the garlic is cooked | 3-4 garlic cloves |
+| miso-soup | green onion | ingredients | cannot tell whether the spring onion is cooked | green onion(optional) |
+| mushroom-risotto | shallot | ingredients | cannot tell whether the shallot is cooked | 1 shallot |
+| mushroom-risotto | garlic | ingredients | cannot tell whether the garlic is cooked | 4 cloves of garlic |
 | mushroom-stragonov | Stroganov | ingredients | unrecognized word | 8 oz uncooked pasta (spaghetti or any other long noodle will work. Stroganov can also be served over rice.) |
+| nashville-chicken | Garlic powder | ingredients | cannot tell whether the garlic is cooked | 1 tbsp Garlic powder |
+| nashville-chicken | Onion powder | ingredients | cannot tell whether the onion is cooked | 1 tbsp Onion powder |
+| newfoundland-cod-chowder | Chives | ingredients | cannot tell whether the chives is cooked | 2 Tbsp Fresh Parsley or Chives, chopped |
 | okonomiyaki | toppings | ingredients | does not name a specific ingredient | The following options are traditional but can be substituted with any desired toppings |
+| one-pot-chicken-tetrazzini | Garlic | ingredients | garlic is listed more than once, and only one use is clearly cooked | 1 clove Garlic, minced |
 | pan-pizza | whatever you like | ingredients | does not name a specific ingredient | ...really whatever you like (optional) |
+| pan-seared-chicken | Garlic powder | ingredients | cannot tell whether the garlic is cooked | In a small container, pout enough flour and mix in paprika, garlic powder, Provence herbs, salt, and black pep |
+| paneer-tikka-masala | onion | ingredients | cannot tell whether the onion is cooked | Preheat the oven to 200°C (392°F), and place the marinated paneer cubes, with onion, capsicum, and tomato on t |
+| perfect-potato-salad | Green Onions | ingredients | cannot tell whether the spring onion is cooked | Stir in radishes, celery, green onions, parsley, and dill until mixed. |
+| pesto-chicken-quinoa-bowls | garlic powder | ingredients | cannot tell whether the garlic is cooked | Whisk the olive oil, lemon juice, Italian seasoning, garlic powder, and red pepper flakes in a large bowl with |
+| pickled-onions | Red Onions | ingredients | cannot tell whether the onion is cooked | Red Onions |
+| pilaf | garlic | ingredients | cannot tell whether the garlic is cooked | 1 hour before it is ready(or when you can't see water above the rice), add the garlic. |
+| pizza-sauce | garlic | ingredients | cannot tell whether the garlic is cooked | garlic |
+| potato-and-eggplant-curry | garlic cloves | ingredients | cannot tell whether the garlic is cooked | Add the garlic, garam masala, turmeric and ground coriander and allow to release aroma for a minute or two. |
+| potato-soup | Garlic | ingredients | cannot tell whether the garlic is cooked | Then add garlic, salt, pepper, cayenne, onion greens, and anything else you can think of. |
+| potato-soup | Onion | ingredients | cannot tell whether the onion is cooked | Then add garlic, salt, pepper, cayenne, onion greens, and anything else you can think of. |
+| pozharskiye-cutlets | Onions | ingredients | cannot tell whether the onion is cooked | Onions (optional) |
 | quickbreakfastspaghetti | preservative | ingredients | does not name a specific ingredient | Tomato Paste/Sauce (preferably one with basil and without preservative) |
+| quickbreakfastspaghetti | garlic | ingredients | cannot tell whether the garlic is cooked | Ground spices (I like to use cumin, turmeric, paprika, and garlic) |
+| ragu-napoletano | garlic | ingredients | garlic is listed more than once, and only one use is clearly cooked | 8 cloves garlic |
+| ragu-napoletano | white onions | ingredients | onion is listed more than once, and only one use is clearly cooked | 1.5 white onions |
 | ravioli | leftover | ingredients | does not name a specific ingredient | Chopped leftover lobster legs, lobster tail, or minced crab (optional) |
+| red-sauce | Sweet onion | ingredients | cannot tell whether the onion is cooked | Add the tomato, full carrot, and onion. |
+| rice | onion | ingredients | cannot tell whether the onion is cooked | onion or garlic (optional) |
+| rice | garlic | ingredients | cannot tell whether the garlic is cooked | onion or garlic (optional) |
+| roesti | onions | ingredients | cannot tell whether the onion is cooked | 2 onions (medium size) |
+| okroshka | spring onions | ingredients | cannot tell whether the spring onion is cooked | 3 strands of spring onions |
+| okroshka | onions | directions | cannot tell whether the onion is cooked | Finely chop cucumbers, radishes, onions, dill and sausage (or meat) |
+| salsa-verde | onion | ingredients | cannot tell whether the onion is cooked | Add the onion and cilantro. |
+| sardine-cakes | garlic | ingredients | cannot tell whether the garlic is cooked | minced garlic (optional) |
+| shakshouka | white onion | ingredients | cannot tell whether the onion is cooked | 1 peeled white onion |
+| shakshouka | garlic | description | cannot tell whether the garlic is cooked | Shakshouka is a dish of eggs poached in a sauce of tomatoes, olive oil, peppers, onion and garlic, and commonl |
+| shakshouka | chives | ingredients | cannot tell whether the chives is cooked | Add chives |
+| shepherds-pie | onions | ingredients | cannot tell whether the onion is cooked | Add the onions, carrots and peas. |
+| shrimp-and-chicken-jambalaya | Onion | ingredients | cannot tell whether the onion is cooked | Mix together the Holy Trinity (onion, celery, bell pepper). |
+| shrimp-and-chicken-jambalaya | Garlic | ingredients | cannot tell whether the garlic is cooked | Add the stock, remaining Holy Trinity, seasoning mix, Worcestershire, and the garlic. |
+| gumbo-shrimp-and-sausage | Green Onions | ingredients | cannot tell whether the spring onion is cooked | 1/2 cup Green Onions |
+| shrimp-creole | white onion | ingredients | cannot tell whether the onion is cooked | 1 5-inch yellow or white onion, diced |
+| tuna-salad | garlic powder | ingredients | cannot tell whether the garlic is cooked | Season with garlic powder, salt, and pepper if wanted. |
+| slow-cooked-lamb-with-lemon | garlic | ingredients | cannot tell whether the garlic is cooked | Break apart the garlic. |
+| slow-cooked-lamb-with-lemon | leek | ingredients | cannot tell whether the leek is cooked | Chop the carrots, leek, onion, the remaining lemon, and the potatoes into chunks. |
+| slow-cooked-lamb-with-lemon | onion | ingredients | cannot tell whether the onion is cooked | Chop the carrots, leek, onion, the remaining lemon, and the potatoes into chunks. |
+| pork-carnitas | garlic | ingredients | cannot tell whether the garlic is cooked | 6 cloves of garlic, cut into slivers |
+| smoked-salmon-quiche | Chives | ingredients | cannot tell whether the chives is cooked | Stir in salmon, chives, garlic, and basil. |
+| smoked-salmon-quiche | Garlic | ingredients | cannot tell whether the garlic is cooked | Stir in salmon, chives, garlic, and basil. |
+| smoked-turkey | garlic powder | ingredients | cannot tell whether the garlic is cooked | Mix garlic powder into the whipped butter. |
+| soleier | garlic | ingredients | cannot tell whether the garlic is cooked | Put the eggs, one teaspoon of sugar, two tablespoons of salt and all spices (but vinegar and garlic) in the po |
+| lentejas | onion | ingredients | cannot tell whether the onion is cooked | Add the onion, carrot, and bell pepper; |
+| sourdough-loaf | grabbing | directions | possible misspelling of "grayling" | Dough will prove on the counter top for 4 - 5 hours. About every 30 minutes, perform a stretch and fold. This  |
+| sourdough-loaf | grasping | directions | possible misspelling of "grayling" | You will know fermentation is complete when small bubbles are seen on the surface around the edge of your doug |
+| spatchcock-chicken | Grabbing | directions | possible misspelling of "grayling" | Place chicken, breast side down, on a work surface. Starting at the tail end, cut along both sides of backbone |
+| spicy-kung-pao-style-chicken | Garlic | ingredients | cannot tell whether the garlic is cooked | Whisk together soy sauce, sweet chili sauce, 1/3 cup water, and half the chili garlic sauce in a medium bowl. |
+| sticky-porkchops | Garlic cloves | ingredients | cannot tell whether the garlic is cooked | Mix in the honey until fully combined with the soy sauce, then mix in the garlic, ginger and chinese five spic |
+| taco-meat | onion | ingredients | cannot tell whether the onion is cooked | Brown beef and onion together. |
+| taco-meat | garlic powder | ingredients | cannot tell whether the garlic is cooked | 1 teaspoon chili powder (or 1/3 teaspoon each oregano, cumin, garlic powder) |
 | tahini-short-bread | toppings | ingredients | does not name a specific ingredient | Any toppings if desired (chocolate chips, ...) although it is very enjoyable on its own. |
 | tarte-merengada | meringe | directions | possible misspelling of "meringue" | Meanwhile mix the egg whites until they start to foam, add the sugar then and keep mixing them until the merin |
 | tarte-merengada | dumpings | directions | possible misspelling of "dumpling" | After 10 to 15 minutes in the oven, cover the surface of the pie with small dumpings of meringe with a spoon. |
 | tarte-merengada | meringe | directions | possible misspelling of "meringue" | After 10 to 15 minutes in the oven, cover the surface of the pie with small dumpings of meringe with a spoon. |
 | tarte-merengada | meringe | directions | possible misspelling of "meringue" | Reduce the heat of the oven to 160ºC and put the pie back into the oven until the meringe on top becomes golde |
+| tiroler-groestl | red onions | ingredients | cannot tell whether the onion is cooked | 2 red onions |
+| tiroler-groestl | garlic | ingredients | cannot tell whether the garlic is cooked | 3 cloves of garlic |
+| tomato-and-grilled-paprika-soup | grilling | directions | possible misspelling of "grayling" | Halve, deseed and grill the bell peppers in an oven or on a grill. Remove skin after grilling. |
+| tomato-flavored-hamburger-macaroni | onion | ingredients | onion is listed more than once, and only one use is clearly cooked | Diced half onion |
+| tomato-flavored-hamburger-macaroni | garlic cloves | ingredients | cannot tell whether the garlic is cooked | 2 Large grated garlic cloves |
 | torrijas | Torrijas | ingredients | unrecognized word | Dried bread (or Torrijas bread). Must be bread from a regular loaf, not from a tin loaf. |
 | torrijas | torrijas | ingredients | unrecognized word | Milk (to soak the bread, 2 cups per 16 torrijas approx.) |
 | torrijas | torrijas | ingredients | unrecognized word | Eggs (to coat the bread, 2 eggs per 16 torrijas approx.) |
+| beef-stew | Onion | ingredients | cannot tell whether the onion is cooked | Onion, celery, carrot and garlic |
+| beef-stew | garlic | ingredients | cannot tell whether the garlic is cooked | The garlic can go in whole. |
 | tuna-sub | toppings | ingredients | does not name a specific ingredient | Other sandwich toppings (very little out of bounds here). |
+| tunisian-tajine | onion | ingredients | cannot tell whether the onion is cooked | Start by dicing the potatoes and onion, then thinly slicing the parsley/spinach. |
+| turkish-style-spiced-chicken | Onion | ingredients | cannot tell whether the onion is cooked | Combine and toss sweet potatoes, half the onions, half the garlic salt, and a tablespoon of oil. |
+| tuscan-style-pork-roast | mallet | directions | possible misspelling of "mullet" | Cover with plastic wrap and beat with meat mallet to pound the pork to an even levelness. |
+| tuscan-style-pork-roast | garlic | ingredients | cannot tell whether the garlic is cooked | Pulse a few times before adding the garlic/rosemary mixture. |
+| ukrainian-borscht | onion | ingredients | cannot tell whether the onion is cooked | 1 onion |
+| ukrainian-borscht | garlic clove | ingredients | cannot tell whether the garlic is cooked | 1 pressed garlic clove (optional) |
+| baked-rice | cebolla | ingredients | cannot tell whether the onion is cooked | 2 blood sausages (morcillas de cebolla) |
 | venezuelan-arepa | delicatessen | ingredients | does not name a specific ingredient | delicatessen to taste |
+| winter-risotto | Leek | ingredients | cannot tell whether the leek is cooked | When hot, add the butter, onions, leeks, and mushrooms. |
+| winter-risotto | onions | directions | cannot tell whether the onion is cooked | When hot, add the butter, onions, leeks, and mushrooms. |
+| yibin-burning-noodles | scallion | ingredients | cannot tell whether the spring onion is cooked | Sliced scallion greens, 2 tbsp |
+| zaatar-chicken-bulgur-bowls | garlic cloves | ingredients | cannot tell whether the garlic is cooked | Add garlic and bulghur to the boiling water. |
+| zarangollo | White onion | ingredients | cannot tell whether the onion is cooked | 1 White onion |
 
 ## Nutrition
 |  | All | Default view |
@@ -209,7 +410,7 @@ A recipe can appear under several reasons.
 
 | Reason | Recipes |
 |---|---|
-| ingredient too vague or not mapped ("cheese", "beef") | 263 |
+| ingredient too vague or not mapped ("cheese", "beef") | 265 |
 | servings missing or unusable | 194 |
 | an ingredient has no quantity | 176 |
 | quantity cannot be converted | 109 |

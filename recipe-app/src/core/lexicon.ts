@@ -21,6 +21,20 @@ export interface Entry {
 }
 
 const RAW: [effects: string, phrases: string][] = [
+  // ---------- found by reading every unknown word in the source recipes ----------
+  ['treenut!', `candlenut; kemiri; kukui nut; pili nut; baru nut; beechnut; butternut kernel; pinon; pine seed; mandelonge; gulab jamun nut`],
+  ['soy? compound', `egg free mayonnaise; vegan mayonnaise; eggless mayonnaise`],
+  ['', `aquafaba`],
+  ['egg!', `eggwash; eggshell; eggy bread; huevos; oeufs; d'oeuf`],
+  ['milk!', `cacio; doogh; quarkballchen; queijo; kase; kaese; fromage; formaggio; burro; beurre; mantequilla; manteiga`],
+  ['wheat! milk! compound', `mac'n'cheese; mac and cheese; macaroni and cheese; mac n cheese`],
+  ['wheat! milk? egg? soy? sesame? compound', `frybread; cupcake; gyro; potpy; pot pie; potpie; streusel; streusselkuchen; streußelkuchen; schnitzel; monkey bread; hor d'oeuvre; crispbread; knackebrod`],
+  ['wheat! egg? compound', `pennette; mee; lo mein; chow mein; wheat pasta; mac`],
+  ['gluten! wheat? compound', `roggebrood; roggenbrot`],
+  ['egg? milk? soy? compound', `vinaigrette; vinegrette`],
+  ['fish!', `mullet; moray; gurnard; stargazer; bouillabaisse; lohikeitto; stockfish; sprat; smelt fish; arctic char; bluefish; pompano; tilefish; wahoo; grayling; sturgeon; zander; walleye; anglerfish liver`],
+  ['shellfish? fish? milk? compound', `bisque; chowder`],
+  ['milk? wheat? soy? compound', `lunchmeat; charcuterie; charcutery`],
   // ---------- words that are products in an ingredient list but verbs or the dish itself elsewhere ----------
   ['wheat? milk? soy? compound listOnly', `rub; frank; coating; glaze`],
   ['wheat? milk? egg? soy? compound listOnly', `sprinkle; soup; pudding`],
@@ -58,11 +72,13 @@ const RAW: [effects: string, phrases: string][] = [
   ['fish! egg? wheat? shellfish? soy? compound', `surimi; fish cake; fishcake; fish ball; crab stick; imitation crab; fish finger; fish stick`],
   ['fish? wheat? soy? compound', `worcestershire; worcestershire sauce; worchestershire; worchestershire sauce; worcester sauce; worcester; worstershire; worcestershire style sauce`],
   // ---------- shellfish ----------
-  ['shellfish!', `shellfish; shrimp; prawn; crab; crab meat; crabmeat; lobster; crayfish; crawfish; langoustine; langostino; krill; clam; mussel; oyster; scallop; squid; calamari; octopus; cuttlefish; snail; escargot; abalone; conch; whelk; cockle;
-    clam juice; shrimp paste; belacan; cockles; periwinkle; barnacle; shrimp stock; crustacean; mollusc; mollusk; gamba; vieira; tripang`],
-  ['shellfish! fish? wheat? soy? compound', `oyster sauce; xo sauce; clamato`],
+  // Crustaceans only, as in US labeling. Molluscs are recognized foods with no built-in allergen: add them as a custom term.
+  ['shellfish!', `shellfish; shrimp; prawn; crab; crab meat; crabmeat; lobster; crayfish; crawfish; langoustine; langostino; krill; shrimp paste; belacan; barnacle; shrimp stock; crustacean; gamba`],
+  ['wheat? soy? compound', `oyster sauce`],
+  ['shellfish? fish? wheat? soy? compound', `xo sauce`],
+  ['', `clam; mussel; oyster; scallop; squid; calamari; octopus; cuttlefish; snail; escargot; abalone; conch; whelk; cockle; clam juice; periwinkle; mollusc; mollusk; vieira; tripang; clamato`],
   ['shellfish? fish? soy? wheat? milk? compound', `soto; tom yam; tom yum; tom yam kung; bumbu`],
-  ['shellfish? fish? soy? compound', `kimchi; curry paste; green curry paste; red curry paste; yellow curry paste; thai curry paste; massaman curry paste; massaman; tom yum paste; laksa paste`],
+  ['shellfish? fish? soy? compound', `kimchi; curry paste; green curry paste; red curry paste; yellow curry paste; panang curry paste; thai curry paste; massaman curry paste; massaman; tom yum paste; laksa paste`],
   // ---------- peanut ----------
   ['peanut!', `peanut; groundnut; ground nut; monkey nut; arachis oil; goober; peanut butter; peanut oil; groundnut oil; peanut sauce; satay`],
   // ---------- tree nuts ----------
@@ -126,7 +142,7 @@ const RAW: [effects: string, phrases: string][] = [
     water chestnut; chestnut mushroom; nutmeg; nut meg; ground nutmeg; nutritional yeast; coconut; coconut oil; coconut flake; desiccated coconut; shredded coconut; coconut flour; coconut sugar; coconut water; coconut aminos; coconut meat; donut peach; doughnut peach; butternut pumpkin; pignut; tiger nut; tigernut; nut cracker; nutcracker;
     buckwheat; buckwheat flour; buckwheat groat; kasha; rice flour; brown rice flour; glutinous rice flour; glutinous rice; sticky rice flour; corn flour; cornflour; maize flour; masa flour; masa; masa harina; harina pan; potato flour; tapioca flour; chickpea flour; gram flour; besan; garbanzo flour; garbanzo bean flour; amaranth flour; quinoa flour; sorghum flour; millet flour; teff flour; arrowroot flour; lentil flour; hemp flour; cassava flour; lupin flour; banana flour; bean flour; cricket flour; flax flour;
     rice noodle; rice vermicelli; glass noodle; cellophane noodle; mung bean noodle; bean thread noodle; sweet potato noodle; shirataki; shirataki noodle; konjac noodle; zucchini noodle; kelp noodle; vermicelli rice noodle; rice stick; rice paper; corn tortilla; corn tostada; tostada; corn taco shell; rice cake; rice cracker; bread knife; breadfruit; sweetbread; bread machine; bread pan; bread maker; bread tin; bread board; loaf pan; loaf tin; loaf; cake tin; cake pan; cake stand; cake rack; cake tester; muffin tin; muffin tray; muffin pan; muffin cup; muffin case; muffin paper; pancake turner; pastry cutter; pastry brush; pastry blender; pastry bag; pastry wheel; pastry cloth; pastry board; pizza stone; pizza cutter; pizza peel; pizza pan; pizza tray; pizza oven; pizza tin; pizza steel; pizza wheel; pasta water; noodle water; pasta machine; pasta maker; pasta roller; pasta pot; cookie sheet; cookie cutter; cookie tin; cookie tray; biscuit cutter; biscuit tin; bun tin; waffle iron; waffle maker; crepe pan; omelette pan; sandwich press; sandwich bag; sandwich maker; cheesecloth; cheese cloth; cheese grater; cheese slicer; cheese knife; milk pan; custard cup; wafer thin; pie dish; pie plate; pie tin; pie pan; tart tin; tart pan; tart dish; roux whisk; burger press; dough hook; dough scraper; dough cutter; stock pot; stockpot; soup pot; soup spoon; soup bowl; soup ladle; soup plate; soup kettle; gravy boat; sauce pan; saucepan; sauce boat; dry rubbed; toast rack; toasted; toasting; pine cone; hot chocolate cup; caramelize; caramelise; caramelized; caramelised; caramelizing; caramel colour; caramel color; ground beef patty;
-    wood chip; aluminum foil; aluminium foil; tin foil; foil; oven bag; baking paper; parchment paper; glass jar; slow cooker; thermos; oven safe pan; thermometer; well washed stone; glass marble; patience`],
+    wood chip; aluminum foil; aluminium foil; tin foil; foil; oven bag; baking paper; parchment paper; glass jar; gallon jar; mason jar; slow cooker; thermos; oven safe pan; thermometer; well washed stone; glass marble; patience`],
 ];
 
 /** Foods with no mapped allergen. Everything here was reviewed as a plain, single-ingredient item. */
@@ -157,7 +173,7 @@ www com https http link translation because since though although however theref
 consistency texture appearance colour color colored coloured shape shaped tubular elongated flat vertical optical mark appearing alkaline acid acidic starchy waxy mealy floury mushy sticky neutral moister moist wet liquid fluid solid powder powdered granulated granules granule flake flakes flaked paste concentrate concentrated condensed undiluted diluted evaporated uht pasteurized homogenized distilled brewed fermented cured pickled preserved bruised broken stale leftover leftovers whine kick essential essentials enjoyable strict overpowering unhealthy healthy safe suffer experiment patience fastest slow slowly fast issue sense minimum minimums maximum least range researching write play lol lover fan fans lovers hint dar es la le el de del di da al con alla un una sir salaam augur attached drinkable tone lots bulk count count range pcs x o e s b f v q ap st no non plus wingtip wingtips wings wing thigh thighs breast breasts drum drums drumstick drumsticks leg legs shoulder loin belly butt cutlet cutlets chop chops fillet filet fillets joint rack racks stewing roasting cap eye tail claw stock bone bones carcass scraping scrapings juices juiced pulp pith husk husks pod pods kernel kernels needle needles branch branches twigs bark stemless shoot shoots spear heart hearts moon moons marble marbles marbled marinated twist scale cleaned unopened measuring unit units sheet cap step steps list accompanying base based like finishing extra garnishes sprigs couple overfilled hass maris piper king edward luke diy whichever planning buying adjusting sticking spreading spreadable spooned dunking dipping dusted dry-aged melty meltable hearty bites bite prevent preventing activate activated fit fits bounds argue main mid point points ii iii wash purpose self raising rising carbonation infusion nano mild medium-sized temperature degrees degree celsius fahrenheit pressed press sugar-free reynold's researching directed worry soon later immediately now today sight process condition conditions calculate calculated double-check chosen assorted reserve reserved oil-free lid bean-free feed swap switch concerning regarding thermometer qts baker bayleave extra extras heavy salad right stew aging suffice taco semi skimmed skim rubbed flower own shelled akkadian myself smokey spray flank cocktail cant change delicate elbow elbows alone dress burrito crust break mixture birds throw took partially sharp pearls edible button general nashville highly quanto basta grade bath ill herbal madras summer alternately lengthwise leaving moisture effects crunchiness plant starter gaucho applewood cebolla sichuan yukon broad whipped caizi summer burger-sized`;
 
 /** Ordinary words one or two letters away from an allergen word. Without this list "place" reads as a misspelled "plaice". */
-const NOT_MISSPELLED = `started saltings place break browning larger barely breaking whisking score broad floating halve cutter pantry brownish waiting breaks blending burner creating little litte
+const NOT_MISSPELLED = `shallow opinion unions started saltings place break browning larger barely breaking whisking score broad floating halve cutter pantry brownish waiting breaks blending burner creating little litte
 saltiness grands skipper battered digestion crime drawn favoured monastery daily videos latter butterfly video braiding gomen better bitter batter utter gutter scream cram floor flower tread dread breed bream-like
 cheat cream-coloured trouble grade crumble shredding spreading breathing heading bending wedding loading water waters later matter platter scatter butler putter patter cuter litter lather leather paste taste toaster pastel roasting coasting tasting posting
 older alder wooden sold cold coat goat boat float gloat crust trust thrust shrimpy flavour flavor hour pour sour tour four fluor plate slate place placed placing plaited
@@ -194,5 +210,34 @@ function addAll(effects: string, phrases: string) {
 }
 for (const [fx, ph] of RAW) addAll(fx, ph);
 addAll('', PLAIN);
+/**
+ * Extra effects laid over entries defined above. "rawonion" and "rawgarlic" only mean "onion/garlic is here":
+ * raw.ts then decides from the directions whether it is cooked.
+ */
+const OVERLAY: [string, string][] = [
+  ['spinach!', `spinach; baby spinach; spinach leaf; spinache; florentine; spanakopita; saag; palak; palak paneer`],
+  ['spinach?', `green; mixed green; salad mix; spring mix; leafy green; salad green; pesto; pesto sauce; basil pesto; green pesto; tortellini; ravioli; tortelloni; cannelloni; wrap; tortilla wrap; quiche; vegetable soup; vegetable; mixed vegetable; veggie; veggies; veg; smoothie; vegetable juice; tomato vegetable juice cocktail; soup; dip; gnocchi`],
+  ['rawonion!', `onion; red onion; white onion; yellow onion; brown onion; spring onion; green onion; welsh onion; scallion; shallot; chive; ramp; leek; onion powder; onion salt; pearl onion; sweet onion; cebolla; pickled onion`],
+  ['rawgarlic!', `garlic; garlic clove; garlic powder; garlic salt; garlic paste; ginger garlic paste; garlic granule; garlic bulb; aioli`],
+  ['rawonion? rawgarlic?', `salsa; salsa verde; guacamole; pesto; pesto sauce; basil pesto; green pesto; red pesto; hummus; houmous; baba ganoush; tzatziki; dressing; salad dressing; caesar dressing; caesar; ranch; ranch dressing; ranch powder; thousand island; remoulade; tartar sauce; coleslaw; potato salad; kimchi; chutney; mango chutney; harissa; harissa paste; chili garlic sauce; dip; dipping sauce; relish;
+    adobo; adobo seasoning; cajun seasoning; creole seasoning; cajun or creole seasoning; cajun; creole; creole kick; taco seasoning; taco mix; burrito seasoning; burrito mix; seasoning mix; seasoning packet; seasoning blend; spice mix; spice packet; meat rub; bbq rub; steak seasoning; poultry seasoning; sazon; seasoned salt; seasoning salt; onion soup mix; soup mix; fajita seasoning; italian seasoning mix; dry rub; rub; pork rub; bbq seasoning; seasoning; everything bagel seasoning; steak tartare; ceviche; pico de gallo; chimichurri; gremolata; skordalia; toum; raita; raitha`],
+];
+
 export const REAL_WORDS = new Set(NOT_MISSPELLED.split(/\s+/).filter((w) => !w.includes('-')).flatMap((w) => tokenize(w).map((t) => t.stem)));
 for (const w of NEUTRAL.split(/\s+/)) for (const t of tokenize(w)) NEUTRAL_STEMS.add(t.stem);
+
+for (const [fx, ph] of OVERLAY) {
+  const parts = fx.split(' ');
+  for (const p of ph.split(';')) {
+    const toks = tokenize(p.trim());
+    const k = toks.map((t) => t.stem).join(' ');
+    if (!ENTRIES.has(k)) addAll('', p);
+    const e = ENTRIES.get(k)!;
+    for (const x of parts) {
+      const a = x.slice(0, -1) as Allergen;
+      if (x.endsWith('!')) { if (!e.contains.includes(a)) e.contains = [...e.contains, a]; }
+      else if (!e.contains.includes(a) && !e.check.includes(a)) e.check = [...e.check, a];
+    }
+    if (toks.length === 1 && e.contains.length && k.length >= 5 && !ALLERGEN_WORDS.some((w) => w.stem === k)) ALLERGEN_WORDS.push({ stem: k, entry: e });
+  }
+}

@@ -204,7 +204,6 @@ export const COOKED: Record<string, string> = {
   'Quinoa, uncooked': 'Quinoa, cooked',
   'Lentils, raw': 'Lentils, mature seeds, cooked, boiled, without salt',
 };
-/** Drained grams in a standard 15 oz / 400 g can. */
 export const BEANS: Record<string, { dry: string; cooked: string }> = {
   'kidney bean': { dry: 'Beans, kidney, all types, mature seeds, raw', cooked: 'Beans, kidney, all types, mature seeds, cooked, boiled, without salt' },
   'black bean': { dry: 'Beans, black, mature seeds, raw', cooked: 'Beans, black, mature seeds, cooked, boiled, without salt' },
@@ -214,7 +213,6 @@ export const BEANS: Record<string, { dry: string; cooked: string }> = {
   'chickpea': { dry: 'Chickpeas (garbanzo beans, bengal gram), mature seeds, raw', cooked: 'Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt' },
   'garbanzo bean': { dry: 'Chickpeas (garbanzo beans, bengal gram), mature seeds, raw', cooked: 'Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt' },
 };
-export const DRAINED_CAN_G = 250;
 
 /** Too little energy at recipe amounts to matter, so no quantity is needed. */
 export const NEGLIGIBLE = `tea; coffee; espresso; creole; creole kick; curry; masala; water; ice; ice cube; pasta water; salt; sea salt; kosher salt; table salt; garlic salt; celery salt; onion salt; seasoned salt; pepper; black pepper; white pepper; peppercorn; pink peppercorn; sichuan peppercorn; szechuan pepper; sichuan pepper;

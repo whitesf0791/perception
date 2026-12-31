@@ -1026,7 +1026,7 @@
    "confidence": null,
    "reasons": [
     "servings not stated",
-    "onion: no quantity",
+    "no reliable nutrition match for \"sweet onion\"",
     "olive oil: no quantity",
     "white sugar: no quantity",
     "no reliable nutrition match for \"kalamon\"",
@@ -21517,7 +21517,7 @@
     "no reliable nutrition match for \"pork\"",
     "no reliable nutrition match for \"chuck\"",
     "red pepper: no quantity",
-    "onion: no quantity",
+    "no reliable nutrition match for \"sweet onion\"",
     "carrot: no quantity"
    ]
   }
@@ -27639,7 +27639,7 @@
     "no reliable nutrition match for \"sandwich\"",
     "no reliable nutrition match for \"cheese\"",
     "tomato: no quantity",
-    "spinach: no quantity",
+    "no reliable nutrition match for \"baby spinach\"",
     "no reliable nutrition match for \"pickle\"",
     "several foods in one line: \"Mayo and mustard\"",
     "nothing measurable"
@@ -27707,6 +27707,7 @@
    "reasons": [
     "servings not usable: \"varies depending on the number of slices\"",
     "no reliable nutrition match for \"cheese\"",
+    "no reliable nutrition match for \"spinach leaf\"",
     "frying fat: absorbed amount unknown"
    ]
   }
@@ -28732,6 +28733,7 @@
    "perServing": null,
    "confidence": null,
    "reasons": [
+    "no reliable nutrition match for \"baby spinach\"",
     "\"oil\" appears only in the directions"
    ]
   }
@@ -29070,6 +29072,7 @@
    "confidence": null,
    "reasons": [
     "several foods in one line: \"1 cup bulghur wheat\"",
+    "no reliable nutrition match for \"baby spinach\"",
     "oil: no quantity"
    ]
   }
