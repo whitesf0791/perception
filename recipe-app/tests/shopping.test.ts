@@ -6,6 +6,7 @@ import { reviveFoods } from '../src/core/nutrition.ts';
 import { quantities } from '../src/core/quantity.ts';
 import { buildList, total } from '../src/core/shopping.ts';
 import type { Allergen, PlanEntry, Recipe } from '../src/core/types.ts';
+import { emptyAdded } from '../pipeline/additions.ts';
 import { make } from './helpers.ts';
 
 const read = (f: string) => JSON.parse(fs.readFileSync(new URL(`../data/${f}`, import.meta.url), 'utf8'));
@@ -61,6 +62,15 @@ describe('list', () => {
     expect(l.foods.find((i) => i.name === 'milk')!.lines[0]!.marks[0]!.status).toBe('CONTAINS');
     expect(l.foods.find((i) => i.name === 'rice')!.lines[0]!.marks).toEqual([]);
   });
+});
+
+it('added ingredients are listed and marked, and never move the author\'s ticks', () => {
+  const r = make({ items: ['2 onions', '1 cup rice'] }), a = make({ items: ['2 onions', '1 cup rice'], added: { ...emptyAdded(), ingredients: ['butter'], amounts: ['For 4: 200 g of rice.'] } });
+  const ids = (x: Recipe) => list([x]).foods.flatMap((i) => i.lines).filter((l) => !l.added).map((l) => l.id);
+  expect(ids(a)).toEqual(ids(r));
+  const l = list([a], { allergens: ['milk'], showContains: true });
+  expect(l.foods.find((i) => i.name === 'butter')!.lines).toMatchObject([{ added: true, marks: [{ status: 'CONTAINS', text: 'butter' }] }]);
+  expect(l.amounts).toEqual([{ recipe: 'Dinner', text: 'For 4: 200 g of rice.' }]);
 });
 
 describe('all bundled recipes', () => {

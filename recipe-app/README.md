@@ -27,6 +27,8 @@ cd android && PLAIN_RECIPES_KEYSTORE=/path/to/keystore.properties ./gradlew asse
 - `src/core/lexicon.ts`: every food phrase the app knows and what it means for each allergen.
 - `src/core/allergens.ts`: scans title, description, ingredients, directions, notes and linked recipes.
 - `src/core/raw.ts`: decides whether onion and garlic are clearly cooked.
+- `data/additions/*.txt`: what this app adds to recipes (amounts, steps, tips, corrections). `pipeline/additions.ts` explains the format. Scanned like the recipe; can only make a result stricter.
+- `data/photos.json`: photos from Wikimedia Commons with author, license, page and checksum, for recipes without their own.
 - `src/core/filter.ts`: the single gate used by every list, the planner and the shopping list.
 - `src/core/shopping.ts`: builds the shopping list and adds up amounts only when units clearly match.
 - `data/REPORT.md` and `data/MANUAL-REVIEW.md`: pipeline report and manual review results.

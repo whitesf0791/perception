@@ -223,6 +223,14 @@ await step('scrolled pages stay below the status bar', async () => {
   }
   await shot('16-inset');
 });
+await step('added text is marked and scanned', async () => {
+  await page.goto(`${base}#/recipe/turkish-yogurt-soup`);
+  await main.getByText('Missing from the ingredient list').waitFor(); await main.getByText('Typical amounts').waitFor();
+  assert(await main.getByText('Added by this app, not by the author.').count() >= 3);
+  await page.goto(`${base}#/recipe/soleier`); await main.getByText('Check before you cook').waitFor();
+  await shot('17-added');
+  await page.goto(`${base}#/recipe/two-ingredient-pancakes`); await main.getByText(/in the text this app added/).first().waitFor();
+});
 await step('dark theme', async () => { await page.emulateMedia({ colorScheme: 'dark' }); await page.goto(`${base}#/recipe/arroz-chaufa`); await main.getByText('Swaps', { exact: true }).waitFor(); assert(await main.locator('mark').first().evaluate((m) => getComputedStyle(m).color === getComputedStyle(m.parentElement).color)); await shot('10-dark'); });
 await step('no outside requests, no errors', async () => { assert.deepEqual(outside, []); assert.deepEqual(errors, []); });
 await browser.close(); server.close();
