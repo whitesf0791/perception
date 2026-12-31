@@ -18,12 +18,12 @@ export const go = (r: string) => { location.hash = `/${r}`; };
 export const Photo = ({ id, className }: { id: string; className: string }) =>
   IMAGES.has(id) ? <img src={`pix/${id}.webp`} alt="" loading="lazy" className={`object-cover ${className}`} /> : null;
 
-interface Credit { author: string; license: string; page: string }
+interface Credit { author: string; license: string; licenseUrl: string; page: string }
 const PHOTOS = photos as Record<string, Credit>;
 /** Photos from Wikimedia Commons show the same kind of dish, not the author's own result. */
 export const PhotoCredit = ({ id }: { id: string }) => {
   const c = IMAGES.has(id) ? PHOTOS[id] : undefined;
-  return c ? <p className="mt-1 break-words text-sm text-dim"><strong>Photo of a similar dish, not this recipe.</strong> By {c.author}. License: {c.license}. Cropped and resized. {c.page}</p> : null;
+  return c ? <p className="mt-1 break-words text-sm text-dim"><strong>Photo of a similar dish, not this recipe.</strong> It may show other ingredients. By {c.author}. License: {c.license}{c.licenseUrl && ` (${c.licenseUrl})`}. Cropped and resized. {c.page}</p> : null;
 };
 
 /** Checkbox that answers at once and goes back if saving fails. */
