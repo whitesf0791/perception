@@ -88,6 +88,7 @@ export function Shopping({ week: raw }: { week: string }) {
       {section('Only in the directions', list.directions, 'These recipes use the items below but leave them out of the ingredient list. Amounts are usually not stated.')}
       {section('Spices and basics', list.basics, 'Check what you have at home first.')}
       {list.links.length > 0 && <section><h2 className="h2">Made from another recipe</h2><p className="text-dim">Ingredients for these are not on this list. Buy them ready-made, or add the recipe to your plan.</p><ul>{list.links.map((l, i) => <li key={i} className="border-b border-line py-3">{l.recipe} uses <a className="text-beet underline" href={`#/recipe/${l.id}`}>{l.title}</a></li>)}</ul></section>}
+      {list.notes.length > 0 && <section><h2 className="h2">Notes in the recipes</h2><ul>{list.notes.map((n, i) => <li key={i} className="border-b border-line py-3">{n.text} <span className="block text-sm text-dim">{n.recipe}</span></li>)}</ul></section>}
       <Extras list={rest.extras} />
     </>
   );

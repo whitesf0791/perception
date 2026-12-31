@@ -20,17 +20,18 @@ function Shell() {
   const route = useRoute();
   const { settings } = useStore();
   const [page = '', id = ''] = route.split('/');
-  if (!settings.onboarded) return <main className="mx-auto h-full max-w-2xl overflow-y-auto px-4 pt-[max(1rem,var(--safe-area-inset-top,env(safe-area-inset-top)))] pb-8"><Allergies first /></main>;
+  if (!settings.onboarded) return <div className="h-full pt-[var(--safe-area-inset-top,env(safe-area-inset-top))]"><main className="mx-auto h-full max-w-2xl overflow-y-auto px-4 pt-4 pb-8"><Allergies first /></main></div>;
   const screen =
     page === 'recipe' ? <Detail key={id} id={id} /> : page === 'edit' ? <Edit key={id} id={id} /> : page === 'nutrition' ? <NutritionEdit key={id} id={id} />
       : page === 'favorites' ? <Favorites /> : page === 'allergies' ? <Allergies /> : page === 'add' ? <Edit key="new" /> : page === 'settings' ? <SettingsScreen />
         : page === 'plan' ? <Plan week={id} /> : page === 'pick' ? <PickMeal date={id} /> : page === 'shopping' ? <Shopping week={id} /> : null;
   const tab = page === 'shopping' || page === 'pick' ? 'plan' : page === 'add' ? '' : page;
   return (
-    <div className="flex h-full flex-col">
+    // The top inset sits outside the scrolling area, so pages never slide under the clock.
+    <div className="flex h-full flex-col pt-[var(--safe-area-inset-top,env(safe-area-inset-top))]">
       {/* Browse stays mounted so its search and scroll position survive opening a recipe. */}
-      <main hidden={!!screen} className="min-h-0 flex-1 overflow-y-auto"><div className="mx-auto max-w-2xl px-4 pt-[max(1rem,var(--safe-area-inset-top,env(safe-area-inset-top)))] pb-8"><Browse /></div></main>
-      {screen && <main key={route} className="min-h-0 flex-1 overflow-y-auto"><div className="mx-auto max-w-2xl px-4 pt-[max(1rem,var(--safe-area-inset-top,env(safe-area-inset-top)))] pb-8">{screen}</div></main>}
+      <main hidden={!!screen} className="min-h-0 flex-1 overflow-y-auto"><div className="mx-auto max-w-2xl px-4 pt-4 pb-8"><Browse /></div></main>
+      {screen && <main key={route} className="min-h-0 flex-1 overflow-y-auto"><div className="mx-auto max-w-2xl px-4 pt-4 pb-8">{screen}</div></main>}
       <nav className="flex border-t border-line bg-bg pb-[var(--safe-area-inset-bottom,env(safe-area-inset-bottom))]">
         {TABS.map(([k, label]) => (
           <a key={k} href={`#/${k}`} aria-current={tab === k ? 'page' : undefined} className={`flex min-h-14 flex-1 items-center justify-center text-sm ${tab === k ? 'border-t-3 border-beet font-bold text-beet' : 'border-t-3 border-transparent text-dim'}`}>{label}</a>

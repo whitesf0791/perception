@@ -22,17 +22,21 @@ export interface ShoppingList {
   directions: ShoppingItem[];
   /** Recipes that call for another recipe, whose own ingredients are not on this list. */
   links: { recipe: string; id: string; title: string }[];
+  /** Remarks that a recipe keeps among its ingredients. Shown, but not something to buy. */
+  notes: { recipe: string; text: string }[];
   hidden: number;
 }
 
 const SAME: Record<string, string> = { 'garlic clove': 'garlic', 'celery stalk': 'celery', 'celery rib': 'celery', 'celery stick': 'celery', 'rib of celery': 'celery' };
+/** "I've found that pre-shredded cheese...", "If you don't have...": a whole line that talks to the reader. */
+const REMARK = /^(\(optional\)\s*)?(I|I['’]ve|If you|The following|Instead of)\s/i;
 const WATER = new Set(['water', 'ice', 'ice cube', 'pasta water']);
 /** Counted as negligible for nutrition, but not something to look for on the spice shelf. */
 const NOT_BASIC = new Set(['meat', 'green', 'bone', 'loaf', 'nori', 'seed', 'creamy', 'juice']);
 
 export function buildList(plan: PlanEntry[], byId: Map<string, Judged>, s: Settings, foods: Foods): ShoppingList {
   const main = new Map<string, ShoppingItem>(), basics = new Map<string, ShoppingItem>(), extra = new Map<string, ShoppingItem>();
-  const links: ShoppingList['links'] = [];
+  const links: ShoppingList['links'] = [], notes: ShoppingList['notes'] = [];
   let hidden = 0;
   const put = (m: Map<string, ShoppingItem>, key: string, name: string, l: ShoppingLine) => {
     const it = m.get(key);
@@ -53,6 +57,7 @@ export function buildList(plan: PlanEntry[], byId: Map<string, Judged>, s: Setti
     const base = { times: e.times, recipeId: r.id, recipe: r.title, date: e.date };
     const items = r.ingredients.flatMap((g) => g.items);
     items.forEach((text, i) => {
+      if (REMARK.test(text)) { if (!notes.some((n) => n.text === text && n.recipe === r.title)) notes.push({ recipe: r.title, text }); return; }
       const ps = phrasesIn(text);
       const line: ShoppingLine = { ...base, id: `${e.id}:${e.times}:${i}:${text}`, text, marks: marks(j.triggers.filter((t) => t.field === 'ingredients' && !t.via && (t.line === text || t.line === strip(text)))) };
       const kinds = new Map(ps.map((p) => { const k = SAME[p.key] ?? p.key; return [k, SAME[p.key] ?? p.phrase]; }));
@@ -78,7 +83,7 @@ export function buildList(plan: PlanEntry[], byId: Map<string, Judged>, s: Setti
     for (const id of r.links) if (id !== 'pasta' && id !== 'rice' && byId.has(id) && allowed(byId.get(id)!, s) && !links.some((l) => l.id === id && l.recipe === r.title)) links.push({ recipe: r.title, id, title: byId.get(id)!.recipe.title });
   }
   const sorted = (m: Map<string, ShoppingItem>) => [...m.values()].sort((a, b) => a.name.localeCompare(b.name));
-  return { foods: sorted(main), basics: sorted(basics), directions: sorted(extra), links, hidden };
+  return { foods: sorted(main), basics: sorted(basics), directions: sorted(extra), links, notes, hidden };
 }
 
 const SIZE = /^(small|medium|large|big|whole)$/;

@@ -215,6 +215,14 @@ await step('selection survives a restart', async () => {
   await page.fill('#search', 'arroz chaufa');
   await main.getByText('Every match is hidden').waitFor();
 });
+await step('scrolled pages stay below the status bar', async () => {
+  await page.evaluate(() => document.documentElement.style.setProperty('--safe-area-inset-top', '48px'));
+  for (const r of ['', 'plan', 'shopping', 'allergies']) {
+    await page.goto(`${base}#/${r}`); await main.locator('h1').waitFor();
+    assert(await main.evaluate((m) => { m.scrollTop = 40; return m.getBoundingClientRect().top; }) >= 48, r);
+  }
+  await shot('16-inset');
+});
 await step('dark theme', async () => { await page.emulateMedia({ colorScheme: 'dark' }); await page.goto(`${base}#/recipe/arroz-chaufa`); await main.getByText('Swaps', { exact: true }).waitFor(); assert(await main.locator('mark').first().evaluate((m) => getComputedStyle(m).color === getComputedStyle(m.parentElement).color)); await shot('10-dark'); });
 await step('no outside requests, no errors', async () => { assert.deepEqual(outside, []); assert.deepEqual(errors, []); });
 await browser.close(); server.close();

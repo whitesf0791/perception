@@ -65,8 +65,17 @@ describe('list', () => {
 
 describe('all bundled recipes', () => {
   const all: Recipe[] = read('recipes.json');
+  it('moves only whole-line remarks to the notes', () => expect(list(all).notes.map((n) => `${n.recipe}: ${n.text.slice(0, 26)}`)).toMatchInlineSnapshot(`
+    [
+      "Baked Mostaccioli: I've found that pre-shredd",
+      "Glühwein - mulled wine: if you don't have the spic",
+      "Okonomiyaki: The following options are ",
+      "Quesadilla: If you don't have pre-grat",
+      "Shrimp and Sausage Gumbo: (Optional) Instead of chic",
+    ]
+  `));
   it('lose no ingredient line except plain water', () => {
-    const l = list(all), kept = new Set([...l.foods, ...l.basics].flatMap((i) => i.lines.map((x) => `${x.recipeId}|${x.text}`)));
+    const l = list(all), kept = new Set([...all.flatMap((r) => l.notes.filter((n) => n.recipe === r.title).map((n) => `${r.id}|${n.text}`)), ...[...l.foods, ...l.basics].flatMap((i) => i.lines.map((x) => `${x.recipeId}|${x.text}`))]);
     const lost = all.flatMap((r) => r.ingredients.flatMap((g) => g.items).filter((x) => !kept.has(`${r.id}|${x}`)));
     expect(lost.filter((x) => !/water|\bice\b/i.test(x))).toEqual([]);
     expect(lost.filter((x) => /\b(coconut|sparkling|mineral|rose)\b|, (and|or) (?!as needed)/i.test(x))).toEqual([]);
