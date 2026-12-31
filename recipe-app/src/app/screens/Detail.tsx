@@ -1,14 +1,14 @@
 import type { ReactNode } from 'react';
 import type { Trigger } from '../../core/allergens.ts';
 import { adviseSwaps } from '../../core/substitutions.ts';
-import { allowed, totalMinutes } from '../../core/filter.ts';
+import { allowed, cuisinesOf, totalTime } from '../../core/filter.ts';
 import type { Field } from '../../core/types.ts';
 import { ALLERGEN_LABEL, cap, LABEL_WARNING, STATUS_HELP, STATUS_STYLE, time } from '../labels.ts';
 import { toggleFavorite, useStore } from '../store.tsx';
-import { Photo } from '../ui.tsx';
+import { Photo, PhotoCredit } from '../ui.tsx';
 import { AddToPlan } from './Plan.tsx';
 
-const FIELD: Record<Field, string> = { title: 'title', description: 'description', ingredients: 'ingredients', directions: 'directions', notes: 'notes' };
+const FIELD: Record<Field, string> = { title: 'title', description: 'description', ingredients: 'ingredients', directions: 'directions', notes: 'notes', added: 'text this app added' };
 
 function Marked({ text, line }: { text: string; line: string }): ReactNode {
   const i = line.toLowerCase().indexOf(text.toLowerCase());
@@ -17,6 +17,15 @@ function Marked({ text, line }: { text: string; line: string }): ReactNode {
   const from = i > 90 ? line.lastIndexOf(' ', i - 60) + 1 : 0, end = i + text.length, to = line.length > end + 120 ? line.indexOf(' ', end + 90) : line.length;
   return <>{from > 0 && '… '}{line.slice(from, i)}<mark className="bg-transparent font-bold text-inherit underline decoration-2">{line.slice(i, end)}</mark>{line.slice(end, to < 0 ? line.length : to)}{to >= 0 && to < line.length && ' …'}</>;
 }
+
+/** Everything the author did not write sits in one of these. */
+const Added = ({ title, items, warn }: { title: string; items: string[]; warn?: boolean }) => items.length === 0 ? null : (
+  <aside className={`mt-4 rounded-lg p-3 ${warn ? 'bg-warnbg text-warn' : 'bg-panel'}`}>
+    <h3 className="font-semibold">{title}</h3>
+    <ul className={items.length > 1 ? 'list-disc pl-5' : ''}>{items.map((x, i) => <li key={i} className="mt-1">{x}</li>)}</ul>
+    <p className={`mt-2 text-sm ${warn ? '' : 'text-dim'}`}>Added by this app, not by the author.</p>
+  </aside>
+);
 
 export function Detail({ id }: { id: string }) {
   const { byId, settings: s, favorites, entries } = useStore();
@@ -30,13 +39,14 @@ export function Detail({ id }: { id: string }) {
   const groups = (['CONTAINS', 'CHECK LABEL', 'UNVERIFIED'] as const).map((st) => [st, found.filter((t) => t.status === st)] as const).filter(([, l]) => l.length);
   const info = found.filter((t) => t.status === 'INFO');
   const swaps = status === 'CONTAINS' ? adviseSwaps(r, triggers, s) : [];
-  const n = r.nutrition?.perServing, mine = r.id.startsWith('u-'), t = totalMinutes(r);
+  const n = r.nutrition?.perServing, mine = r.id.startsWith('u-'), t = totalTime(r), a = r.added;
 
   return (
     <article>
       <button className="btn mb-3" onClick={() => history.back()}>Back</button>
       <h1 className="h1">{r.title}</h1>
-      <p className="mt-1 text-dim">{[t !== null && time(t), r.servings ? `serves ${r.servings.min === r.servings.max ? r.servings.min : `${r.servings.min} to ${r.servings.max}`}` : r.servingsRaw ? `makes ${r.servingsRaw}` : null, ...r.cuisines.map(cap)].filter(Boolean).join(' · ')}</p>
+      <p className="mt-1 text-dim">{[t && `${t.estimated ? 'about ' : ''}${time(t.minutes)}`, r.servings ? `serves ${r.servings.min === r.servings.max ? r.servings.min : `${r.servings.min} to ${r.servings.max}`}` : a?.servings ? `about ${a.servings} ${a.servings === 1 ? 'serving' : 'servings'}` : r.servingsRaw ? `makes ${r.servingsRaw}` : null, ...cuisinesOf(r).map(cap)].filter(Boolean).join(' · ')}</p>
+      {(t?.estimated || a?.servings) && <p className="text-sm text-dim">{t?.estimated && a?.servings ? 'Time and servings are' : t?.estimated ? 'Time is' : 'Servings are'} estimated by this app. The author gives none.</p>}
 
       {filtering && (
         <section className={`mt-4 rounded-lg p-4 ${STATUS_STYLE[status]}`} aria-label="Allergy check">
@@ -77,20 +87,27 @@ export function Detail({ id }: { id: string }) {
       )}
 
       <Photo id={r.id} className="mt-4 max-h-72 w-full rounded-lg" />
+      <PhotoCredit id={r.id} />
       <div className="mt-4 flex flex-wrap gap-2">
         <button className="btn btn-main" aria-pressed={favorites.has(r.id)} onClick={() => void toggleFavorite(r.id)}>{favorites.has(r.id) ? 'Remove from favorites' : 'Add to favorites'}</button>
         <AddToPlan j={j} />
         {mine && <a className="btn" href={`#/edit/${r.id}`}>Edit recipe</a>}
       </div>
       {r.description && <p className="mt-4 whitespace-pre-line">{r.description}</p>}
+      {a?.description && <p className="mt-4">{a.description} <span className="text-sm text-dim">(Description by this app.)</span></p>}
+      {a && <Added title="Check before you cook" items={a.corrections} warn />}
 
       <h2 className="h2">Ingredients</h2>
       {r.ingredients.map((g, i) => <div key={i}>{g.name && <h3 className="mt-3 font-semibold">{g.name}</h3>}<ul className="list-disc pl-5">{g.items.map((x, k) => <li key={k} className="py-1">{x}</li>)}</ul></div>)}
       {r.links.length > 0 && <p className="mt-2">Uses: {r.links.map((l, i) => <span key={l}>{i > 0 && ', '}{byId.has(l) ? <a className="text-beet underline" href={`#/recipe/${l}`}>{byId.get(l)!.recipe.title}</a> : l}</span>)}</p>}
 
+      {a && <><Added title="Missing from the ingredient list" items={a.ingredients} /><Added title="Typical amounts" items={a.amounts} /></>}
+
       <h2 className="h2">Directions</h2>
       <ol className="space-y-3">{r.directions.map((x, i) => <li key={i} className={/^.{1,60}:$/.test(x) ? 'pt-2 font-semibold' : ''}>{x}</li>)}</ol>
+      {a && <Added title="Steps to add" items={a.steps} />}
       {r.notes.length > 0 && <><h2 className="h2">Notes</h2>{r.notes.map((x, i) => <p key={i} className="mt-2">{x}</p>)}</>}
+      {a && <Added title="Tips" items={a.tips} />}
 
       <h2 className="h2">Nutrition per serving</h2>
       {n ? (

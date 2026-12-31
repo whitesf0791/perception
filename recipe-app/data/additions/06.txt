@@ -1,0 +1,242 @@
+# roesti
+i salt and black pepper
+n With raw potatoes, squeeze the shreds dry for a crisper crust, and give each side 15 minutes or more.
+# russian-1000-islands-sauce
+v 8
+t 5/0
+a A starting point: 1/2 cup mayonnaise, 2 tablespoons ketchup, 1 tablespoon horseradish, 1 teaspoon each of Worcestershire sauce and mustard, 1/2 teaspoon each of paprika and onion powder.
+n It tastes better after an hour in the fridge.
+# okroshka
+v 6
+t 40/25
+i salt
+i sour cream, for serving (optional)
+a "2 kefir" means about 2 litres.
+n Chill everything before mixing. Keep it in the fridge and eat it within a day or two.
+# salsa
+d A quick raw tomato salsa made in the food processor.
+i salt
+n Let it stand for 30 minutes. If it is watery, drain it through a sieve.
+# salsa-verde
+d A smooth green salsa made from simmered tomatillos and chilies.
+v 8
+t 10/20
+i salt (1 teaspoon)
+a About a quarter cup of cilantro.
+n Rinse tomatillos well after husking, because they are sticky. Let them cool before blending.
+# sand-tarts
+v 60
+i cinnamon, for the top
+i chopped almonds, for the top
+a Start with about 4 cups of flour. Two of the 4 eggs are for the dough and two for brushing.
+s A moderate oven is about 350 to 375°F (180 to 190°C). Chill the dough for an hour so it rolls out thinly.
+# sardine-cakes
+n Sardines are salty, so do not add salt. The cakes should reach 160°F (71°C) because of the egg.
+# sauerkraut
+v 16
+t 30/0
+n Weigh the salt; 2 to 2.5% is usual. Keep every shred under the brine. Throw the batch out if you see fuzzy mold or it smells rotten rather than sour.
+# sausage-rolls
+d Sausage meat baked in golden puff pastry.
+v 6
+i salt and black pepper
+a For 6: 400 g sausage meat, 1 sheet (about 320 g) of puff pastry and 1 egg.
+s Bake at 400°F (200°C) for 25 to 30 minutes. The recipe gives no temperature.
+n The filling should reach 160°F (71°C). Cut slits in the top so steam can escape.
+# savory-squash
+d Roasted butternut squash whipped with butter and blue cheese.
+v 4
+a About 100 g of blue cheese and 1 tablespoon of chives.
+s Roast at about 400°F (200°C). The recipe gives no starting temperature.
+# scandinavian-coffee-cake
+d A sweet yeast ring filled with cinnamon and brown sugar and topped with icing and walnuts.
+v 12
+i icing: 1 cup of powdered sugar and 1 to 2 tablespoons of milk
+n It is done at about 190°F (88°C) inside.
+# schinkenfleckerl-gratinated
+i salt
+i mozzarella or another cheese, for the top (optional)
+n Majoran is marjoram and Muskat is nutmeg. Two hours at 160°C dries it out easily, so cover it for the first hour. Cool leftovers quickly and reheat until steaming.
+# schnitzel
+i salt and black pepper
+i paprika
+! Skip washing the meat; just pat it dry. Butter alone burns before the crust is done, so use clarified butter or part oil, about 1 cm deep.
+n Veal is done at 145°F (63°C). Coat it lightly and do not press the crumbs down hard.
+# scouse
+a For 4: 500 g beef mince, 1 onion, 2 garlic cloves, 4 potatoes, 3 carrots, 1 pint (570 ml) of stock, 2 tablespoons of gravy granules.
+i oil
+i salt and black pepper
+n Ground beef should reach 160°F (71°C). Traditionally served with pickled beetroot or red cabbage.
+# shakshouka
+i oil
+i salt
+a About 1 teaspoon each of cumin and sweet paprika.
+n The whites should be fully set. The yolks firm up after about 8 minutes under the lid.
+# shepherds-pie
+d Minced lamb and carrots baked under creamy mashed potatoes.
+i salt and black pepper
+n Let the filling simmer for 15 minutes so it is not watery. Ground lamb should reach 160°F (71°C).
+# shortcrust-pastry
+n It keeps for 3 days in the fridge or 2 months in the freezer. Bake at about 350°F (180°C).
+# shortcrust-pastry-biscuits
+n Small biscuits may be ready after 15 to 20 minutes, so check early. Bake until pale gold.
+# shrimp-and-chicken-jambalaya
+v 3
+n Shrimp are done when pink and opaque. If you use raw chicken, it must reach 165°F (74°C). Rest it, covered, for 5 minutes.
+# shrimp-and-grits
+i salt and black pepper
+n Shrimp cook fast; 2 minutes on each side is often enough. 2 lb is a lot for 2 to 3 people, so 1 lb is plenty.
+# gumbo-shrimp-and-sausage
+t 15/130
+n Never stop stirring the roux; burnt roux cannot be saved. Hot roux splashes and sticks to skin, so take care when adding the vegetables. Remove the bay leaves.
+# shrimp-creole
+d Shrimp in a tomato, pepper and celery sauce with raisins, almonds and curry powder.
+! For eating the next day, cook the sauce ahead but add the shrimp only when you reheat it. Reheated shrimp turns rubbery.
+# shrimp-fettuccine-alfredo
+i salt and black pepper
+n 4 cups of water is little for 9 oz of pasta. Use a larger pot with at least 2 quarts. Shrimp are done when pink and opaque.
+# simple-chicken-curry
+t 15/45
+i salt
+s Fry the spices with the onion for a minute before adding the broth. It brings out their flavor.
+n Chicken is done at 165°F (74°C).
+# simple-pasta-cream-sauce
+d A two-ingredient cream sauce for one serving of pasta.
+i salt and black pepper
+n Whisk the flour into a little cold cream first to avoid lumps. Grated cheese improves it.
+# simple-sauce
+v 4
+t 2/0
+n "Tomato sauce" here means ketchup, as in Australia. It keeps for a few days in the fridge.
+# tuna-salad
+d A quick tuna salad with mayonnaise and sweet relish.
+i salt and black pepper
+n Serve on lettuce. Keep it in the fridge and eat it within 3 days.
+# chicken-tacos
+d Slow-cooker shredded chicken tacos with onion, lime and fresh toppings.
+v 6
+t 15/480
+a For 6: 1 kg of chicken breasts, 1 tablespoon each of adobo seasoning and paprika, 18 small tortillas, 200 g of cheese.
+n Chicken is done at 165°F (74°C). Breasts are often ready after 4 to 6 hours on low, and get dry after 8.
+# slow-cooked-lamb-with-lemon
+v 5
+t 25/180
+i olive oil
+i salt and black pepper
+a About 1 tablespoon each of oregano and rosemary, 3 tablespoons of olive oil and 800 g of potatoes.
+n Lamb shoulder pulls apart at about 195 to 200°F (90 to 93°C).
+# pork-carnitas
+n For crisp edges, spread the shredded pork on a tray and broil it for 3 to 5 minutes. Serve in warm tortillas with lime.
+i salt and black pepper
+# slowcooked-green-bean-beef-soup-supreme
+d A slow-cooker shortcut soup of seasoned beef, green beans and canned chicken noodle soup.
+n Thaw the meat in the fridge before it goes into the slow cooker. The beef should reach at least 145°F (63°C). Canned soup is salty, so taste before seasoning.
+# smoked-salmon-pasta-primavera
+d Linguine with asparagus, smoked salmon and mint in a light cream sauce.
+i salt and black pepper
+n Add the salmon off the heat so it stays tender.
+# smoked-salmon-quiche
+d A rich quiche filled with smoked salmon, chives and basil.
+i black pepper
+! The recipe calls the tart shell pre-baked but skips that step. Bake it empty, lined with paper and weights, for 15 minutes at 400°F, then turn the oven down to 325°F.
+n The filling should be set at 160°F (71°C).
+# smoked-turkey
+! Do not rinse the turkey; it spreads bacteria. Poultry should reach 165°F (74°C) in the breast and thigh. 160°F in the breast is enough only if it climbs to 165°F while resting.
+n Thaw in the fridge, about 24 hours for every 4 to 5 lb. Rest for 20 to 30 minutes.
+# soleier
+i salt (2 tablespoons)
+i sugar (1 teaspoon)
+i water (750 ml)
+i mustard and oil, for serving
+! Keep the jar in the fridge, not at room temperature. Botulism has been traced to home-pickled eggs left out of the fridge.
+n "Loorber" means bay leaf.
+# lentejas
+i salt
+n Add salt near the end. Lentils that were not soaked need about 10 to 15 minutes more. Take out the bay leaf.
+# sourdough-bread-with-seeds-and-grains
+d A dense German-style rye and wheat sourdough with soaked grains and seeds.
+v 16
+s The dough is soft. Put it in a greased loaf pan and let it rise there before baking.
+n Bread spice is usually caraway, fennel and coriander. Wait until the next day before slicing.
+# sourdough-starter
+v 1
+! Four days is optimistic. Many starters need 7 to 14 days before they rise reliably. Use it when it doubles within 4 to 8 hours of feeding.
+s Throw away all but about 50 g before each feeding, or it soon grows too large.
+n Pink or orange streaks or fuzzy mold mean it has spoiled. Throw it out.
+# sourdough-loaf
+v 12
+t 60/45
+n The loaf is done at about 205 to 210°F (96 to 99°C) inside. If the dough stays flat, it probably fermented too long or not long enough.
+# southern-biscuits
+v 8
+t 15/15
+n Keep the butter cold and handle the dough as little as possible. Press the cutter straight down without twisting so the biscuits rise evenly.
+# aglio-e-olio
+i salt
+i grated parmesan or pecorino (optional)
+n Start the garlic in cool oil over low heat. Once it goes past golden it turns bitter.
+# spaghetti-all-amatriciana
+i salt and black pepper
+n Guanciale gives off plenty of fat, so you can use much less oil. Save some pasta water to loosen the sauce.
+# spaghetti-alla-puttanesca
+i oil (about 3 tablespoons, or the oil from the anchovies)
+n Capers, olives and anchovies are all salty. Taste before you add salt.
+# spaghetti-and-meatballs
+d Beef and sausage meatballs simmered in a tomato sauce with carrots and mushrooms.
+i olive oil
+i salt and black pepper
+! 2 tablespoons of salt and pepper is a lot for 1 1/2 lb of meat. Use about 2 teaspoons of salt and 1 teaspoon of pepper.
+n The meatballs should reach 160°F (71°C).
+# spaghetti-sauce
+d A big batch of simple tomato sauce with plenty of garlic and olive oil.
+i salt
+n Freezes well for about 3 months. Crush whole tomatoes by hand first.
+# spanish-tortilla
+d The classic Spanish potato and onion omelette.
+i salt
+! About 10 minutes over medium-high heat can burn the outside. Medium-low is gentler.
+n For fully cooked eggs the middle should reach 160°F (71°C). Cool the oil and use it again.
+# spatchcock-chicken
+d Flattened roast chickens with lemon, tarragon and paprika under the skin.
+v 8
+t 20/45
+n Chickens of this size often need 45 minutes.
+# spiced-apple-pancakes
+d Cinnamon pancakes with thin slices of apple in the batter.
+i salt (a pinch)
+i butter (1 tablespoon, for the pan)
+n Medium heat works better than medium-high, because the sugar browns fast.
+# spiced-cantaloupe
+n The alum is only for crispness and can be left out.
+! Melon is low in acid. This is an old recipe that has not been tested for shelf storage. Keep the jars in the fridge and use them within a month.
+# spicy-kung-pao-style-chicken
+d Crisp-coated chicken with peppers, celery and peanuts in a sweet chili sauce over rice.
+i salt and black pepper
+s Add the garlic with the ginger. The directions leave it out.
+n Chicken is done at 165°F (74°C).
+# spicy-mayo
+v 8
+a For 8: 1/2 cup of mayonnaise, 1/4 cup of sriracha and 1/2 tablespoon of sesame oil.
+# spicy-sausage-pasta
+i salt and black pepper
+n Sausage should reach 160°F (71°C). Stir the cream in over low heat.
+# spinach-rice-casserole
+d A baked casserole of brown rice, spinach, eggs and cheddar with sunflower seeds.
+n Squeeze extra water out of the spinach before mixing. The center should be set at 160°F (71°C).
+# steak-tartare
+a For 4: 500 g of beef, 1 shallot, 2 tablespoons of capers, 6 cornichons and 4 egg yolks.
+! Never use pre-ground beef from the store: grinding spreads bacteria all through it. Buy a whole, very fresh piece of lean beef, keep it ice cold, trim the outside, chop it by hand just before serving, and use pasteurized eggs. Raw beef always carries some risk. Not for children, pregnancy, older adults or weak immunity.
+i salt and black pepper
+# sticky-porkchops
+i olive oil
+a About 150 ml of soy sauce.
+n The honey burns easily, so keep the heat medium. Pork is done at 145°F (63°C). Throw the marinade away, or boil it first.
+# stir-fried-chicken-with-an-orange-sauce
+v 4
+t 20/25
+i rice, for serving
+a For 4: 1.5 lb (700 g) of chicken, 4 oranges, about 1/3 cup of soy sauce, 3 tablespoons of honey, 2 tablespoons of flour, 1 tablespoon of butter.
+n Mix the flour with a little cold water before adding it, to avoid lumps. Chicken is done at 165°F (74°C).
+# stoemp
+i salt and black pepper
+n Serve it hot, as a side or on its own.

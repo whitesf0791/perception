@@ -32,21 +32,21 @@ One allergen selected at a time. "Default view left" counts meals, breakfasts an
 
 | Allergen | CONTAINS | CHECK LABEL | UNVERIFIED | NO MATCH FOUND | Default view left |
 |---|---|---|---|---|---|
-| milk | 282 | 83 | 1 | 80 | 47 |
+| milk | 285 | 80 | 1 | 80 | 47 |
 | egg | 146 | 124 | 8 | 168 | 114 |
-| fish | 28 | 19 | 23 | 376 | 232 |
-| shellfish | 11 | 10 | 20 | 405 | 255 |
-| peanut | 13 | 22 | 19 | 392 | 258 |
-| treenut | 21 | 15 | 21 | 389 | 261 |
-| wheat | 258 | 107 | 3 | 78 | 42 |
-| soy | 34 | 294 | 5 | 113 | 66 |
+| fish | 32 | 16 | 23 | 375 | 231 |
+| shellfish | 14 | 7 | 20 | 405 | 255 |
+| peanut | 13 | 23 | 19 | 391 | 257 |
+| treenut | 22 | 14 | 21 | 389 | 261 |
+| wheat | 260 | 107 | 3 | 76 | 41 |
+| soy | 35 | 297 | 4 | 110 | 65 |
 | sesame | 19 | 96 | 16 | 315 | 204 |
-| gluten | 264 | 105 | 3 | 74 | 39 |
+| gluten | 266 | 105 | 3 | 72 | 38 |
 | spinach | 12 | 90 | 12 | 332 | 190 |
 | rawonion | 32 | 31 | 84 | 299 | 167 |
 | rawgarlic | 18 | 38 | 77 | 313 | 183 |
 
-### Allergen named outside the ingredient list only (96 recipes)
+### Allergen named outside the ingredient list only (106 recipes)
 These would be missed by scanning ingredient lists alone. Serving suggestions are included on purpose.
 
 | Recipe | Allergen and trigger |
@@ -65,14 +65,18 @@ These would be missed by scanning ingredient lists alone. Serving suggestions ar
 | breton-crepes | milk ("cheese", description); wheat ("Crêpes", title); gluten ("Crêpes", title) |
 | ginger-garlic-broccoli | sesame ("sesame seed", directions) |
 | butter-chicken-masala | wheat ("naan", directions); gluten ("naan", directions) |
+| caesar-salad | fish ("anchovy", added) |
 | ceviche | rawgarlic ("garlic", description) |
 | challah-bread | milk ("Challah", title) |
 | chicken-paprikash | wheat ("roux", directions); gluten ("roux", directions) |
 | chicken-shawarma | wheat ("pita", directions); gluten ("pita", directions) |
+| chicken-soup | milk ("butter", added) |
 | chicory-and-tomato-pesto | wheat ("pasta", description); gluten ("pasta", description) |
+| cocoanut-pudding | wheat ("puff pastry", added); gluten ("puff pastry", added) |
 | collard-greens-with-smoked-duck-and-parnips | wheat ("bread", description); gluten ("bread", description) |
 | coriander-chicken | wheat ("naan", directions); gluten ("naan", directions) |
 | corn-polenta | milk ("cheese", description); wheat ("cereal", description); gluten ("cereal", description) |
+| crab-salad | fish ("Imitation crab", added); wheat ("wheat", added); gluten ("wheat", added) |
 | creamy-mashed-potatoes | rawonion ("green onions", directions) |
 | dried-tomato-plum-spread | wheat ("bread", title); gluten ("bread", title) |
 | dulce-de-leche | egg ("custard", directions) |
@@ -82,6 +86,7 @@ These would be missed by scanning ingredient lists alone. Serving suggestions ar
 | egyptian-lentils | rawonion ("Onion", directions) |
 | erwtensoep | milk ("cheese", description); egg ("Pancakes", description); wheat ("Pancakes", description); gluten ("rye bread", description) |
 | fajitas | milk ("cheese", directions) |
+| fall-vegetable-and-chickpea-curry | fish ("fish sauce", added); shellfish ("shrimp", added) |
 | fennel-beans-and-kale-soup | wheat ("toasted bread", directions); gluten ("toasted bread", directions) |
 | fritatem-pomeranciis | milk ("cream", description) |
 | frittata | spinach ("spinach", notes) |
@@ -95,13 +100,14 @@ These would be missed by scanning ingredient lists alone. Serving suggestions ar
 | hoisin-pork-belly | rawonion ("spring onion", directions) |
 | honey-vanilla-ice-cream | wheat ("cake", directions); gluten ("cake", directions) |
 | hummus | rawgarlic ("garlic", directions) |
+| instant-tom-yam-kung-noodle-soup | fish ("fish sauce", added); shellfish ("shrimp", added) |
 | japanese-noodle-soup | rawonion ("Spring Onion", directions) |
 | coconut-flour-bread | milk ("butter", directions) |
 | lamb-biriyani | milk ("raitha", description); egg ("Eggs", directions); wheat ("toast", directions); gluten ("toast", directions); rawonion ("Onions", directions) |
 | lemon-pudding | wheat ("flour", directions); gluten ("flour", directions) |
 | lithuanian-cold-borscht | rawonion ("chives", directions) |
 | maque-choux | gluten ("ales", description) |
-| mee-soto | rawonion ("spring onion", directions) |
+| mee-soto | soy ("soy sauce", added); rawonion ("spring onion", directions) |
 | milus-fast-kvass | wheat ("bread", directions) |
 | miso-ginger-pork | rawonion ("green onion", directions) |
 | miso-soup | wheat ("Miso-soup", title); gluten ("Miso-soup", title) |
@@ -111,7 +117,10 @@ These would be missed by scanning ingredient lists alone. Serving suggestions ar
 | oatmeal-pancakes | wheat ("Pancakes", title); gluten ("Pancakes", title) |
 | onion-jam | rawonion ("onions", directions) |
 | orange-pudding | wheat ("flour", directions); gluten ("flour", directions) |
+| panang-style-beef-curry | shellfish ("shrimp", added) |
 | paneer-tikka-masala | wheat ("bread", directions); gluten ("bread", directions); rawgarlic ("garlic paste", directions) |
+| pasta-alla-norma | milk ("ricotta", added) |
+| pesto-chicken-quinoa-bowls | treenut ("nuts", added) |
 | pho-soup | rawonion ("Spring Onions", directions) |
 | plum-pudding | treenut ("almonds", directions) |
 | pulled-rabbit | wheat ("flour", directions); gluten ("flour", directions) |
@@ -131,8 +140,9 @@ These would be missed by scanning ingredient lists alone. Serving suggestions ar
 | simple-pasta-cream-sauce | egg ("pancake", directions) |
 | chicken-tacos | rawonion ("onions", directions) |
 | soleier | gluten ("beers", description) |
+| aglio-e-olio | milk ("parmesan", added) |
 | spicy-kung-pao-style-chicken | rawonion ("Green Onions", directions) |
-| stracciatella-soup | wheat ("toasted bread", directions); gluten ("toasted bread", directions) |
+| stracciatella-soup | milk ("parmesan", added); wheat ("toasted bread", directions); gluten ("toasted bread", directions) |
 | swedish-pancakes | peanut ("peanut butter", directions) |
 | tarta-de-santiago | milk ("buttered", directions); wheat ("cake", description); gluten ("cake", description) |
 | tiroler-groestl | milk ("butter", directions) |
@@ -141,12 +151,64 @@ These would be missed by scanning ingredient lists alone. Serving suggestions ar
 | tuhu | rawonion ("leek", directions) |
 | turkish-red-lentil-soup | wheat ("flatbread", description); gluten ("flatbread", description) |
 | turkish-style-spiced-chicken | wheat ("Toast", directions); gluten ("Toast", directions); rawgarlic ("Garlic Salt", directions) |
-| two-ingredient-pancakes | wheat ("Pancakes", title); gluten ("Pancakes", title) |
+| two-ingredient-pancakes | milk ("butter", added); wheat ("Pancakes", title); gluten ("Pancakes", title) |
 | tzatziki | wheat ("crackers", description); gluten ("crackers", description) |
 | baked-rice | rawgarlic ("garlic", directions) |
 | venezuelan-arepa | milk ("butter", directions); egg ("eggs", directions) |
 | wholemeal-wheat-flour-pizza-dough | milk ("pizza", description) |
 | zaatar | wheat ("bread", description); gluten ("bread", description) |
+
+## Added by this app
+From `data/additions`. Shown apart from the author's text. Servings and times are estimates and are never used for nutrition.
+
+|  | Recipes |
+|---|---|
+| Description | 156 |
+| Estimated servings | 170 |
+| Estimated time | 135 |
+| Cuisine | 64 |
+| Unlisted ingredients | 265 |
+| Typical amounts | 132 |
+| Missing steps | 88 |
+| Tips | 405 |
+| Corrections and warnings | 76 |
+| Nothing added | 0 |
+
+### Allergen results changed by the additions (21)
+Additions can only make a result stricter.
+
+| Recipe | Allergen | Author only | With additions | Because of |
+|---|---|---|---|---|
+| batter-pudding | soy | NO MATCH FOUND | CHECK LABEL | "sauce" in: wine sauce, for serving |
+| caesar-salad | fish | CHECK LABEL | CONTAINS | "anchovy" in: Dress it just before eating. Caesar dressing usually contains anchovy, egg and Worcestershire sauce, |
+| chicken-soup | milk | CHECK LABEL | CONTAINS | "butter" in: oil or butter |
+| cocoanut-pudding | wheat | NO MATCH FOUND | CONTAINS | "puff pastry" in: puff pastry, for the dish |
+| cocoanut-pudding | soy | NO MATCH FOUND | CHECK LABEL | "puff pastry" in: puff pastry, for the dish |
+| cocoanut-pudding | gluten | NO MATCH FOUND | CONTAINS | "puff pastry" in: puff pastry, for the dish |
+| crab-salad | fish | NO MATCH FOUND | CONTAINS | "Imitation crab" in: Keep it chilled and eat it within 2 days. Imitation crab (surimi) usually contains fish, wheat and e |
+| crab-salad | wheat | NO MATCH FOUND | CONTAINS | "wheat" in: Keep it chilled and eat it within 2 days. Imitation crab (surimi) usually contains fish, wheat and e |
+| crab-salad | soy | NO MATCH FOUND | CHECK LABEL | "Imitation crab" in: Keep it chilled and eat it within 2 days. Imitation crab (surimi) usually contains fish, wheat and e |
+| crab-salad | gluten | NO MATCH FOUND | CONTAINS | "wheat" in: Keep it chilled and eat it within 2 days. Imitation crab (surimi) usually contains fish, wheat and e |
+| fall-vegetable-and-chickpea-curry | fish | CHECK LABEL | CONTAINS | "fish sauce" in: Many Thai curry pastes contain shrimp or fish sauce. Read the label. |
+| fall-vegetable-and-chickpea-curry | shellfish | CHECK LABEL | CONTAINS | "shrimp" in: Many Thai curry pastes contain shrimp or fish sauce. Read the label. |
+| instant-tom-yam-kung-noodle-soup | fish | CHECK LABEL | CONTAINS | "fish sauce" in: Tom yam seasoning often contains shrimp, fish sauce or both. Read the packet. Cook the eggs for a fu |
+| instant-tom-yam-kung-noodle-soup | shellfish | CHECK LABEL | CONTAINS | "shrimp" in: Tom yam seasoning often contains shrimp, fish sauce or both. Read the packet. Cook the eggs for a fu |
+| mee-soto | soy | CHECK LABEL | CONTAINS | "soy sauce" in: chilies, garlic and soy sauce, for the chili paste |
+| panang-style-beef-curry | shellfish | CHECK LABEL | CONTAINS | "shrimp" in: Red curry paste often contains shrimp. Ground beef should reach 160°F (71°C). |
+| pesto-chicken-quinoa-bowls | peanut | NO MATCH FOUND | CHECK LABEL | "nuts" in: Pesto usually contains cheese and nuts. Rinse the quinoa first so it does not taste soapy. |
+| pesto-chicken-quinoa-bowls | treenut | CHECK LABEL | CONTAINS | "nuts" in: Pesto usually contains cheese and nuts. Rinse the quinoa first so it does not taste soapy. |
+| ravioli | soy | UNVERIFIED | CHECK LABEL | "tomato sauce" in: tomato sauce, for serving |
+| stracciatella-soup | milk | CHECK LABEL | CONTAINS | "parmesan" in: grated parmesan and nutmeg (optional, traditional) |
+| two-ingredient-pancakes | milk | CHECK LABEL | CONTAINS | "butter" in: butter or oil, for the pan |
+
+### Additions not used because the source has its own value
+| Recipe | Addition |
+|---|---|
+| challah-bread | servings |
+| challah-bread | time |
+| corn-salsa | time |
+| gluehwein | servings |
+| meatloaf | time |
 
 ## Parse problems
 
@@ -190,7 +252,7 @@ No file failed to parse.
 
 Servings missing entirely: 160 recipes. Prep and cook time both missing: 123 recipes.
 
-## Unrecognized or vague ingredients (201)
+## Unrecognized or vague ingredients (212)
 Each one makes its recipe UNVERIFIED.
 
 | Recipe | Text | Field | Why | Line |
@@ -200,6 +262,7 @@ Each one makes its recipe UNVERIFIED.
 | aljotta | Garlic | ingredients | cannot tell whether the garlic is cooked | Add the garlic, tomato, herbs and salt if desired. |
 | apple-chicken | Onions | ingredients | cannot tell whether the onion is cooked | Put the chicken, onions and apple in the oven tray. |
 | ardei-umpluti | Condiments | ingredients | does not name a specific ingredient | Condiments of your choice: Parsley, origan or cumin |
+| ardei-umpluti | garlic | added | cannot tell whether it is cooked | garlic |
 | arroz-chaufa | Welsh onion | ingredients | cannot tell whether the spring onion is cooked | Welsh onion |
 | asian-style-chicken-sticky-sauce | garlic powder | ingredients | cannot tell whether the garlic is cooked | Mix in garlic powder as well as salt and pepper, 1/2 tsp each. |
 | aussie-snags | Onions | ingredients | cannot tell whether the onion is cooked | Add oil of your choice to the hotplate then add the onions |
@@ -213,6 +276,7 @@ Each one makes its recipe UNVERIFIED.
 | beef-kidney | onions | ingredients | cannot tell whether the onion is cooked | 2 onions |
 | beef-kidney | shallots | ingredients | cannot tell whether the shallot is cooked | 2 shallots |
 | beef-tips | garlic powder | directions | cannot tell whether the garlic is cooked | Add a generous amount of salt and pepper to taste along with a tiny pinch of garlic powder and stir (be very c |
+| beef-tips | garlic powder | added | cannot tell whether it is cooked | garlic powder (a pinch) |
 | portuguese-steak-with-beer-sauce | garlic | ingredients | cannot tell whether the garlic is cooked | garlic |
 | bolognese-sauce | onion | ingredients | cannot tell whether the onion is cooked | 1 large onion |
 | broiled-trevally | onion | ingredients | cannot tell whether the onion is cooked | onion |
@@ -224,6 +288,7 @@ Each one makes its recipe UNVERIFIED.
 | cheddar-crusted-chicken | Garlic | ingredients | cannot tell whether the garlic is cooked | Combine panko, cheese, and smoked paprika-garlic blend in a shallow dish. |
 | cheesy-meatballs | onion | ingredients | cannot tell whether the onion is cooked | 1/4 of an onion |
 | cheesy-meatballs | garlic cloves | ingredients | cannot tell whether the garlic is cooked | 1-2 garlic cloves |
+| chicken-biscuit-potpie | shortcut | added | possible misspelling of "shortcrust" | A shortcut pot pie: chicken and vegetables in creamy soup under a biscuit topping. |
 | chicken-in-red-wine-vinegar-sauce | shallots | ingredients | cannot tell whether the shallot is cooked | Pour out half of oil from pan, and use other half to brown shallots over medium-high heat. |
 | chicken-paprikash | garlic | ingredients | cannot tell whether the garlic is cooked | Add powdered garlic and tomato paste. |
 | chicken-shawarma | Onions | ingredients | cannot tell whether the onion is cooked | Transfer the chicken to a pita and insert garlic, onions and whatever vegetables you want. |
@@ -250,6 +315,7 @@ Each one makes its recipe UNVERIFIED.
 | dulce-de-leche | Nootella | description | possible misspelling of "nutella" | Delicious milk toffee used on desserts or as a spread. Substitute for Nootella or similar "food". It is very d |
 | eggroll-in-a-bowl | garlic | ingredients | cannot tell whether the garlic is cooked | Process with the garlic cloves by grinding with salt under the edge of a knife. |
 | eggroll-in-a-bowl | green onions | directions | cannot tell whether the spring onion is cooked | Serve in a bowl with sweet chili sauce and green onions. |
+| eggroll-in-a-bowl | green onions | added | cannot tell whether it is cooked | sweet chili sauce and green onions, for serving |
 | erwtensoep | onion | ingredients | cannot tell whether the onion is cooked | Add the celery, carrots, potato, onion, leek, and celeriac to the soup. |
 | erwtensoep | leek | ingredients | cannot tell whether the leek is cooked | Add the celery, carrots, potato, onion, leek, and celeriac to the soup. |
 | exotic-ginger-cumin-chicken | Garlic | ingredients | cannot tell whether the garlic is cooked | add garlic, onion, and ginger. |
@@ -286,7 +352,9 @@ Each one makes its recipe UNVERIFIED.
 | italian-mulled-wine | Mulled | title | possible misspelling of "mullet" | Italian Mulled Wine |
 | ketchup | garlic clove | ingredients | cannot tell whether the garlic is cooked | 1 large garlic clove, chopped |
 | kombucha | 5l (1 gallon) jar | ingredients | no ingredient recognized in this line | 5l (1 gallon) jar |
+| kombucha | finished | added | unrecognized word | plain kombucha (about 2 cups, already finished) |
 | lamb-biriyani | Garlic | ingredients | cannot tell whether the garlic is cooked | Grind the ginger and garlic into a paste. |
+| lamb-biriyani | onion | added | cannot tell whether it is cooked | onion raitha and boiled eggs, for serving |
 | lavacake | creame | directions | possible misspelling of "cream" | Serve hot with berries and vanilla ice-creame. |
 | lemon-and-oregano-chicken-traybake | challots | directions | possible misspelling of "shallot" | In a separate, temporary, tray place the chicken thighs and season them. Cut up the shallots into 1/8 parts, t |
 | lemon-and-oregano-chicken-traybake | shallots | ingredients | cannot tell whether the shallot is cooked | 8 shallots |
@@ -302,10 +370,12 @@ Each one makes its recipe UNVERIFIED.
 | maque-choux | onion | ingredients | cannot tell whether the onion is cooked | Handful of chopped onion |
 | marinated-pork-steaks | garlic | ingredients | cannot tell whether the garlic is cooked | 3 peeled cloves garlic |
 | mazurek | topping | ingredients | does not name a specific ingredient | topping: for example orange jam from 4 oranges |
+| mazurek | topping | added | does not name a specific ingredient | orange jam, for the topping |
 | meatloaf | Onion | ingredients | cannot tell whether the onion is cooked | Add garlic salt and onion powder. |
 | meatloaf | Garlic salt | ingredients | cannot tell whether the garlic is cooked | Add garlic salt and onion powder. |
 | mee-soto | garlic | ingredients | cannot tell whether the garlic is cooked | Blend onion, garlic, ginger, galangal and candlenuts till a fine paste |
 | mee-soto | Shallots | ingredients | cannot tell whether the shallot is cooked | 1 tub fried Shallots |
+| mee-soto | garlic | added | cannot tell whether it is cooked | chilies, garlic and soy sauce, for the chili paste |
 | menemen | onions | ingredients | cannot tell whether the onion is cooked | Put onions and peppers on the pan |
 | merchants-buckwheat | garlic cloves | ingredients | cannot tell whether the garlic is cooked | 3-4 garlic cloves |
 | miso-soup | green onion | ingredients | cannot tell whether the spring onion is cooked | green onion(optional) |
@@ -355,6 +425,7 @@ Each one makes its recipe UNVERIFIED.
 | slow-cooked-lamb-with-lemon | leek | ingredients | cannot tell whether the leek is cooked | Chop the carrots, leek, onion, the remaining lemon, and the potatoes into chunks. |
 | slow-cooked-lamb-with-lemon | onion | ingredients | cannot tell whether the onion is cooked | Chop the carrots, leek, onion, the remaining lemon, and the potatoes into chunks. |
 | pork-carnitas | garlic | ingredients | cannot tell whether the garlic is cooked | 6 cloves of garlic, cut into slivers |
+| slowcooked-green-bean-beef-soup-supreme | shortcut | added | possible misspelling of "shortcrust" | A slow-cooker shortcut soup of seasoned beef, green beans and canned chicken noodle soup. |
 | smoked-salmon-quiche | Chives | ingredients | cannot tell whether the chives is cooked | Stir in salmon, chives, garlic, and basil. |
 | smoked-salmon-quiche | Garlic | ingredients | cannot tell whether the garlic is cooked | Stir in salmon, chives, garlic, and basil. |
 | smoked-turkey | garlic powder | ingredients | cannot tell whether the garlic is cooked | Mix garlic powder into the whipped butter. |
@@ -368,6 +439,7 @@ Each one makes its recipe UNVERIFIED.
 | taco-meat | onion | ingredients | cannot tell whether the onion is cooked | Brown beef and onion together. |
 | taco-meat | garlic powder | ingredients | cannot tell whether the garlic is cooked | 1 teaspoon chili powder (or 1/3 teaspoon each oregano, cumin, garlic powder) |
 | tahini-short-bread | toppings | ingredients | does not name a specific ingredient | Any toppings if desired (chocolate chips, ...) although it is very enjoyable on its own. |
+| tahini-short-bread | toppings | added | does not name a specific ingredient | chocolate chips or other toppings (optional) |
 | tarte-merengada | meringe | directions | possible misspelling of "meringue" | Meanwhile mix the egg whites until they start to foam, add the sugar then and keep mixing them until the merin |
 | tarte-merengada | dumpings | directions | possible misspelling of "dumpling" | After 10 to 15 minutes in the oven, cover the surface of the pie with small dumpings of meringe with a spoon. |
 | tarte-merengada | meringe | directions | possible misspelling of "meringue" | After 10 to 15 minutes in the oven, cover the surface of the pie with small dumpings of meringe with a spoon. |
@@ -382,6 +454,7 @@ Each one makes its recipe UNVERIFIED.
 | torrijas | torrijas | ingredients | unrecognized word | Eggs (to coat the bread, 2 eggs per 16 torrijas approx.) |
 | beef-stew | Onion | ingredients | cannot tell whether the onion is cooked | Onion, celery, carrot and garlic |
 | beef-stew | garlic | ingredients | cannot tell whether the garlic is cooked | The garlic can go in whole. |
+| beef-stew | thickening | added | unrecognized word | potatoes and flour, for thickening (optional) |
 | tuna-sub | toppings | ingredients | does not name a specific ingredient | Other sandwich toppings (very little out of bounds here). |
 | tunisian-tajine | onion | ingredients | cannot tell whether the onion is cooked | Start by dicing the potatoes and onion, then thinly slicing the parsley/spinach. |
 | turkish-style-spiced-chicken | Onion | ingredients | cannot tell whether the onion is cooked | Combine and toss sweet potatoes, half the onions, half the garlic salt, and a tablespoon of oil. |

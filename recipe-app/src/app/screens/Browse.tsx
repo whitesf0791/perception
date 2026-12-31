@@ -1,5 +1,5 @@
 import { useDeferredValue, useMemo, useState } from 'react';
-import { EMPTY_QUERY, matches, type Query } from '../../core/filter.ts';
+import { EMPTY_QUERY, matches, type Query, cuisinesOf } from '../../core/filter.ts';
 import { cap } from '../labels.ts';
 import { useStore } from '../store.tsx';
 import { RecipeList, Toggle } from '../ui.tsx';
@@ -12,7 +12,7 @@ export function Browse() {
   const set = (p: Partial<Query>) => setQ((x) => ({ ...x, ...p }));
   const list = useMemo(() => visible.filter((j) => matches(j.recipe, dq, settings)), [visible, dq, settings]);
   const total = useMemo(() => all.filter((j) => matches(j.recipe, dq, settings)).length, [all, dq, settings]);
-  const cuisines = useMemo(() => [...new Set(all.flatMap((j) => j.recipe.cuisines))].sort(), [all]);
+  const cuisines = useMemo(() => [...new Set(all.flatMap((j) => cuisinesOf(j.recipe)))].sort(), [all]);
   const active = [q.cuisine, q.meal, q.ingredient, q.maxMinutes, q.carbs, q.protein, q.allKinds].filter(Boolean).length;
   const hidden = total - list.length;
   const filtering = settings.allergens.length + settings.custom.length > 0;

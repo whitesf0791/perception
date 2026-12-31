@@ -1,0 +1,267 @@
+# country-skillet
+v 1
+t 10/45
+i parsley, for the top (optional)
+n Dice the potatoes small, about 1 cm, so they cook through. Pour off extra bacon fat before adding the eggs.
+# country-crisp-cereals
+n Let the slab cool completely before breaking it up. Store airtight for about 2 weeks. Add chocolate only once it is cold.
+# crab-salad
+d A cold salad of crab, rice, egg, corn and cucumber in mayonnaise.
+i salt
+s Hard-boil the eggs for 10 minutes. Cool everything before adding the mayonnaise.
+n Keep it chilled and eat it within 2 days. Imitation crab (surimi) usually contains fish, wheat and egg.
+# cream-cheese
+d Homemade soft cheese set with lemon juice, made from cream, milk and yogurt.
+v 16
+t 15/30
+i sugar (a pinch)
+s Drain it in the fridge for 6 to 12 hours. The longer it drains, the firmer it gets.
+n Keep it refrigerated and use it within about 5 days.
+# creamy-mashed-potatoes
+v 4
+t 15/30
+n Use floury potatoes and mash them by hand. A blender turns them gluey.
+# creme-brulee
+d Baked vanilla custard under a brittle layer of burnt sugar.
+! The listing says 30 minutes of cooking, but the directions say 55. Start checking at 35 to 40 minutes: the custards should wobble slightly in the middle.
+n Fill the pan with water to halfway up the ramekins. Add the sugar crust just before serving.
+# croque-monsieur
+d Baked ham and cheese sandwiches with béchamel and mustard.
+n Watch it under the broiler. The top burns quickly.
+! A litre of milk to 50 g of flour gives a thin sauce. Use about 500 ml for one that stays put.
+# crostata
+d An Italian jam tart with a lattice top of shortcrust pastry.
+n Do not overfill it, because jam bubbles up as it bakes.
+# croutons
+v 4
+t 5/15
+a For 4: 4 to 6 slices of bread, 3 tablespoons of olive oil and 1 teaspoon of spices.
+n They keep for about a week in an airtight container.
+# crunchy-coated-chicken-breasts
+d Baked chicken breasts in a mustard, cracker and parmesan crust.
+i salt and black pepper
+n Chicken is done at 165°F (74°C).
+# cuca-italiana
+i salt
+s Mix the eggs and milk in with the wet ingredients. The directions leave them out.
+n If the dough is very wet, add flour a spoonful at a time.
+# curry-sauce
+n Whisk the cornflour with the cold water before adding it, so it does not clump.
+# damper
+i water (1/2 cup)
+i salt (1 teaspoon)
+n It is done when it sounds hollow underneath. Knead briefly, only until it holds together. Best eaten warm on the same day.
+# danish-pancake
+v 5
+t 10/40
+i butter or margarine, for frying
+n Resting the batter for 30 minutes makes softer pancakes. Whisk the flour with half the milk first to avoid lumps.
+# demi-glace
+v 8
+t 5/40
+! 1 1/4 oz is about 35 g, not 7 g. The usual gelatin packet is 1/4 oz (7 g), so use one of those.
+s Sprinkle the gelatin over a little cold broth for 5 minutes before heating it, so it dissolves evenly.
+# desert-roses
+d Crisp Italian butter cookies rolled in corn flakes.
+n Cool them on the tray for 5 minutes, since they are fragile while hot.
+# diannes-southwest-salad
+i milk, egg, oil, buttermilk and mayonnaise, for the cornbread and dressing packets
+n Read the labels of both mixes and the dressing.
+# dominican-spaghetti
+d Dominican spaghetti in a savory tomato sauce with olives and evaporated milk.
+i oil
+i black pepper
+n One box is usually 1 lb (450 g). Commonly eaten with fried plantains or salami.
+# dried-tomato-plum-spread
+v 8
+t 10/0
+n If the tomatoes come in oil, use a spoonful of that oil to loosen the spread. It keeps for about a week in the fridge.
+# drunken-beans
+v 6
+t 15/90
+i oil
+i salt
+s Soak dried beans overnight and drain them. Soaking shortens the cooking and makes them cook evenly.
+n Dried beans often need up to 2 hours. With canned beans use half the water and simmer for 30 minutes.
+# dulce-de-leche
+v 24
+n Use a tall, heavy pan, because the baking soda makes the milk foam up. Expect about 350 to 400 ml.
+# easy-chicken-and-rice-casserole
+d A one-dish bake of cooked chicken, rice and mushrooms.
+i salt and black pepper
+n Bring the mixture to a simmer before it goes into the oven, so the rice cooks in the time given.
+# easy-pizza-sauce
+a A "spoon" here is best read as a teaspoon for the salt, pepper and sugar, and a tablespoon for the rest.
+# eggroll-in-a-bowl
+i cooking oil
+i sweet chili sauce and green onions, for serving
+i baking soda (optional)
+n Ground turkey is done at 165°F (74°C). Hoisin and soy sauce are salty, so taste before adding salt. If you do not want peanut oil, any neutral oil works.
+# eggs
+v 1
+t 2/10
+i oil (instead of butter)
+i salt and black pepper
+a Two eggs per person is usual.
+n Cool boiled eggs in cold water so they stop cooking and peel more easily. For high-risk eaters, cook eggs until the yolk and white are firm.
+# eggs-benedict
+d Poached eggs on toasted muffins with Canadian bacon and hollandaise.
+i salt
+n Hollandaise and poached eggs are only lightly cooked. Use pasteurized eggs for anyone pregnant, very young, old or unwell. Have the butter hot when you blend it in.
+# egyptian-lentils
+d A version of koshari: lentils, rice and macaroni with spiced tomatoes and browned onions.
+i salt
+n Season each part as you go. Fry the onions slowly until deep brown.
+# erwtensoep
+n The soup thickens as it cools and is even better the next day. Thin it with water when reheating.
+# exotic-ginger-cumin-chicken
+d Chicken in a mild, gingery tomato and yogurt sauce.
+i salt and black pepper
+n Let the pan cool slightly before adding the yogurt so it does not curdle. Chicken is done at 165°F (74°C).
+# fajita-seasoning
+v 4
+t 5/0
+a One batch is about 3 tablespoons, enough for roughly 1 lb (450 g) of meat.
+# fajitas
+d Lime and garlic marinated meat with browned onions and peppers.
+i warm tortillas, for serving
+i pico de gallo, cheese, sour cream and guacamole, for serving (optional)
+n Slice skirt steak across the grain. Chicken is done at 165°F (74°C).
+# fall-vegetable-and-chickpea-curry
+i salt
+n Many Thai curry pastes contain shrimp or fish sauce. Read the label.
+# farci-tomatoes
+i cooked rice
+a For 4: about 100 g of rice (uncooked weight) and 60 g of cheese.
+s Cook the rice first and mix it into the filling. The recipe is described as having rice but never lists it.
+s Brown the meat and onion in olive oil before filling, for better flavor and less liquid.
+n Ground beef should reach 160°F (71°C).
+# fennel-beans-and-kale-soup
+i black pepper
+i toasted bread, for serving (optional)
+n Strip the kale from its tough stems. Save the fennel fronds for the top.
+# fennels-au-gratin
+d Sliced fennel baked under cheese and bread crumbs.
+i salt and black pepper
+a About 60 g of cheese, 40 g of bread crumbs and 2 tablespoons of oil.
+s Drizzle with the olive oil before baking. The directions leave it out.
+# finnish-salmon-soup
+n Two fillets is about 1 lb (450 g). Do not boil after adding the cream. Salmon is done at 145°F (63°C). Allspice berries are a common addition.
+# fish-curry
+i salt
+a T means tablespoon and t means teaspoon.
+s Add the ginger with the onion and garlic. The directions leave it out.
+n Fish is done at 145°F (63°C), when it flakes easily.
+# flammkuchen
+t 15/10
+i salt and black pepper
+n Preheat a stone or upturned tray for a crisper base.
+# fondue
+i black pepper
+n Mix the starch with the kirsch or a little wine first. Keep the heat low and stir in a figure eight. If it splits, whisk in a little more lemon juice and starch.
+# francesinha
+v 2
+t 20/45
+i french fries, for serving
+i salt and black pepper
+a For 2: 8 slices of bread, 1 linguiça, 4 slices of ham, 200 g steak, 200 g cheese; for the sauce 330 ml beer, 200 ml tomato sauce, 50 ml port, 200 ml beef broth, 1 onion, 2 garlic cloves, 1 tablespoon cornstarch, 20 g butter.
+n Serve it hot, straight from the oven.
+# french-crepes
+v 5
+t 10/30
+i salt
+n Cook over medium-high heat, about 1 minute on the first side and 30 seconds on the second.
+# french-mustard-sauce-porkchops
+t 15/25
+i salt and black pepper
+n Pork chops are done at 145°F (63°C) with 3 minutes of rest.
+# french-onion-soup
+d Slow-caramelized onions in beef broth with toasted, cheese-topped baguette.
+a About 200 g of cheese for 5 bowls.
+n Take the bay leaves out before serving. Use ovenproof bowls if you broil the cheese on the soup.
+# french-toast
+n Slightly stale bread soaks up the egg without falling apart. The center should be set, not wet.
+# guacamole
+v 2
+t 10/0
+i salt and black pepper
+n Press plastic wrap onto the surface to slow the browning. Ripe avocados give slightly when pressed.
+# fried-anglerfish-fillet
+v 4
+t 30/15
+a For 4: about 800 g of fillet and 60 g of butter.
+n Ask the fishmonger for a cleaned monkfish tail to skip the first eight steps. It is done at 145°F (63°C).
+# fried-potatoes
+d Pan-fried potatoes with onions, cooked until golden.
+v 4
+t 15/30
+i salt
+a For 4: 1 kg of potatoes, 2 onions and 3 tablespoons of oil.
+s Start the potatoes first and add the onions for the last 10 minutes, because onions burn sooner.
+n Dry the potatoes well. Waxy potatoes hold their shape. Turn them only every few minutes so a crust forms.
+# frijol-con-puerco
+d Yucatecan black beans simmered with pork, served with radish, cilantro, avocado and lime or lemon.
+i salt
+i habaneros (optional)
+! The listed 60 minutes is too short. The directions add up to about 2 hours 15 minutes.
+n Soak the beans overnight to cook them faster and more evenly.
+# fritatem-pomeranciis
+i salt
+n Keep the heat low and stir all the time. It should thicken to a cream, not set like an omelette.
+# frittata
+i oil or butter, for the pan
+i salt and black pepper
+n The egg is set when the middle no longer jiggles, at 160°F (71°C). Use a pan whose handle can go under the broiler.
+# full-english-breakfast
+i butter or oil, for the pan
+n Sausages should reach 160°F (71°C). Many British sausages contain wheat rusk.
+! 250°C is very hot for sausages. 200°C (400°F) for about 25 minutes is less likely to split them.
+# fume-sauce
+i sugar (a pinch)
+i salt
+a About half a small onion and a half teaspoon of paprika.
+# galinha-caipira
+i salt and black pepper
+! 2.5 kg is about 5.5 pounds, not 3.
+n A free-range or stewing hen needs the full time. A supermarket chicken is tender after 45 to 60 minutes.
+# garam-masala
+v 20
+t 10/10
+a "5/6" and "2/3" here mean "5 or 6" and "2 or 3".
+! If you wash the spices, dry them completely first. Damp spices can grow mold in the jar.
+n Warm the spices over low heat, stirring, for 3 to 5 minutes. Use half to 1 teaspoon per dish for 4 people.
+# seafood-pasta
+v 2
+t 20/20
+i salt
+a For 2: 200 g pasta, 300 g seafood, 2 tablespoons butter, half a teaspoon oregano.
+s Cook mussels and clams with the lid on until they open. Throw away any that stay shut.
+n Shrimp and lobster are done when opaque, squid after 1 to 2 minutes. Longer makes it rubbery.
+# garlic-toast
+v 4
+a For 4: 12 thin slices of bread and 3 tablespoons of oil.
+n If you make garlic oil yourself, refrigerate it and use it within 4 days. Garlic in oil at room temperature can cause botulism.
+# ginataang-kalabasa
+i oil
+i salt
+i rice, for serving
+a A medium squash is about 1 kg.
+n Squash breaks up when stirred hard, so fold it gently.
+# gluehwein
+v 4
+t 5/20
+a A spoon of cloves is strong. Start with 5 or 6 whole cloves and half a teaspoon of ginger.
+n Keep it below 175°F (80°C). Let it steep for 15 to 20 minutes, then strain out the spices.
+# gnocchi
+v 4
+t 30/40
+i salt
+a For 4: 1 kg of floury potatoes, about 300 g of flour, 60 g of butter, a few sage leaves, 50 g of parmesan.
+n Use as little flour as the dough allows, and handle it lightly. Let the potatoes steam dry before mashing.
+# gooseberry-pudding
+d A 19th-century baked gooseberry tart, thickened with egg and bread crumbs.
+v 6
+t 40/30
+i puff pastry, for the dish
+s Bake at about 375°F (190°C) until the filling is set.
+n A pint is about 475 ml, a quarter of a pound about 115 g and two ounces about 57 g.

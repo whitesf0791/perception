@@ -1,0 +1,269 @@
+# beef-liver-and-onions
+i oil or animal fat
+i salt
+n USDA advises 160°F (71°C) for liver. Thin slices need only 2 to 3 minutes per side; longer makes them tough. Liver is very high in vitamin A, so keep portions small and avoid it in pregnancy.
+# liverpate
+v 12
+t 20/30
+i salt (1 teaspoon)
+! Ignore the suggestion to work up to raw liver. Raw liver can carry Campylobacter, Salmonella and hepatitis E.
+s Trim off membranes and vessels before you boil the liver, not after.
+n It keeps for 3 to 4 days in the fridge and freezes well. Liver should reach 165°F (74°C).
+# loaded-mexican-rice
+v 5
+t 10/30
+i neutral oil
+s If you use meat, brown it fully before adding the rice.
+n Half a cup of meat is little; half a pound suits this amount of rice. Ground beef should reach 160°F (71°C).
+# lobster-bisque
+v 6
+t 40/60
+i salt and black pepper
+a About 50 ml of cognac and 100 ml of cream.
+n Turn off the extractor fan and keep clear when flaming the cognac, or just let it boil off. Lobster is done when the meat is opaque.
+# long-cooked-chuck-steak
+d Slow-cooked beef with tomatoes, onion, cauliflower and fennel.
+i salt and black pepper
+n The recipe leaves out seasoning. A teaspoon of salt suits this amount. The beef should pull apart easily with a fork.
+# manhattan
+d A classic stirred whiskey cocktail with sweet vermouth and bitters.
+n Stir with ice for about 30 seconds. Chill the glass first.
+# mapo-tofu
+d Sichuan tofu and pork braised in a spicy, numbing chili bean sauce.
+i cooking oil
+i steamed rice, for serving
+s Add the cornstarch and white pepper to the pork marinade as well. The directions break off before naming them.
+n Doubanjiang and dou-chi are salty and often contain wheat. Ground pork should reach 160°F (71°C). Warm the peppercorns in a dry pan before crushing them.
+# maque-choux
+v 5
+t 20/45
+a For 5: about 3 tablespoons of bacon grease, 1 onion, 1 bell pepper, 2 tomatoes and 1 teaspoon of sugar.
+# marinated-pork-steaks
+i black pepper
+n Marinate in the fridge. The poured-over marinade has touched raw pork, so let it boil for at least a minute. Pork is done at 145°F (63°C) with 3 minutes of rest.
+# matcha-cookies
+v 13
+t 20/10
+n They should look slightly underdone when they come out. Let them cool on the tray. In a home oven try 350°F (175°C) for 10 to 11 minutes.
+# mayonnaise-or-aioli
+v 16
+i salt and black pepper
+n Contains raw egg. It keeps for about 3 days in the fridge. If it splits, start with a fresh yolk and blend the split sauce in slowly.
+# mazurek
+v 16
+t 30/20
+i salt (a pinch)
+i orange jam, for the topping
+n Patch any cracks in the raw dough with scraps. It keeps for several days, covered.
+# mead
+v 25
+n Fermentation often takes longer than 28 days. Bottle only when the bubbling has stopped completely, since sealed bottles can burst. Sanitize everything that touches it.
+# meatloaf
+v 12
+t 30/70
+i sugar-free or regular ketchup, for the sauce (1/4 cup)
+a About 1 tablespoon each of mustard and ketchup in the meat, 2 teaspoons of garlic salt and 1 teaspoon of onion powder.
+n Ground beef should reach 160°F (71°C) in the middle. Cooked slices freeze well.
+# medieval-beef-soup
+v 6
+t 30/150
+i black pepper
+i salt
+a For 6: a roast of about 3 lb (1.4 kg).
+! 2 to 2 1/2 hours in a slow cooker is short for a roast cut. Expect 4 to 5 hours on high or 8 on low.
+# mee-soto
+i oil
+i salt
+i chilies, garlic and soy sauce, for the chili paste
+n Chicken is done at 165°F (74°C). Cook bean sprouts until steaming hot. Candlenuts must be cooked; they are toxic raw.
+# menemen
+d Turkish soft-scrambled eggs with tomatoes, peppers and onions.
+i salt
+n Keep the heat low once the eggs are in so they stay soft. Serve from the pan.
+# merchants-buckwheat
+v 2
+t 15/45
+i oil
+i salt and black pepper
+n Rinse the buckwheat first. Pork is done at 145°F (63°C). Remove the bay leaves.
+# mexican-meat-loaf
+d A lean meat loaf with black beans, corn and salsa.
+s Bake at 350°F (175°C). The recipe gives no temperature.
+n Ground beef should reach 160°F (71°C).
+# milus-fast-kvass
+v 12
+i water (4.5 litres)
+n It contains a little alcohol. Keep the bottles cold and open them slowly over the sink.
+# minestrone-soup
+i salt and black pepper
+n Pasta soaks up broth in the fridge, so cook it separately if you plan on leftovers.
+! Two large cans of crushed tomatoes makes a very thick soup. Use one for a brothier one.
+# miso-ginger-pork
+d Ground pork with miso, ginger and green onion over sushi rice, with quick-pickled daikon.
+v 4
+t 20/25
+i rice vinegar and sugar, for the pickle
+i salt and black pepper
+a For 4: 500 g pork, 300 g rice, 4 green onions, a thumb of ginger, 2 tablespoons of miso, 200 g daikon, 1 zucchini.
+n Ground pork should reach 160°F (71°C). Miso is salty, so add it before any more salt.
+# miso-soup
+v 4
+t 5/10
+i water
+a For 4: 800 ml of dashi, 3 tablespoons of miso, 200 g of tofu and 1 tablespoon of dried wakame.
+s Take the pot off the heat before stirring in the miso. Boiling miso dulls its flavor.
+n Dashi is usually made from bonito, which is fish. Kombu dashi has none.
+# modern-borscht
+i vinegar or lemon juice (1 tablespoon, optional)
+n Tenderloin gains nothing from an hour of simmering; stew meat is the better cut here. Acid keeps the color bright. Wear gloves for the beets.
+# mushroom-risotto
+d Creamy risotto with browned mushrooms, garlic and hard cheese.
+i salt and black pepper
+a About 1.2 litres of stock, 40 g of butter and 60 g of cheese.
+n Keep the stock hot in a second pot. Serve at once, because risotto stiffens as it stands.
+# mushroom-sauce
+i salt and black pepper
+! 3 tablespoons of mushrooms is very little. About 200 g gives a proper mushroom sauce.
+# mushroom-stragonov
+d A meat-free stroganoff with mushrooms, smoked paprika and crème fraîche.
+i salt and black pepper
+s Sprinkle the parsley over at the end. The directions leave it out.
+# naan-bread
+i extra flour, for dusting
+! Despite the description, this naan is leavened with yeast.
+n For better color, cook each naan in a very hot dry skillet for 1 to 2 minutes a side. In the oven, 12 to 15 minutes at 450°F (230°C) gives softer bread than 30 minutes at 180°C.
+# nashville-chicken
+i chicken (about 1.5 lb or 700 g of breast or thigh for 4)
+i sandwich buns
+i romaine lettuce and tomato, for the sandwich
+i more cooking oil, for frying (2 1/2 cups in all)
+s Mix the mayo, ketchup, relish and 1 tablespoon of hot sauce for the bun sauce. Mix the buttermilk and 1/3 cup of hot sauce for the batter. Combine the flour, cornstarch and dry spices for the coating.
+n Chicken is done at 165°F (74°C). Take care when spooning out hot oil.
+# newfoundland-cod-chowder
+d A Newfoundland chowder of cod, potatoes and carrots with bacon and evaporated milk.
+i water (about 3 cups, enough to cover)
+i salt
+i white pepper
+n Fish is done at 145°F (63°C). Do not boil after the milk goes in.
+# no-knead-bread
+d A crusty loaf that rises overnight and needs no kneading.
+! The directions say hot water, the list says warm. Use warm, about 100°F (38°C). Hot water kills yeast.
+s Shape the dough into a ball on a floured surface and let it rest for 30 to 60 minutes before baking.
+# no-knead-pizza-dough
+! The 1440 minutes of cooking is the rising time. The dough itself needs no cooking here.
+n For a pan pizza, bake for 15 to 20 minutes in a very hot oven.
+# oat-milk
+v 4
+i water (1 litre, ice cold)
+n Do not squeeze the cloth hard, as that makes it slimy. Keeps for 4 days in the fridge. Shake before pouring. Leave out the peanut butter for plain oat milk.
+# oatmeal-cookies
+d Simple cinnamon oat cookies with whatever add-ins you like.
+s Bake at 350°F (175°C). The recipe gives no temperature.
+! There is no baking soda or powder in the list. Add 1 teaspoon of baking soda for cookies that spread and lighten.
+# oatmeal-pancakes
+d Small pancakes made with oat flour and honey.
+i oil or butter, for the pan
+n Oat flour is just oats ground in a blender. Oats are often processed near wheat unless labeled gluten-free.
+# oats
+v 1
+t 2/10
+a For 1: half a cup of rolled oats and 1 cup of water.
+n Steel cut oats take 20 to 30 minutes.
+# oaty-pancakes
+d Tender pancakes made from oats soaked in milk.
+i syrup, for serving
+i oil, for the pan
+! 2 teaspoons of baking soda is a lot next to 2 of baking powder and may taste soapy. Half a teaspoon is enough.
+n Let the oats soak for 10 minutes.
+# okonomiyaki
+a About 60 g of meat and half a teaspoon of dashi powder.
+n Dashi powder and bonito flakes are fish. Cook until the middle is firm, usually 4 to 5 minutes per side for a thick pancake.
+# omelet
+d A puffy baked omelet with whipped egg whites, thickened with tapioca.
+i butter, for the pan
+n Use a pan with an ovenproof handle. Serve at once, because it sinks as it cools.
+# one-pot-chicken-tetrazzini
+d Egg noodles, chicken and mushrooms in a creamy garlic and herb cheese sauce, all in one pot.
+i salt and black pepper
+n Milk catches easily, so keep the heat gentle and stir often.
+# onion-jam
+d A sweet onion preserve to serve with meat.
+v 40
+! Onions are low in acid. Boiling the jars does NOT destroy botulism spores, whatever the recipe says. Keep this jam in the fridge and use it within 2 to 3 weeks, or freeze it.
+# onion-raitha
+i salt (1 teaspoon)
+! Nothing here is cooked, so ignore the 2 minutes of cooking.
+n Chill for 30 minutes before serving.
+# orange-glorious
+d A frothy blended orange drink with milk and vanilla.
+n Cut the sugar by half if you like it less sweet.
+# orange-jam
+v 24
+t 20/40
+n Makes roughly 1 1/2 cups. Keep it in the fridge and use it within a month.
+# orange-pudding
+d A 19th-century baked orange and lime dessert with butter and eggs.
+v 8
+t 45/30
+i flour and butter, for the crust
+s A moderate oven is about 350 to 375°F (180 to 190°C).
+n A quarter of a pound is about 115 g.
+# original-gatorade
+! Salt substitute is potassium chloride. Avoid it if you have kidney disease or take medicine that raises potassium, unless your doctor agrees.
+# oven-asado
+d Oven-roasted beef short ribs seasoned only with coarse salt.
+v 4
+a For 4: about 2 kg of short ribs.
+n Thaw the meat in the fridge, not on the counter. Thin-cut ribs suit this fast method. Thick ones need 2 to 3 hours at 300°F (150°C) to turn tender. USDA advises at least 145°F (63°C).
+# overnight-oats
+! Oats contain no testosterone. The claim in the description is wrong. A few hours of soaking is enough to soften rolled oats.
+n Use rolled oats. They keep for 3 to 4 days in the fridge.
+# pan-pizza
+v 2
+a For one 11 inch pan: 1 batch of dough, 100 ml of sauce and 200 g of cheese.
+! The 480 minutes of cooking is mostly dough rising. Baking takes 15 to 20 minutes.
+n Spread cheese right to the edge for a crisp rim.
+# pan-seared-chicken
+v 2
+t 10/15
+i cooking oil
+i salt and black pepper
+a For 2: 2 chicken breasts, 4 tablespoons of flour, 1 teaspoon each of paprika and garlic powder, half a teaspoon of herbs.
+n Skip rinsing the chicken; it spreads bacteria around the sink. Chicken is done at 165°F (74°C).
+# panang-style-beef-curry
+d A quick ground beef curry with coconut milk, peanut butter and red curry paste over rice.
+i oil (1 tablespoon)
+i salt
+! The listed 315 minutes of cooking looks wrong. The directions add up to about 25 minutes.
+n Red curry paste often contains shrimp. Ground beef should reach 160°F (71°C).
+# pancake
+d Simple soft pancakes for one or two people.
+i butter or oil, for the pan
+n Baking soda needs an acid to work. Use 2 teaspoons of baking powder instead, or buttermilk in place of milk.
+# paneer-tikka-masala
+d Grilled spiced paneer in a tomato, onion and yogurt sauce with corn.
+v 3
+t 80/40
+i oil
+i salt
+i lemon juice and fresh coriander, for the top
+i tomato, for the skewers
+s Turn the heat low and stir in the rest of the yogurt with the paneer. The directions leave it out.
+n Marinate in the fridge. Use garam masala near the end for more aroma.
+# parmesan-potatoes
+v 2
+t 10/25
+i salt and black pepper
+n Rinse and dry the potato cubes so they brown instead of sticking.
+# party-mimosa
+d A fruity sparkling wine punch with apricot-mango, pineapple and orange.
+v 10
+t 5/0
+n Chill everything first and pour the wine gently so it keeps its fizz.
+# pasta
+v 1
+t 5/12
+i salt
+i water
+a Per person: 80 to 100 g of dried pasta. For 500 g use about 4 to 5 litres of water and 2 tablespoons of salt.
+n Salty as the sea is an exaggeration. About 1% salt is right. Save a cup of the cooking water for the sauce.

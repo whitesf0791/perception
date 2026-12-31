@@ -8,6 +8,7 @@ import { scanWithLinks, type Trigger } from '../src/core/allergens.ts';
 import { ADAPTED, EXCLUDED, KIND_OVERRIDES } from './overrides.ts';
 import { loadFoods, pickerFoods } from './nutrition.ts';
 import { estimate, reviveFoods } from '../src/core/nutrition.ts';
+import { attach, loadAdditions } from './additions.ts';
 import { writeReport } from './report.ts';
 
 setKindOverrides(KIND_OVERRIDES);
@@ -58,6 +59,14 @@ for (const p of pairs) {
   merged.push({ ...p, a: keep, b: drop });
 }
 
+const additions = loadAdditions();
+const authorOnly = new Map([...recipes].map(([id, r]) => [id, scanWithLinks(r, recipes)]));
+const dropped: [string, string][] = [];
+for (const [id, a] of additions) {
+  const r = recipes.get(id);
+  if (!r) throw new Error(`additions name an unknown recipe: ${id}`);
+  for (const d of attach(r, a)) dropped.push([id, d]);
+}
 const triggers = new Map<string, Trigger[]>();
 const foodsJson = loadFoods();
 const foods = reviveFoods(JSON.parse(JSON.stringify(foodsJson)));
@@ -73,7 +82,7 @@ fs.writeFileSync(path.join(ROOT, 'data/recipes.json'), JSON.stringify(list, null
 fs.writeFileSync(path.join(ROOT, 'data/foods.json'), JSON.stringify(foodsJson));
 fs.writeFileSync(path.join(ROOT, 'data/usda.json'), JSON.stringify(pickerFoods()));
 writeReport(path.join(ROOT, 'data/REPORT.md'), {
-  list, triggers, warnings, failed, excluded, merged, adapted: ADAPTED.filter((id) => recipes.has(id)),
+  list, triggers, authorOnly, dropped, warnings, failed, excluded, merged, adapted: ADAPTED.filter((id) => recipes.has(id)),
   near: pairs.filter((p) => p.body < AUTO_MERGE), files, sameNameIdentical, sameNameDifferent,
 });
 console.log(`${list.length} recipes from ${files} files; report in data/REPORT.md`);

@@ -28,7 +28,7 @@ function Item({ it, got }: { it: ShoppingItem; got: Set<string> }) {
           <span className={`font-medium ${done ? 'line-through' : ''}`}>{single ? `${it.lines[0]!.times !== 1 ? `${timesLabel(it.lines[0]!.times)}: ` : ''}${it.lines[0]!.text}` : cap(it.name)}{sum && (!single || it.lines[0]!.times !== 1) && <strong>{single ? ' = ' : ': '}{sum}</strong>}</span>
           {!single && !sum && <span className="block text-sm text-dim">Amounts differ too much to add up</span>}
           {it.lines.map((l) => (
-            <span key={l.id} className={`block text-sm text-dim ${!done && got.has(l.id) ? 'line-through' : ''}`}>{!single && `${l.times !== 1 ? `${timesLabel(l.times)}: ` : ''}${l.text}, `}{l.recipe}, {dayName(l.date)}<Marks marks={l.marks} /></span>
+            <span key={l.id} className={`block text-sm text-dim ${!done && got.has(l.id) ? 'line-through' : ''}`}>{!single && `${l.times !== 1 ? `${timesLabel(l.times)}: ` : ''}${l.text}, `}{l.recipe}, {dayName(l.date)}{l.added && ', added by this app'}<Marks marks={l.marks} /></span>
           ))}
         </span>
       </label>
@@ -89,6 +89,7 @@ export function Shopping({ week: raw }: { week: string }) {
       {section('Spices and basics', list.basics, 'Check what you have at home first.')}
       {list.links.length > 0 && <section><h2 className="h2">Made from another recipe</h2><p className="text-dim">Ingredients for these are not on this list. Buy them ready-made, or add the recipe to your plan.</p><ul>{list.links.map((l, i) => <li key={i} className="border-b border-line py-3">{l.recipe} uses <a className="text-beet underline" href={`#/recipe/${l.id}`}>{l.title}</a></li>)}</ul></section>}
       {list.notes.length > 0 && <section><h2 className="h2">Notes in the recipes</h2><ul>{list.notes.map((n, i) => <li key={i} className="border-b border-line py-3">{n.text} <span className="block text-sm text-dim">{n.recipe}</span></li>)}</ul></section>}
+      {list.amounts.length > 0 && <section><h2 className="h2">Typical amounts</h2><p className="text-dim">These recipes leave amounts out. The figures come from this app, not from the author, and are for the recipe made once.</p><ul>{list.amounts.map((n, i) => <li key={i} className="border-b border-line py-3">{n.text} <span className="block text-sm text-dim">{n.recipe}</span></li>)}</ul></section>}
       <Extras list={rest.extras} />
     </>
   );

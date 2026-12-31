@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import type { Judged } from '../core/filter.ts';
-import { totalMinutes } from '../core/filter.ts';
+import { totalTime } from '../core/filter.ts';
 import images from '../../data/images.json';
+import photos from '../../data/photos.json';
 import { STATUS_STYLE, time } from './labels.ts';
 import { useStore } from './store.tsx';
 
@@ -16,6 +17,14 @@ export const go = (r: string) => { location.hash = `/${r}`; };
 
 export const Photo = ({ id, className }: { id: string; className: string }) =>
   IMAGES.has(id) ? <img src={`pix/${id}.webp`} alt="" loading="lazy" className={`object-cover ${className}`} /> : null;
+
+interface Credit { author: string; license: string; page: string }
+const PHOTOS = photos as Record<string, Credit>;
+/** Photos from Wikimedia Commons show the same kind of dish, not the author's own result. */
+export const PhotoCredit = ({ id }: { id: string }) => {
+  const c = IMAGES.has(id) ? PHOTOS[id] : undefined;
+  return c ? <p className="mt-1 break-words text-sm text-dim"><strong>Photo of a similar dish, not this recipe.</strong> By {c.author}. License: {c.license}. Cropped and resized. {c.page}</p> : null;
+};
 
 /** Checkbox that answers at once and goes back if saving fails. */
 export function Tick({ on, set, onFail }: { on: boolean; set: (v: boolean) => unknown; onFail?: (failed: boolean) => void }) {
@@ -44,14 +53,14 @@ export function Status({ j }: { j: Judged }) {
 function Row({ j, onPick }: { j: Judged; onPick?: (id: string) => void }) {
   const { recipe: r } = j;
   const { settings: s } = useStore();
-  const t = totalMinutes(r), n = r.nutrition?.perServing;
+  const t = totalTime(r), n = r.nutrition?.perServing;
   const carbsOk = n && s.maxCarbs !== null && n.carbs <= s.maxCarbs, proteinOk = n && s.minProtein !== null && n.protein >= s.minProtein;
   return (
     <li>
       <a href={`#/recipe/${r.id}`} onClick={onPick && ((e) => { e.preventDefault(); onPick(r.id); })} className="flex gap-3 border-b border-line py-3">
         <div className="min-w-0 flex-1">
           <h3 className="text-lg font-semibold leading-snug">{r.title}</h3>
-          <p className="text-dim">{[t !== null && time(t), n ? `about ${n.carbs} g carbs, ${n.protein} g protein` : null].filter(Boolean).join(' · ') || r.tags.slice(0, 3).join(', ')}</p>
+          <p className="text-dim">{[t && `${t.estimated ? 'about ' : ''}${time(t.minutes)}`, n ? `about ${n.carbs} g carbs, ${n.protein} g protein` : null].filter(Boolean).join(' · ') || r.tags.slice(0, 3).join(', ')}</p>
           {(carbsOk || proteinOk) && <p className="text-sm font-medium text-beet">{[carbsOk && `Within your ${s.maxCarbs} g carb limit`, proteinOk && `Meets your ${s.minProtein} g protein goal`].filter(Boolean).join('. ')} (estimate, {r.nutrition!.confidence} confidence)</p>}
           {j.status !== 'NO MATCH FOUND' && <p className="mt-1"><Status j={j} /></p>}
         </div>

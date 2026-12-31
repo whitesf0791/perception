@@ -17,6 +17,9 @@ const GROUPS: { a: RawAllergen; name: string; re: RegExp }[] = [
   { a: 'rawgarlic', name: 'garlic', re: /\bgarlic\b/ },
 ];
 
+/** Onion, shallot, leek and so on are judged one by one. */
+export const rawGroup = (a: RawAllergen, text: string) => `${a}:${GROUPS.find((x) => x.a === a && x.re.test(fold(text)))?.name ?? (a === 'rawonion' ? 'onion' : 'garlic')}`;
+
 const COOK = String.raw`(?:(?:deep|stir|pan)[- ]?)?(?:fry|fries|fried|frying|saute|sauteed|sauteing|simmer|simmered|simmering|boil|boiled|boiling|bake|baked|baking|roast|roasted|roasting|brown|browned|browning|cook|cooked|cooking|stew|braise|braised|grill|grilled|sear|seared|sweat|sweated|caramelize|caramelise|caramelized|caramelised|steam|steamed|soften|toast)`;
 /** Between a cooking verb and the onion, these mean the onion belongs to a different action. */
 const OTHER = /\b(prepare|plate|bowl|dish|arrange|but|except|without|not|excluding|mix|toss|combine|serve|top|garnish|sprinkle|blend|chop|slice|dice|mince|peel|cut|whisk|marinate|drizzle|remove|meanwhile|while|then|after|before|when|once|raw|fresh)\b/;
@@ -51,8 +54,6 @@ function cookedIn(s: string, re: RegExp, next: string): boolean {
   return false;
 }
 
-const LABEL: Record<RawAllergen, string> = { rawonion: 'onion', rawgarlic: 'garlic' };
-
 /** Replaces the bare "onion is here" triggers with a verdict. `ingredientLines` are the raw recipe lines. */
 export function judgeRaw(triggers: Trigger[], ingredients: string[], directions: string[]): Trigger[] {
   const out: Trigger[] = [];
@@ -68,8 +69,7 @@ export function judgeRaw(triggers: Trigger[], ingredients: string[], directions:
   for (const t of triggers) {
     if (t.status !== 'CONTAINS') continue;
     for (const a of ['rawonion', 'rawgarlic'] as const) if (t.allergens.includes(a)) {
-      const g = GROUPS.find((x) => x.a === a && x.re.test(fold(t.text)))?.name ?? LABEL[a];
-      const k = `${a}:${g}`;
+      const k = rawGroup(a, t.text);
       if (!mentioned.has(k) || (mentioned.get(k)!.field !== 'ingredients' && t.field === 'ingredients')) mentioned.set(k, { a, text: t.text, line: t.line, field: t.field });
     }
   }

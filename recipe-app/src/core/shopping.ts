@@ -12,7 +12,7 @@ import type { PlanEntry } from './types.ts';
 
 export interface Mark { status: Trigger['status']; text: string; swaps: string[] }
 /** The id carries the wording, so a tick never moves to another ingredient when a recipe is edited. */
-export interface ShoppingLine { id: string; text: string; times: number; recipeId: string; recipe: string; date: string; marks: Mark[] }
+export interface ShoppingLine { id: string; text: string; times: number; added?: boolean; recipeId: string; recipe: string; date: string; marks: Mark[] }
 export interface ShoppingItem { key: string; name: string; lines: ShoppingLine[] }
 export interface ShoppingList {
   foods: ShoppingItem[];
@@ -24,6 +24,8 @@ export interface ShoppingList {
   links: { recipe: string; id: string; title: string }[];
   /** Remarks that a recipe keeps among its ingredients. Shown, but not something to buy. */
   notes: { recipe: string; text: string }[];
+  /** Typical amounts this app gives where the recipe states none. */
+  amounts: { recipe: string; text: string }[];
   hidden: number;
 }
 
@@ -36,7 +38,7 @@ const NOT_BASIC = new Set(['meat', 'green', 'bone', 'loaf', 'nori', 'seed', 'cre
 
 export function buildList(plan: PlanEntry[], byId: Map<string, Judged>, s: Settings, foods: Foods): ShoppingList {
   const main = new Map<string, ShoppingItem>(), basics = new Map<string, ShoppingItem>(), extra = new Map<string, ShoppingItem>();
-  const links: ShoppingList['links'] = [], notes: ShoppingList['notes'] = [];
+  const links: ShoppingList['links'] = [], notes: ShoppingList['notes'] = [], amounts: ShoppingList['amounts'] = [];
   let hidden = 0;
   const put = (m: Map<string, ShoppingItem>, key: string, name: string, l: ShoppingLine) => {
     const it = m.get(key);
@@ -56,10 +58,12 @@ export function buildList(plan: PlanEntry[], byId: Map<string, Judged>, s: Setti
     };
     const base = { times: e.times, recipeId: r.id, recipe: r.title, date: e.date };
     const items = r.ingredients.flatMap((g) => g.items);
-    items.forEach((text, i) => {
+    const addedItems = r.added?.ingredients ?? [];
+    [...items, ...addedItems].forEach((text, n) => {
+      const own = n < items.length, i = own ? n : `a${n - items.length}`;
       if (REMARK.test(text)) { if (!notes.some((n) => n.text === text && n.recipe === r.title)) notes.push({ recipe: r.title, text }); return; }
       const ps = phrasesIn(text);
-      const line: ShoppingLine = { ...base, id: `${e.id}:${e.times}:${i}:${text}`, text, marks: marks(j.triggers.filter((t) => t.field === 'ingredients' && !t.via && (t.line === text || t.line === strip(text)))) };
+      const line: ShoppingLine = { ...base, id: `${e.id}:${e.times}:${i}:${text}`, text, added: !own, marks: marks(j.triggers.filter((t) => t.field === (own ? 'ingredients' : 'added') && !t.via && (t.line === text || t.line === strip(text)))) };
       const kinds = new Map(ps.map((p) => { const k = SAME[p.key] ?? p.key; return [k, SAME[p.key] ?? p.phrase]; }));
       // In "4 cloves garlic" the clove is not the spice.
       if (kinds.has('garlic')) kinds.delete('clove');
@@ -71,8 +75,8 @@ export function buildList(plan: PlanEntry[], byId: Map<string, Judged>, s: Setti
       else put(target, `text:${fold(text).trim()}`, text, line);
     });
 
-    const listed = new Set(items.flatMap((l) => tokenize(l).map((t) => t.stem)));
-    const has = new Set(items.flatMap((l) => phrasesIn(l).map((p) => foods.byPhrase.get(p.key)?.fdc.d)));
+    const listed = new Set([...items, ...addedItems].flatMap((l) => tokenize(l).map((t) => t.stem)));
+    const has = new Set([...items, ...addedItems].flatMap((l) => phrasesIn(l).map((p) => foods.byPhrase.get(p.key)?.fdc.d)));
     const seen = new Set<string>(['toast']);
     for (const d of r.directions) for (const p of phrasesIn(d)) {
       const food = foods.byPhrase.get(p.key);
@@ -80,10 +84,11 @@ export function buildList(plan: PlanEntry[], byId: Map<string, Judged>, s: Setti
       seen.add(p.key);
       put(extra, p.key, p.phrase, { ...base, id: `${e.id}:${e.times}:d:${p.key}`, text: p.phrase, marks: marks(j.triggers.filter((t) => t.field === 'directions' && !t.via && tokenize(t.text).map((x) => x.stem).join(' ') === p.key)) });
     }
+    for (const text of r.added?.amounts ?? []) if (!amounts.some((n) => n.text === text && n.recipe === r.title)) amounts.push({ recipe: r.title, text });
     for (const id of r.links) if (id !== 'pasta' && id !== 'rice' && byId.has(id) && allowed(byId.get(id)!, s) && !links.some((l) => l.id === id && l.recipe === r.title)) links.push({ recipe: r.title, id, title: byId.get(id)!.recipe.title });
   }
   const sorted = (m: Map<string, ShoppingItem>) => [...m.values()].sort((a, b) => a.name.localeCompare(b.name));
-  return { foods: sorted(main), basics: sorted(basics), directions: sorted(extra), links, notes, hidden };
+  return { foods: sorted(main), basics: sorted(basics), directions: sorted(extra), links, notes, amounts, hidden };
 }
 
 const SIZE = /^(small|medium|large|big|whole)$/;

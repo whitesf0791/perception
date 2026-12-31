@@ -1,7 +1,7 @@
-import type { Allergen, Field, Recipe, Status } from './types.ts';
+import type { Added, Allergen, Field, Recipe, Status } from './types.ts';
 import { ALLERGENS } from './types.ts';
 import { ALLERGEN_WORDS, ENTRIES, MAX_PHRASE, NEUTRAL_STEMS, REAL_WORDS, type Entry } from './lexicon.ts';
-import { judgeRaw } from './raw.ts';
+import { judgeRaw, rawGroup } from './raw.ts';
 import { editDistance, tokenize, type Token } from './text.ts';
 
 export interface Trigger {
@@ -87,7 +87,7 @@ export function scanLine(input: string, field: Field): Trigger[] {
   return out;
 }
 
-export type Scannable = Pick<Recipe, 'title' | 'description' | 'ingredients' | 'directions' | 'notes'>;
+export type Scannable = Pick<Recipe, 'title' | 'description' | 'ingredients' | 'directions' | 'notes'> & { added?: Added };
 
 export function recipeLines(r: Scannable): { field: Field; text: string }[] {
   return [
@@ -102,12 +102,38 @@ export function recipeLines(r: Scannable): { field: Field; text: string }[] {
   ];
 }
 
+/** `strict` lines are ingredient lines, where every word must be known. */
+export function addedLines(a: Added): { text: string; strict: boolean }[] {
+  return [
+    ...a.ingredients.map((text) => ({ text, strict: true })),
+    ...[a.description, ...a.amounts, ...a.steps, ...a.tips, ...a.corrections].filter((x) => x !== null).map((text) => ({ text, strict: false })),
+  ];
+}
+
+/**
+ * The app's own additions are scanned like the recipe, but they can only make a result stricter.
+ * Whether onion or garlic is cooked is decided by the author's directions alone; one that only an addition names is UNVERIFIED.
+ */
+function scanAdded(a: Added, known: Set<string>): Trigger[] {
+  return addedLines(a).flatMap((l) => scanLine(l.text, l.strict ? 'ingredients' : 'notes').flatMap((t) => {
+    const raw = t.allergens.filter((x) => x === 'rawonion' || x === 'rawgarlic'), rest = t.allergens.filter((x) => x !== 'rawonion' && x !== 'rawgarlic');
+    if (!raw.length || t.status !== 'CONTAINS') return [{ ...t, field: 'added' as const }];
+    const fresh = raw.filter((x) => l.strict || !known.has(rawGroup(x, t.text)));
+    return [
+      ...(rest.length ? [{ ...t, allergens: rest, field: 'added' as const }] : []),
+      ...(fresh.length ? [{ ...t, allergens: fresh, status: 'UNVERIFIED' as const, field: 'added' as const, why: 'cannot tell whether it is cooked' }] : []),
+    ];
+  }));
+}
+
 export function scanRecipe(r: Scannable): Trigger[] {
   const out = recipeLines(r).flatMap((l) => scanLine(l.text, l.field));
   if (!r.ingredients.some((g) => g.items.length)) {
     out.push({ status: 'UNVERIFIED', allergens: [], text: r.title, line: r.title, field: 'ingredients', why: 'recipe has no ingredient list' });
   }
-  return judgeRaw(out, r.ingredients.flatMap((g) => g.items), r.directions);
+  const known = new Set(out.filter((t) => t.status === 'CONTAINS').flatMap((t) => t.allergens.flatMap((a) => (a === 'rawonion' || a === 'rawgarlic' ? [rawGroup(a, t.text)] : []))));
+  const judged = judgeRaw(out, r.ingredients.flatMap((g) => g.items), r.directions);
+  return r.added ? [...judged, ...scanAdded(r.added, known)] : judged;
 }
 
 /** Adds triggers inherited through links to other recipes, however deep. A link that cannot be resolved is UNVERIFIED. */
@@ -133,7 +159,7 @@ export function scanWithLinks(r: Recipe, byId: Map<string, Recipe>): Trigger[] {
 function scanCustom(r: Scannable, term: CustomTerm): Trigger[] {
   const phrases = [term.name, ...term.synonyms].map((p) => tokenize(p).map((t) => t.stem)).filter((p) => p.length);
   const out: Trigger[] = [];
-  for (const { field, text } of recipeLines(r)) {
+  for (const { field, text } of [...recipeLines(r), ...(r.added ? addedLines(r.added).map((l) => ({ field: 'added' as const, text: l.text })) : [])]) {
     const line = strip(text);
     const toks = tokenize(line);
     // Custom terms ignore masks on purpose: "coconut" must match "coconut milk".

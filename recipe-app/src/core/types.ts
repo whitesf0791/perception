@@ -6,7 +6,7 @@ export type Allergen = (typeof ALLERGENS)[number];
 
 export type Status = 'CONTAINS' | 'CHECK LABEL' | 'UNVERIFIED' | 'NO MATCH FOUND';
 
-export type Field = 'title' | 'description' | 'ingredients' | 'directions' | 'notes';
+export type Field = 'title' | 'description' | 'ingredients' | 'directions' | 'notes' | 'added';
 
 export interface IngredientGroup { name: string | null; items: string[] }
 
@@ -44,6 +44,24 @@ export interface RecipeSource {
   repo: string; url: string; license: string; author: string; commit: string;
 }
 
+/** What this app adds to a recipe. Not the author's words, always shown as such. */
+export interface Added {
+  description: string | null;
+  servings: number | null;
+  prepMinutes: number | null;
+  cookMinutes: number | null;
+  cuisines: string[];
+  /** Used in the directions but missing from the author's list, or part of serving the dish. */
+  ingredients: string[];
+  amounts: string[];
+  steps: string[];
+  tips: string[];
+  corrections: string[];
+}
+
+/** A photo from Wikimedia Commons, used where the source has none. `page` is the file page that states the license. */
+export interface PhotoEntry { title: string; download: string; page: string; author: string; license: string; licenseUrl: string; sha256: string }
+
 export interface Recipe {
   id: string;
   title: string;
@@ -64,4 +82,5 @@ export interface Recipe {
   image: string | null;
   source: RecipeSource;
   nutrition?: NutritionResult;
+  added?: Added;
 }

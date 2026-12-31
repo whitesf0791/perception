@@ -56,10 +56,14 @@ export function allowed(j: Judged, s: Settings): boolean {
   }
 }
 
-export function totalMinutes(r: Recipe): number | null {
+/** Total time. The app's own estimate is used only when the source gives no time at all or only half of it. */
+export function totalTime(r: Recipe): { minutes: number; estimated: boolean } | null {
+  const a = r.added;
+  if (a && a.prepMinutes !== null) return { minutes: (r.prepMinutes ?? a.prepMinutes) + (r.cookMinutes ?? a.cookMinutes ?? 0), estimated: true };
   if (r.prepMinutes === null && r.cookMinutes === null) return null;
-  return (r.prepMinutes ?? 0) + (r.cookMinutes ?? 0);
+  return { minutes: (r.prepMinutes ?? 0) + (r.cookMinutes ?? 0), estimated: false };
 }
+export const cuisinesOf = (r: Recipe) => (r.cuisines.length ? r.cuisines : r.added?.cuisines ?? []);
 
 const norm = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
@@ -67,16 +71,16 @@ export function matches(r: Recipe, q: Query, s: Settings): boolean {
   const text = norm(q.text.trim());
   if (!text && !q.allKinds && !MAIN_KINDS.has(r.kind)) return false;
   if (text) {
-    const hay = norm([r.title, r.description, ...r.tags, ...r.ingredients.flatMap((g) => g.items)].join('\n'));
+    const hay = norm([r.title, r.description, r.added?.description ?? '', ...r.tags, ...cuisinesOf(r), ...r.ingredients.flatMap((g) => g.items), ...(r.added?.ingredients ?? [])].join('\n'));
     if (!text.split(/\s+/).every((w) => hay.includes(w))) return false;
   }
-  if (q.cuisine && !r.cuisines.includes(q.cuisine)) return false;
+  if (q.cuisine && !cuisinesOf(r).includes(q.cuisine)) return false;
   if (q.meal && !(r.meals.includes(q.meal) || r.kind === q.meal)) return false;
   if (q.ingredient.trim()) {
-    const ing = norm(r.ingredients.flatMap((g) => g.items).join('\n'));
+    const ing = norm([...r.ingredients.flatMap((g) => g.items), ...(r.added?.ingredients ?? [])].join('\n'));
     if (!norm(q.ingredient).split(',').map((x) => x.trim()).filter(Boolean).every((w) => ing.includes(w))) return false;
   }
-  if (q.maxMinutes !== null) { const t = totalMinutes(r); if (t === null || t > q.maxMinutes) return false; }
+  if (q.maxMinutes !== null) { const t = totalTime(r); if (!t || t.minutes > q.maxMinutes) return false; }
   const n = r.nutrition?.perServing;
   if (q.carbs && s.maxCarbs !== null && (!n || n.carbs > s.maxCarbs)) return false;
   if (q.protein && s.minProtein !== null && (!n || n.protein < s.minProtein)) return false;

@@ -1,0 +1,255 @@
+# pasta-alla-norma
+i salt and black pepper
+i ricotta or parmesan, grated, for the top (optional, traditional)
+n Do not crowd the trays, or the eggplant steams instead of browning.
+# pasta-arrabbiata
+d Pasta in a spicy tomato and garlic sauce with parsley.
+v 5
+i salt and black pepper
+a For 5: 500 g pasta, 800 g tomatoes, 4 garlic cloves, 1 teaspoon chili flakes, 4 tablespoons olive oil, a small bunch of parsley.
+# pasta-navy-style
+v 2
+t 15/30
+i olive oil
+i salt and black pepper
+n Ground beef should reach 160°F (71°C).
+# pasta-sauce
+v 4
+t 5/30
+i salt
+a For 4: an 800 g can of tomatoes, 1 onion or 3 garlic cloves, 3 tablespoons of olive oil and 1 teaspoon of oregano.
+n A pinch of sugar softens sharp tomatoes.
+# pastitsio
+d Greek baked pasta with spiced beef and a thick layer of béchamel.
+i oil
+i salt and black pepper
+n Let it stand for the full 15 minutes, or it falls apart when cut.
+# pate-chinois
+i salt and black pepper
+i ketchup and pickled beets, for serving (optional)
+n Ground beef should reach 160°F (71°C). An 8 inch dish may overflow; a 9 inch square one is easier.
+# pavlova
+d A crunchy meringue with a soft middle, topped with cream and fruit.
+n Use a spotless, grease-free bowl. Any trace of yolk keeps the whites flat. Add the topping just before serving.
+# peanut-butter
+d Homemade peanut butter from freshly roasted peanuts.
+v 14
+t 15/12
+i salt (optional)
+n It goes through crumbs, then a ball, then turns creamy, so keep blending. A spoonful of peanut oil helps. Store it in the fridge and stir if the oil separates.
+# pepper-sauce
+n Rose peppercorns burn faster than black, so keep the heat medium.
+# perfect-potato-salad
+d Potato salad with yogurt, mayonnaise, horseradish and fresh herbs.
+i salt and black pepper
+n Bite-size chunks usually need 8 to 12 minutes, not 5. Do not leave it out of the fridge for more than 2 hours.
+# pesto-chicken-quinoa-bowls
+d Lemon-herb chicken with pesto quinoa, tomatoes and zucchini.
+i salt and black pepper
+! The vegetables go into the raw chicken marinade bowl. Cook them until steaming hot, or use a clean bowl with fresh oil.
+n Pesto usually contains cheese and nuts. Rinse the quinoa first so it does not taste soapy.
+# pho-soup
+a For 4: about 2.5 litres of water, a thumb of ginger, 2 tablespoons of the sauce, 1 tablespoon of sugar, 400 g of rice noodles.
+s Roast the spices at about 400°F (200°C) for 10 to 15 minutes. Discard the first boil of the bone water and start again with fresh water for a clear broth.
+# pickled-onions
+v 8
+i salt
+a For 2 onions: 1 cup of vinegar, 1 cup of water, 1 teaspoon of salt and, if you like, 1 tablespoon of sugar.
+n Keep them in the fridge for up to 3 weeks. They are not shelf-stable. The onions stay mostly raw.
+# pilaf
+v 12
+t 40/150
+i tomato paste (about 3 tablespoons)
+i water (1 litre)
+! 1 litre of water is not enough for 1 kg of rice. Have about another litre of hot water ready.
+n Heat the oil until it shimmers, not until it smokes. Oil does not boil, it catches fire.
+# pineapple-lentil-curry
+d A sweet and mild red lentil curry with pineapple and coconut milk.
+i salt and black pepper
+n Lentils catch on the bottom, so stir more often toward the end. A squeeze of lime balances the sweetness.
+# pininyahang-manok
+i salt and black pepper
+n Chicken is done at 165°F (74°C). Turn the heat down before adding the milk so it does not curdle.
+# pizza-dough
+v 4
+t 40/12
+n Makes 2 large bases. Bake at the highest setting, 475 to 500°F (245 to 260°C), for 8 to 12 minutes. An hour or more of rising gives better flavor and stretch.
+# pizza-sauce
+d A thick, slow-cooked tomato sauce for baking.
+v 6
+i salt and black pepper
+a About 2 garlic cloves and 1 teaspoon of oregano.
+n It freezes well in portions.
+# plum-pudding
+d A 19th-century boiled Christmas pudding with raisins, currants, suet, brandy and wine.
+v 16
+t 60/360
+i sliced almonds or lemon peel, for the top (optional)
+i flour, for the fruit and the cloth
+i lemon or orange rind, grated (optional)
+n A pound is about 450 g and a pint about 475 ml. Keep the water boiling and top it up with boiling water. "Plum" is the old word for raisins.
+# popcorn
+d Stovetop popcorn made with coconut oil and fine salt.
+v 3
+t 2/8
+n Any oil with a high smoke point works. Never leave the pot alone on the heat.
+# portuguese-creamy-cod
+i olive oil
+i salt and black pepper
+a About 60 g of cheese. "1/2 tablespoons" of flour probably means 1 to 2 tablespoons.
+s Bake at about 400°F (200°C). The recipe gives no temperature.
+n With salt cod, soak it for 24 to 48 hours in several changes of cold water in the fridge first.
+# potato-and-eggplant-curry
+v 4
+t 15/45
+i salt
+a About 300 g of rice for 4.
+n Cut the potatoes into 2 cm chunks so they cook in the time given.
+# potato-leek-soup
+d A smooth, creamy soup of leeks and waxy potatoes.
+i salt
+n Rinse the chopped leeks well; grit hides between the layers. Let the soup cool a little before blending.
+# potato-pure
+i salt
+n Floury potatoes make the smoothest purée.
+# potato-soup
+v 8
+t 15/80
+i salt and black pepper
+i cayenne pepper
+a For 8: 10 potatoes, 150 g butter, 1.5 litres of milk, 3 garlic cloves, 200 g cheese.
+n 450° is Fahrenheit, about 230°C. Prick the potatoes before baking so they do not burst. Milk scorches easily, so keep the heat medium.
+# sourdough-potato-bread
+d A moist sourdough loaf with mashed potato and a little rye.
+v 12
+s Shape the dough into a loaf after the first rest and let it rise again for about an hour.
+n 250 g of sourdough means active, bubbly starter. The loaf is done at about 205°F (96°C) inside.
+# pozharskiye-cutlets
+v 6
+t 40/25
+i oil or butter, for frying
+a For 6: 1 kg chicken mince, 250 g butter, 5 eggs, 1 loaf of white bread, 2 teaspoons of salt.
+n Chicken mince must reach 165°F (74°C). Chill the shaped cutlets for 20 minutes so the butter stays inside. Finish thick ones in the oven.
+# pretzels
+d Chewy soft pretzels dipped in a lye bath for a dark, glossy crust.
+! Lye is dangerous. It causes severe burns, not minor irritation. Wear goggles, gloves and long sleeves, always add lye to cold water, never the reverse, and keep children away. Rinse any splash under running water for at least 15 minutes.
+! Lye does not evaporate; it reacts with the dough and carbon dioxide as it bakes. Do not use aluminum pans. For a mild alternative, simmer the pretzels for 30 seconds in 5 cups of water with 1/4 cup of baking soda.
+# puff-pastry
+i flour, for rolling
+! Do not use truly soft butter. It should bend without cracking but still be cool, or it soaks into the dough.
+n It freezes well for about 3 months.
+# pulled-rabbit
+d A 19th-century dish of pulled rabbit in a butter and herb sauce.
+v 6
+t 40/90
+i cream (or butter rolled in flour)
+i flour
+i salt
+a About 60 g of butter or 250 ml of cream, and 2 tablespoons of herbs.
+n Rabbit is done at 160°F (71°C). Check carefully for small bones.
+# pulpo-gallega
+d Galician boiled octopus on sliced potatoes with paprika and olive oil.
+v 5
+a For 5: about 1 kg of potatoes, 1 tablespoon of paprika and 100 ml of olive oil.
+n "Red pepper" here means Spanish paprika (pimentón). Octopus that has been frozen turns tender faster.
+# pumpkin-flatbread
+d Thin flatbread with herbed soy yogurt, pumpkin, pear, red onion and walnuts.
+i salt and black pepper
+n 465°F is 240°C. Slice the pumpkin no thicker than 3 mm, or it will not soften in 10 minutes. Hokkaido skin can be eaten.
+# pumpkin-loaves
+d Two moist, spiced pumpkin loaves.
+n Test with a skewer after 60 minutes. The loaves freeze well.
+# quarkbaellchen
+v 8
+t 15/25
+s Add the vanilla sugar with the other ingredients. Fry at about 340°F (170°C) for 4 to 5 minutes, turning them.
+n Keep the balls small, about walnut size, or the middle stays raw. A German packet of baking powder is about 15 g and of vanilla sugar 8 g.
+# quesadilla
+t 5/8
+n Medium-low heat melts the cheese before the tortilla burns. Fillings should be cooked and dry.
+# quiche
+d A ham and cheese quiche with a homemade butter crust.
+i salt and black pepper
+! "1/4 cream" most likely means a quarter litre (250 ml).
+! The dough rests in the fridge at about 4°C, not -4°C, which would freeze it.
+n The filling should be set at 160°F (71°C). Bake the empty crust for 10 minutes first for a crisp base.
+# quickbreakfastspaghetti
+v 1
+t 5/15
+i salt and black pepper
+a For 1: 90 g spaghetti, half a teaspoon of each spice, 3 tablespoons of tomato sauce, 1 tablespoon of olive oil.
+# rabbit-onions
+d A 19th-century dish of fried rabbit smothered in onions.
+v 6
+t 30/60
+i salt
+a About 60 g of butter and 2 tablespoons of flour.
+n Rabbit is done at 160°F (71°C). Give it 20 to 30 minutes, covered, over low heat after the onions go in.
+# ragu
+d A sausage and tomato ragù with slowly cooked vegetables and fresh herbs.
+v 5
+t 15/70
+i salt and black pepper
+n Sausage should reach 160°F (71°C). Stir a splash of pasta water into the sauce to help it cling.
+# ragu-napoletano
+i olive oil
+i salt, black pepper and sugar
+i dry pasta, for serving
+n Ground meat should reach 160°F (71°C). Cool leftovers in shallow containers and refrigerate within 2 hours.
+# ratatouille
+d A big pot of stewed tomatoes, eggplant, zucchini, peppers and onions.
+n It tastes better the next day, warm or cold. Browning the eggplant and zucchini first keeps them firmer.
+# ravioli
+d Fresh pasta filled with lemony ricotta and pecorino, with an optional seafood filling.
+i salt and black pepper
+i tomato sauce, for serving
+n Drain wet ricotta in a sieve first. The filling contains raw egg, so cook the ravioli for a full 3 to 4 minutes.
+# peat-carrot-salad
+i salt (a pinch or two)
+n The health claims in the description are the author's own opinion.
+# dou-sha-bao
+! The water is listed but never added in the directions. Mix it, lukewarm, into the flour.
+n Space the buns apart, since they grow. Wrap the steamer lid in a cloth so drips do not mark them.
+# red-lentil-dahl
+d A warming red lentil dahl with tomatoes, lemon and cilantro.
+n Rinse the lentils until the water runs clear. Serve with rice.
+# red-sauce
+t 12/180
+i salt and black pepper
+n Skim off the fat at the end. Remove the bay leaves, carrot and onion before serving. The beef should pull apart easily.
+# refried-beans
+v 2
+t 5/20
+i salt
+i tortilla chips, for serving
+a About 1 teaspoon of cumin and 2 teaspoons of paprika. Pinto or black beans are usual.
+# rice
+v 4
+t 5/20
+i water
+i salt
+a For 4: 300 g of rice and twice its volume of water.
+n Rinse the rice first. Leave it covered off the heat for 10 minutes, then fluff. Cool leftovers quickly and refrigerate within 1 hour.
+# rice-pudding
+d A 19th-century baked rice pudding with spices and rose water.
+v 8
+t 30/60
+s Bake at about 325°F (160°C) for 45 to 60 minutes, until just set. The recipe gives no temperature or time.
+n A quarter of a pound is about 115 g. A pint and a half is about 710 ml.
+# ricotta
+v 6
+t 5/40
+n Drain for 10 to 30 minutes, depending on how firm you like it. Use it within 4 days. Milk that is not UHT curdles best.
+# ricotta-lasagna-filling
+i salt and black pepper
+a For one lasagna: 500 g ricotta and 50 g parmesan.
+n Contains raw egg, so use it only in dishes that are baked through.
+# risengroed
+n Pama is a short-grain porridge rice. Arborio works too. Heat the milk gently and stir often, since it burns easily.
+# roasted-chicken-breast
+v 1
+t 45/20
+i salt
+i black pepper
+! A fully saturated brine makes the meat very salty. Use about 60 g of salt per litre and brine in the fridge for 30 minutes.
+! Skip rinsing the chicken; it spreads bacteria. If it does not reach 165°F (74°C) after resting, put it back in the oven.

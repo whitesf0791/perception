@@ -4,7 +4,7 @@ import { evaluate, type Trigger } from '../src/core/allergens.ts';
 import type { Pair } from './dedupe.ts';
 
 export interface ReportData {
-  list: Recipe[]; triggers: Map<string, Trigger[]>; warnings: Map<string, string[]>;
+  list: Recipe[]; triggers: Map<string, Trigger[]>; authorOnly: Map<string, Trigger[]>; dropped: [string, string][]; warnings: Map<string, string[]>;
   failed: { file: string; error: string }[]; excluded: { id: string; title: string; reason: string; url: string }[];
   merged: Pair[]; near: Pair[]; adapted: string[]; files: number; sameNameIdentical: number; sameNameDifferent: number;
 }
@@ -52,6 +52,21 @@ export function writeReport(file: string, d: ReportData) {
     return miss.length ? [[r.id, miss.map((a) => { const x = t.find((y) => y.allergens.includes(a))!; return `${a} ("${x.text}", ${x.field})`; }).join('; ')]] : [];
   });
   p(`### Allergen named outside the ingredient list only (${onlyDir.length} recipes)`, 'These would be missed by scanning ingredient lists alone. Serving suggestions are included on purpose.', '', table(['Recipe', 'Allergen and trigger'], onlyDir));
+
+  const count = (f: (a: NonNullable<Recipe['added']>) => boolean) => list.filter((r) => r.added && f(r.added)).length;
+  p('## Added by this app', 'From `data/additions`. Shown apart from the author\'s text. Servings and times are estimates and are never used for nutrition.', '', table(['', 'Recipes'], [
+    ['Description', count((a) => !!a.description)], ['Estimated servings', count((a) => a.servings !== null)], ['Estimated time', count((a) => a.prepMinutes !== null)], ['Cuisine', count((a) => a.cuisines.length > 0)],
+    ['Unlisted ingredients', count((a) => a.ingredients.length > 0)], ['Typical amounts', count((a) => a.amounts.length > 0)], ['Missing steps', count((a) => a.steps.length > 0)],
+    ['Tips', count((a) => a.tips.length > 0)], ['Corrections and warnings', count((a) => a.corrections.length > 0)], ['Nothing added', list.length - count(() => true)],
+  ]));
+  const changed = list.flatMap((r) => ALLERGENS.flatMap((a) => {
+    const st = (t: Trigger[]) => evaluate(t, { allergens: [a], custom: [] }, [r]);
+    const before = st(d.authorOnly.get(r.id)!).status, now = st(triggers.get(r.id)!);
+    const x = now.triggers.find((t) => t.status === now.status);
+    return before === now.status ? [] : [[r.id, a, before, now.status, x ? `"${x.text}" in: ${x.line.slice(0, 100)}` : '']];
+  }));
+  p(`### Allergen results changed by the additions (${changed.length})`, 'Additions can only make a result stricter.', '', table(['Recipe', 'Allergen', 'Author only', 'With additions', 'Because of'], changed));
+  if (d.dropped.length) p('### Additions not used because the source has its own value', table(['Recipe', 'Addition'], d.dropped));
 
   p('## Parse problems');
   p(d.failed.length ? table(['File', 'Error'], d.failed.map((f) => [f.file, f.error])) : 'No file failed to parse.');
