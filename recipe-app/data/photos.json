@@ -8,6 +8,24 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "c5c9f9662aa3167ae16e4db86520824ec86ba019ac23b4aeea28e2021cc3cd78"
  },
+ "aljotta": {
+  "title": "File:FishSoup.JPG",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/FishSoup.JPG/960px-FishSoup.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:FishSoup.JPG",
+  "author": "AlejandroLinaresGarcia",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "sha256": "4516faca4b70a4b36fc1f254120a3994e5be80d83a10d01526d17ea6666a2425"
+ },
+ "almeirim-stone-soup": {
+  "title": "File:Sopa da pedra em Almeirim.JPG",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Sopa_da_pedra_em_Almeirim.JPG/960px-Sopa_da_pedra_em_Almeirim.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Sopa_da_pedra_em_Almeirim.JPG",
+  "author": "Adriao",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "sha256": "e59b027d38a5e1dbdd0efaebd5a993bb6c6f783a68a1b0d020ca50d54c329dee"
+ },
  "aussie-snags": {
   "title": "File:Sausage Sizzle - Snowy Valley Resort AUD3.50.jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Sausage_Sizzle_-_Snowy_Valley_Resort_AUD3.50.jpg/960px-Sausage_Sizzle_-_Snowy_Valley_Resort_AUD3.50.jpg",
@@ -26,6 +44,24 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "a642530207f0657db1f510ff6f085680ac21d9c5dde8b520f639d1573b813159"
  },
+ "ayran": {
+  "title": "File:Ayron.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Ayron.jpg/960px-Ayron.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ayron.jpg",
+  "author": "Xkmvch",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "sha256": "0a1e74bb0d280db04460b4ed24d135c5531ea2ca4fa3f296e3000dc1223f5cc4"
+ },
+ "babas-feta-pasta": {
+  "title": "File:Flickr - cyclonebill - Pastasalat med grillet squash.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Flickr_-_cyclonebill_-_Pastasalat_med_grillet_squash.jpg/960px-Flickr_-_cyclonebill_-_Pastasalat_med_grillet_squash.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Pastasalat_med_grillet_squash.jpg",
+  "author": "cyclonebill",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "701c61bacb9f7209653b08598c47c24106d58ea7a8f1e642b29676698214c3b1"
+ },
  "baby-back-ribs": {
   "title": "File:Pork-ribs 01.jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Pork-ribs_01.jpg/960px-Pork-ribs_01.jpg",
@@ -34,6 +70,15 @@
   "license": "CC BY 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
   "sha256": "eff246e8d8c653afeb9d71065c423dca0e81720ec94021966876e7b2bdd09bc4"
+ },
+ "baked-salmon": {
+  "title": "File:Grilled Salmon 1 2017-07-24.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Grilled_Salmon_1_2017-07-24.jpg/960px-Grilled_Salmon_1_2017-07-24.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Grilled_Salmon_1_2017-07-24.jpg",
+  "author": "F ASTILY",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "f1c3fd3760ea609956977dcfea87d4052236cd7a422eec49e75774bc8b5192f8"
  },
  "baked-trout": {
   "title": "File:Baked trout.jpg",
@@ -386,6 +431,15 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
   "sha256": "6da651ca006da1b6699665ae8629b4b8ef017ee74874a81dc3727e073e0e4482"
  },
+ "chicken-parmesan": {
+  "title": "File:Chicken Parmasan (6836362691).jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Chicken_Parmasan_%286836362691%29.jpg/960px-Chicken_Parmasan_%286836362691%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Chicken_Parmasan_(6836362691).jpg",
+  "author": "Jen Arrr",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "28263cc86909c9c340f27138db6eda7fe118917bde0ea1d8dd3f9cf42d97f5b4"
+ },
  "chicken-satay": {
   "title": "File:Chicken satay.jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Chicken_satay.jpg/960px-Chicken_satay.jpg",
@@ -403,6 +457,15 @@
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "sha256": "bfef879f4dc9c69aefc393f5b2e3f18538402170b1cbddb1d4869665a44b22e7"
+ },
+ "chicken-soup": {
+  "title": "File:Chicken Noodle Soup.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Chicken_Noodle_Soup.jpg/960px-Chicken_Noodle_Soup.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Chicken_Noodle_Soup.jpg",
+  "author": "Hoyabird8",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "sha256": "6645f95644f9ee0e95193272e94aacded138b2f8f496f9b825e901b6b82e3ee4"
  },
  "chicken-stock-bone-broth": {
   "title": "File:Chicken Stock (3138718546).jpg",
@@ -422,6 +485,15 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "sha256": "56613d2b8bd0f09b9d168b72d48fc5041e8b851e15379effbffb6d49aff1de03"
  },
+ "chicken-tenders-airfried": {
+  "title": "File:Chicken fingers and fries.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Chicken_fingers_and_fries.jpg/960px-Chicken_fingers_and_fries.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Chicken_fingers_and_fries.jpg",
+  "author": "Tom Varco",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "sha256": "17c6508d022df97db304332875e000a17c562507a031d9b7acc5c033276f1541"
+ },
  "chicken-tikka-masala": {
   "title": "File:Chicken tikka masala from Italy.JPG",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Chicken_tikka_masala_from_Italy.JPG/960px-Chicken_tikka_masala_from_Italy.JPG",
@@ -430,6 +502,15 @@
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "sha256": "b95785ffbca50d25d2af6e3a12032b2b2dd324769e151e0eee93e1cc81763ca4"
+ },
+ "chicken-tomato-spinach-curry": {
+  "title": "File:SAAG LAMB - Mini Madras 2026-05-14.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/SAAG_LAMB_-_Mini_Madras_2026-05-14.jpg/960px-SAAG_LAMB_-_Mini_Madras_2026-05-14.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:SAAG_LAMB_-_Mini_Madras_2026-05-14.jpg",
+  "author": "Andy Li",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "sha256": "7f046594f01514b9dc5221cefbf4e26af3eb0ecec40951e201ffcf290a78278b"
  },
  "chicken-wings": {
   "title": "File:Buffalo - Wings at Airport Anchor Bar.jpg",
@@ -458,6 +539,24 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "sha256": "e2a95b4f99e2c097da5d6c74ea22c79e97bf6203664fc784e285f5666ac42236"
  },
+ "chipolata-in-balsamic-vinegar": {
+  "title": "File:Fried cipollata from Switzerland.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Fried_cipollata_from_Switzerland.jpg/960px-Fried_cipollata_from_Switzerland.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Fried_cipollata_from_Switzerland.jpg",
+  "author": "HilariousHilario",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "51c0b47449c28e58a4dbc05cfa1e4cedd9fa3938ab54b86066dacc273d5fdb51"
+ },
+ "chorizo-and-chickpea-soup": {
+  "title": "File:Cocido.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Cocido.jpg/960px-Cocido.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cocido.jpg",
+  "author": "Rubendene",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "0911eb4994e1c7445b5ed258254b0e5244a4023909552d54eb37016b2ad5162b"
+ },
  "cinnamon-biscuits": {
   "title": "File:(20251113) Zimtschnecken.jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/%2820251113%29_Zimtschnecken.jpg/960px-%2820251113%29_Zimtschnecken.jpg",
@@ -485,6 +584,15 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "sha256": "5f8e48221b196dbd034e1dd8b0c237c8c089c7deb3cee81ec77565a1b376e1d3"
  },
+ "classic-bechamel-sauce": {
+  "title": "File:Cavolfiore in besciamella.piatto.JPG",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Cavolfiore_in_besciamella.piatto.JPG/960px-Cavolfiore_in_besciamella.piatto.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Cavolfiore_in_besciamella.piatto.JPG",
+  "author": "Roger469",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "sha256": "1c91753fe095bee7526264df4610df0f7aba260b303ced1b124c780bccbf02cb"
+ },
  "cochinita-pibil": {
   "title": "File:Authentic Cochinita Pibil.jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Authentic_Cochinita_Pibil.jpg/960px-Authentic_Cochinita_Pibil.jpg",
@@ -502,6 +610,15 @@
   "license": "CC0",
   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "sha256": "6ac98607ffdc6f3a1d98313c822ff5cd66017e3f4e61fabebb09ded367ac22fe"
+ },
+ "coconut-oil-coffee": {
+  "title": "File:Bulletproof Coffee.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Bulletproof_Coffee.jpg/960px-Bulletproof_Coffee.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bulletproof_Coffee.jpg",
+  "author": "thedabblist",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "sha256": "4ddd7db1fb8ef9d5a78f84eac11d531db3d721a369f8f30afd3dd5e72b08a2df"
  },
  "colcannon-bake": {
   "title": "File:Rumbledethumps.JPG",
@@ -521,6 +638,15 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
   "sha256": "26f3200ac454194fda596e9259d230768df2b0ca6b316ac72ee8f815d2b36c6f"
  },
+ "cooked-chickpeas": {
+  "title": "File:Chana Masala.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Chana_Masala.jpg/960px-Chana_Masala.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Chana_Masala.jpg",
+  "author": "Shoaib U S Money",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "5c85187645cb190793a7e58777b2e308762508ee7f5dd611ee3401814bf1414b"
+ },
  "coriander-chicken": {
   "title": "File:Chicken Curry (490198749).jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Chicken_Curry_%28490198749%29.jpg/960px-Chicken_Curry_%28490198749%29.jpg",
@@ -538,6 +664,24 @@
   "license": "CC BY-SA 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "sha256": "1c9e6feb9ef6fe3effc09492a5847c9de2fb50ebd79c5fca53599ef6e4ab4da9"
+ },
+ "country-crisp-cereals": {
+  "title": "File:Müsli.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/M%C3%BCsli.jpg/960px-M%C3%BCsli.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:M%C3%BCsli.jpg",
+  "author": "Dezidor",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "sha256": "0335c7ddb2aed9cd17f09725f6c4dd54549d14c2f6920493327f864dfde9ba09"
+ },
+ "cream-cheese": {
+  "title": "File:Manouri.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Manouri.jpg/960px-Manouri.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Manouri.jpg",
+  "author": "Antonio Fajardo i López",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "sha256": "eeb0482bb2454d0a91c196d560ffc6cd37dddcdda805efb8ce19198eaab71be4"
  },
  "creme-brulee": {
   "title": "File:2014 0531 Crème brûlée Doi Mae Salong (cropped).jpg",
@@ -565,6 +709,15 @@
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "sha256": "4a5f2f0f6263d9925c7c5039215b1ef1efd0e4fd7ab5ce87f380947372b2a09f"
+ },
+ "curry-sauce": {
+  "title": "File:Asakusa Curry (3610180577).jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Asakusa_Curry_%283610180577%29.jpg/960px-Asakusa_Curry_%283610180577%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Asakusa_Curry_(3610180577).jpg",
+  "author": "David Pursehouse from Kawasaki, Japan",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "sha256": "d93250b7f119dd06b3f630e5ca76b153fda48005fd5b785eb85d3e2da4937e4b"
  },
  "damper": {
   "title": "File:Wattleseed Damper (cropped).jpg",
@@ -602,6 +755,24 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "acd8104df0b61bec9b5f7f32b51aa86a0ae0e1a6c07613974e1b77fb67fbb537"
  },
+ "easy-chicken-and-rice-casserole": {
+  "title": "File:Chicken and rice.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Chicken_and_rice.jpg/960px-Chicken_and_rice.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Chicken_and_rice.jpg",
+  "author": "Renee Comet (Photographer)",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "sha256": "3495b14fe48df898338931caa2353445ba35b70c4fb9a52adec349d6afac55a4"
+ },
+ "eggs": {
+  "title": "File:Iri-tamago 002.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Iri-tamago_002.jpg/960px-Iri-tamago_002.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Iri-tamago_002.jpg",
+  "author": "Ocdp",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "sha256": "8d0a612535e70842bd162f453aa380e536eaab7b728df509742c36a28b12a4d2"
+ },
  "egyptian-lentils": {
   "title": "File:Egyptian food Koshary.jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Egyptian_food_Koshary.jpg/960px-Egyptian_food_Koshary.jpg",
@@ -619,6 +790,15 @@
   "license": "CC BY-SA 3.0",
   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
   "sha256": "82db5419c325e9556303faa97941dff6aadb9f9bb8b594c92db3f2a84370e9b0"
+ },
+ "exotic-ginger-cumin-chicken": {
+  "title": "File:Kadhayi Chicken.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Kadhayi_Chicken.jpg/960px-Kadhayi_Chicken.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Kadhayi_Chicken.jpg",
+  "author": "Ayush.dhawan",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "0ded1d6dc7c64e7780d818b11edf36d0e185cba982b9c6ea21597e4e6b3666aa"
  },
  "fajita-seasoning": {
   "title": "File:Achiote Spice Mix (2426867568).jpg",
@@ -692,6 +872,15 @@
   "licenseUrl": "",
   "sha256": "8ee2c87632714bb539092c5e4c3f67607ad71b2b333c51b3510afed66412eef4"
  },
+ "french-mustard-sauce-porkchops": {
+  "title": "File:Spice seared pork cutlet.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Spice_seared_pork_cutlet.jpg/960px-Spice_seared_pork_cutlet.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Spice_seared_pork_cutlet.jpg",
+  "author": "Lisafern",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "sha256": "ab700801dceff2b9a8b61c3e3ff61d4430ce2056c87ef58bd0f1fd94487df355"
+ },
  "french-onion-soup": {
   "title": "File:Mmm... French onion soup (4669587391).jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Mmm..._French_onion_soup_%284669587391%29.jpg/960px-Mmm..._French_onion_soup_%284669587391%29.jpg",
@@ -710,6 +899,15 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "19fbd0a4765e23f520a454ec799a1a8f6ac09a55014c4fe4e2f47056ef7f89a7"
  },
+ "frijol-con-puerco": {
+  "title": "File:Preparando frijoles.JPG",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Preparando_frijoles.JPG/960px-Preparando_frijoles.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Preparando_frijoles.JPG",
+  "author": "Adrián Cerón",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "91c3b8d0ca4830e2602734e8c5c7f04c48e5dc0d2244db04610a5fc3cc4d0429"
+ },
  "frittata": {
   "title": "File:-2019-01-14 Bacon and Mushroom Frittata, Cromer.JPG",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/-2019-01-14_Bacon_and_Mushroom_Frittata%2C_Cromer.JPG/960px--2019-01-14_Bacon_and_Mushroom_Frittata%2C_Cromer.JPG",
@@ -719,14 +917,23 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "69db7b2935ce9ad7f44ec68ab1be4854e03e7a5d6235294eef748ff8cf279fa2"
  },
+ "full-english-breakfast": {
+  "title": "File:Englische Frühstück - Full English Breakfast.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Englische_Fr%C3%BChst%C3%BCck_-_Full_English_Breakfast.jpg/960px-Englische_Fr%C3%BChst%C3%BCck_-_Full_English_Breakfast.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Englische_Fr%C3%BChst%C3%BCck_-_Full_English_Breakfast.jpg",
+  "author": "Oxfordian Kissuth",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "sha256": "2274cfa65021764410f1afe0b1e81578fd73fa01ffaf23730a46cbf54ecb35ac"
+ },
  "galinha-caipira": {
-  "title": "File:Soso Ya Sauce.jpg",
-  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Soso_Ya_Sauce.jpg/960px-Soso_Ya_Sauce.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Soso_Ya_Sauce.jpg",
-  "author": "OussamaHamama",
+  "title": "File:Chicken stew, Kolkata street food.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Chicken_stew%2C_Kolkata_street_food.jpg/960px-Chicken_stew%2C_Kolkata_street_food.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Chicken_stew,_Kolkata_street_food.jpg",
+  "author": "Rangan Datta Wiki",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "sha256": "1bf3f3c805294c565a5ae00538e0d6f5b0f4d4046971587fe0415b3268453a2a"
+  "sha256": "978e9ae070ed1910638cd855effa42e9b1bd716230473d86fa913e119aa1b686"
  },
  "garam-masala": {
   "title": "File:Garammasalaphoto.jpg",
@@ -754,6 +961,15 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "98f51be7b8ee3586e563ea27b2be04fc7368909f332a1dc6694dde461e79177d"
+ },
+ "ginger-garlic-broccoli": {
+  "title": "File:Broccoli (15839968887).jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Broccoli_%2815839968887%29.jpg/960px-Broccoli_%2815839968887%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Broccoli_(15839968887).jpg",
+  "author": "Marie from Malang, East Java, Indonesia",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "64f1e38cc504e13b48c9e1127d029b9610246170378d27da93c7faeb6d6cf5bd"
  },
  "gluehwein": {
   "title": "File:Glühwein (hot mulled wine) in a glass with an orange slice 08.jpg",
@@ -809,6 +1025,15 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "sha256": "b17589501afb6c7ac458e47ef0fa7a6a6878a63be296070eb36d8fcb50ad14ac"
  },
+ "grilled-mackerel-with-miso-soup-and-squash": {
+  "title": "File:Korean.cuisine-Saengseon gui-01.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Korean.cuisine-Saengseon_gui-01.jpg/960px-Korean.cuisine-Saengseon_gui-01.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Korean.cuisine-Saengseon_gui-01.jpg",
+  "author": "by karendotcom127",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "sha256": "c214a6fcd266dbcba6b9e1d103c2f8eeee5be7a3898eb25272762db041b1a0ce"
+ },
  "grostoli": {
   "title": "File:Chiacchiere.jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Chiacchiere.jpg/960px-Chiacchiere.jpg",
@@ -835,6 +1060,15 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "4b056d92e0f9c41a8e570299ac5960814d22f5e4d009104fe54815af9eebd20c"
+ },
+ "gypsy-soup": {
+  "title": "File:حريرة.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/%D8%AD%D8%B1%D9%8A%D8%B1%D8%A9.jpg/960px-%D8%AD%D8%B1%D9%8A%D8%B1%D8%A9.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:%D8%AD%D8%B1%D9%8A%D8%B1%D8%A9.jpg",
+  "author": "إيان",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "7752aabf5ea92edf78e6ede408a45a5ba0351db99a75b8435589fd159a9adecf"
  },
  "ham-and-lentil-soup": {
   "title": "File:Вариво од црвена леќа.jpg",
@@ -881,6 +1115,15 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "sha256": "6d1fa9ddc33a6954555baf39485eb3914eadab0a8b434ca8727a6649720acd43"
  },
+ "hoisin-tofu-and-broccoli": {
+  "title": "File:Asian Tofu (140491735).jpeg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Asian_Tofu_%28140491735%29.jpeg/960px-Asian_Tofu_%28140491735%29.jpeg",
+  "page": "https://commons.wikimedia.org/wiki/File:Asian_Tofu_(140491735).jpeg",
+  "author": "J Doll",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "sha256": "5ba3a6e70525b8781b6a679920db11bcaaee01368fdb14f90b0d2dc3dcc150fd"
+ },
  "homemade-ice-cream": {
   "title": "File:SnowRoyal Icecream.jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/SnowRoyal_Icecream.jpg/960px-SnowRoyal_Icecream.jpg",
@@ -889,6 +1132,15 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "a5a7ef441e4e647e6a6f47edcfd38d0239c755f59abab6feea345a710645d7da"
+ },
+ "honey-vanilla-ice-cream": {
+  "title": "File:2023-03-18 16 48 33 Bowl and Basket vanilla bean ice cream in Westampton Township, Burlington County, New Jersey.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/2023-03-18_16_48_33_Bowl_and_Basket_vanilla_bean_ice_cream_in_Westampton_Township%2C_Burlington_County%2C_New_Jersey.jpg/960px-2023-03-18_16_48_33_Bowl_and_Basket_vanilla_bean_ice_cream_in_Westampton_Township%2C_Burlington_County%2C_New_Jersey.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:2023-03-18_16_48_33_Bowl_and_Basket_vanilla_bean_ice_cream_in_Westampton_Township,_Burlington_County,_New_Jersey.jpg",
+  "author": "Famartin",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "6f6cc2a9a32b4d3d7880f8b10bb7924ca61d1ae9efb1a1e2a6629e9cfb0806fa"
  },
  "indian-tea": {
   "title": "File:阿里巴巴印度餐廳 - panoramio (36).jpg",
@@ -926,6 +1178,15 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "623684679096bd8bdf0aabe8b9817a3c9975fb43af8c48c5359aa9f641fc7cd4"
  },
+ "italian-bread": {
+  "title": "File:Pains 2624.JPG",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Pains_2624.JPG/960px-Pains_2624.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Pains_2624.JPG",
+  "author": "Daniel*D",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "sha256": "e0590298df24796bee0e2214cdd78f32db9a51faf9080b3a1bd1abf3f58fbe2b"
+ },
  "kaiserschmarrn": {
   "title": "File:Kaiserschmarrn Hotel Post Bruneck.JPG",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Kaiserschmarrn_Hotel_Post_Bruneck.JPG/960px-Kaiserschmarrn_Hotel_Post_Bruneck.JPG",
@@ -962,6 +1223,15 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "cabf1c6b93db9ce50238b5c38d8471d0af5b60a7fed917aec13499706d353d11"
  },
+ "kvass": {
+  "title": "File:Szklanka kwasu chlebowego.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Szklanka_kwasu_chlebowego.jpg/960px-Szklanka_kwasu_chlebowego.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Szklanka_kwasu_chlebowego.jpg",
+  "author": "HistologicznySwir14",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "d1f0e03238062edf8798edb39490df7cd827353569794c61f4958d53e5110232"
+ },
  "lebanese-lentil-soup": {
   "title": "File:Aux Quatre Épices (Pamplemousses) - soupe de lentilles.jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Aux_Quatre_%C3%89pices_%28Pamplemousses%29_-_soupe_de_lentilles.jpg/960px-Aux_Quatre_%C3%89pices_%28Pamplemousses%29_-_soupe_de_lentilles.jpg",
@@ -989,6 +1259,15 @@
   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
   "sha256": "1c673d251b1ed28e76c819eb98381d94eba4ffb5f25833539fa582a0bd04b619"
  },
+ "loaded-mexican-rice": {
+  "title": "File:Spanish rice from a mix.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Spanish_rice_from_a_mix.jpg/960px-Spanish_rice_from_a_mix.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Spanish_rice_from_a_mix.jpg",
+  "author": "Bodhi Peace",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "8756f066d4d45b86a9337d6e73a17232b975ca89ddbde85df176f501f99b0220"
+ },
  "lobster-bisque": {
   "title": "File:Lobster bisque Island Prime San Diego.png",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Lobster_bisque_Island_Prime_San_Diego.png/960px-Lobster_bisque_Island_Prime_San_Diego.png",
@@ -1015,6 +1294,15 @@
   "license": "CC BY-SA 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "sha256": "b8f6f541f525b1a2fa70ea91f4ccaa4d0836e225739df8ad3c821827d00e7275"
+ },
+ "maque-choux": {
+  "title": "File:Creamed corn on plate.JPG",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Creamed_corn_on_plate.JPG/960px-Creamed_corn_on_plate.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Creamed_corn_on_plate.JPG",
+  "author": "Bubba73 (Jud McCranie)",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "658ee722cbacc52864e269ac563d0c609524c1d718d0ff05a7a51646c57fe6c0"
  },
  "marinated-pork-steaks": {
   "title": "File:Grilled Pork.jpg",
@@ -1061,6 +1349,15 @@
   "licenseUrl": "",
   "sha256": "aa1805c1f20c2221005c6b374d348d35507d156a774a37308d49cf3a990d9cb6"
  },
+ "milus-fast-kvass": {
+  "title": "File:Szklanka kwasu chlebowego.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Szklanka_kwasu_chlebowego.jpg/960px-Szklanka_kwasu_chlebowego.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Szklanka_kwasu_chlebowego.jpg",
+  "author": "HistologicznySwir14",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "d1f0e03238062edf8798edb39490df7cd827353569794c61f4958d53e5110232"
+ },
  "minestrone-soup": {
   "title": "File:Minestrone 001.JPG",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Minestrone_001.JPG/960px-Minestrone_001.JPG",
@@ -1088,6 +1385,24 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "914b9f3f65fa7280b78f556aecbefda9a016e6f49c91d39f269c0e4b4168fe56"
  },
+ "mushroom-risotto": {
+  "title": "File:Heraklion (19) (6158621518).jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Heraklion_%2819%29_%286158621518%29.jpg/960px-Heraklion_%2819%29_%286158621518%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Heraklion_(19)_(6158621518).jpg",
+  "author": "János Korom Dr. &gt;17 Million views from Wien, Austria",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "96085bd71a3fc0f4cfa19771c96212aa50e1ca71eac80586918078761cefd086"
+ },
+ "mushroom-stragonov": {
+  "title": "File:Vegan mushroom spaghetti - Espaguetis con champiñones (4770171289).jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Vegan_mushroom_spaghetti_-_Espaguetis_con_champi%C3%B1ones_%284770171289%29.jpg/960px-Vegan_mushroom_spaghetti_-_Espaguetis_con_champi%C3%B1ones_%284770171289%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Vegan_mushroom_spaghetti_-_Espaguetis_con_champi%C3%B1ones_(4770171289).jpg",
+  "author": "Lablascovegmenu from London",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "sha256": "abc0ef1c8d3152a5b40f37db7cbdb3500c60e7174ea49e09bea796fd4f694ebc"
+ },
  "nashville-chicken": {
   "title": "File:Princes hot chicken.jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Princes_hot_chicken.jpg/960px-Princes_hot_chicken.jpg",
@@ -1106,6 +1421,15 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "sha256": "dda8d50567393d5be331bc87b50446a16c066dc4f962a40895007dba42530182"
  },
+ "no-knead-pizza-dough": {
+  "title": "File:Dough Rising (33376211891).jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Dough_Rising_%2833376211891%29.jpg/960px-Dough_Rising_%2833376211891%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Dough_Rising_(33376211891).jpg",
+  "author": "Alan Levine from Strawberry, United States",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "sha256": "53c0482d5ac3ab38897ef0f831038f462c7976fc964e73c64b2225bb24ce1f4c"
+ },
  "oat-milk": {
   "title": "File:Oatmilk 1.jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Oatmilk_1.jpg/960px-Oatmilk_1.jpg",
@@ -1123,6 +1447,15 @@
   "license": "CC BY 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
   "sha256": "ce428e88abdcd27f4ba2548cf067678d5a2e1f720f809bdc7c19c73213ed7519"
+ },
+ "oats": {
+  "title": "File:EPSN3904 (101779725).jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/EPSN3904_%28101779725%29.jpg/960px-EPSN3904_%28101779725%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:EPSN3904_(101779725).jpg",
+  "author": "Helen Penjam",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "sha256": "686ee9b0cd190403546a9159d6477582c43a3dfad2d42599bd607fff79472e44"
  },
  "oaty-pancakes": {
   "title": "File:Pancakes (Vegan) - Banana (Cropped).jpg",
@@ -1160,6 +1493,15 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
   "sha256": "e90b36e834373a01d53d7b1d34ceed9014f5c60aa85c94f0afc200f4d270bb14"
  },
+ "one-pot-chicken-tetrazzini": {
+  "title": "File:Chicken Alfredo (4) (38242252542).jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Chicken_Alfredo_%284%29_%2838242252542%29.jpg/960px-Chicken_Alfredo_%284%29_%2838242252542%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Chicken_Alfredo_(4)_(38242252542).jpg",
+  "author": "John Freeman",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "sha256": "d405894caaebd8705cf9370ea3e488ead7d144232b2f07d57d79eb8fa1cc543d"
+ },
  "onion-raitha": {
   "title": "File:Tomato Raita.jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Tomato_Raita.jpg/960px-Tomato_Raita.jpg",
@@ -1169,6 +1511,15 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "e9142493e8dd9493b57ddb5901ebaa633f6b7d43155d46daace13a89dc099e87"
  },
+ "orange-glorious": {
+  "title": "File:Orange Julius Beverage (37829476762).jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Orange_Julius_Beverage_%2837829476762%29.jpg/960px-Orange_Julius_Beverage_%2837829476762%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Orange_Julius_Beverage_(37829476762).jpg",
+  "author": "Tony Webster from Minneapolis, Minnesota, United States",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "a54c544ac1879427fc1334d55c7adb1235b4e281133d1e0f2cabc20b31013653"
+ },
  "orange-jam": {
   "title": "File:January Sunshine - 8370900786.jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/January_Sunshine_-_8370900786.jpg/960px-January_Sunshine_-_8370900786.jpg",
@@ -1177,6 +1528,24 @@
   "license": "CC BY-SA 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "sha256": "c5e2f395caa50338ee5daeef7b385c11f621683695964c807be2cd43236ed31c"
+ },
+ "original-gatorade": {
+  "title": "File:Lemon water (Unsplash).jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Lemon_water_%28Unsplash%29.jpg/960px-Lemon_water_%28Unsplash%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Lemon_water_(Unsplash).jpg",
+  "author": "Tirza van Dijk tirzavandijk",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "sha256": "b81b390d0fa0f0ba8384008fca4cd6e33b8f27418a443ce038d773d2c4da949a"
+ },
+ "oven-asado": {
+  "title": "File:Beef short ribs.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Beef_short_ribs.jpg/960px-Beef_short_ribs.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Beef_short_ribs.jpg",
+  "author": "Ross",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "1607efc489c1f368a95f997bd729048a753cc16b9a27427205e0d02cacc9dbfd"
  },
  "panang-style-beef-curry": {
   "title": "File:Panangbeefcurry.jpg",
@@ -1213,6 +1582,15 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "caba31d270019df234be1830942438ce2c16940cc4a8e09af2faf97420a13084"
+ },
+ "pasta-sauce": {
+  "title": "File:Pasta (14819024165).jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Pasta_%2814819024165%29.jpg/960px-Pasta_%2814819024165%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pasta_(14819024165).jpg",
+  "author": "LanguageTeaching",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "sha256": "7dfeddcf553c79c1eecc7d34c44541816dcfc2c38f5eabead61842e438d34dd3"
  },
  "pastitsio": {
   "title": "File:Pastichio.JPG",
@@ -1259,6 +1637,24 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "1179ee49f7b418c84b3aa297c886477cca4b8fb10f0a65500e0176c1791eecc6"
  },
+ "pesto-chicken-quinoa-bowls": {
+  "title": "File:Quinoa sundried tomato and arugula salad.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Quinoa_sundried_tomato_and_arugula_salad.jpg/960px-Quinoa_sundried_tomato_and_arugula_salad.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Quinoa_sundried_tomato_and_arugula_salad.jpg",
+  "author": "Lahti213",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "f3e04752ad5b90bc3acce7db9ad53fb639b3ba0f3c16209ae13f297e50ddf7b8"
+ },
+ "pilaf": {
+  "title": "File:Urazmat-Plov.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Urazmat-Plov.jpg/960px-Urazmat-Plov.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Urazmat-Plov.jpg",
+  "author": "Ji-Elle",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "e1b1fdc3e068131e0313d593ca2a294dbd2297fb18e59886ca11b636fa039b72"
+ },
  "pininyahang-manok": {
   "title": "File:Pineapple chicken (Pininyahang Manok).jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Pineapple_chicken_%28Pininyahang_Manok%29.jpg/960px-Pineapple_chicken_%28Pininyahang_Manok%29.jpg",
@@ -1267,6 +1663,24 @@
   "license": "CC BY 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "sha256": "598291a6b1a3bf9d2dd9c79dc87604bfca5082d14215cffdac883b5e09e6a145"
+ },
+ "pizza-dough": {
+  "title": "File:Margherita Originale.JPG",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Margherita_Originale.JPG/960px-Margherita_Originale.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Margherita_Originale.JPG",
+  "author": "Mario56",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "sha256": "b0fc848eed45e4ec54c95e05a2a6abdbbfad1b99b0c276d82c2e05d948c102f4"
+ },
+ "pizza-sauce": {
+  "title": "File:Woman topping with tomato sauce a homemade pizza dough. (51630382202).jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Woman_topping_with_tomato_sauce_a_homemade_pizza_dough._%2851630382202%29.jpg/960px-Woman_topping_with_tomato_sauce_a_homemade_pizza_dough._%2851630382202%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Woman_topping_with_tomato_sauce_a_homemade_pizza_dough._(51630382202).jpg",
+  "author": "Nenad Stojkovic",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "sha256": "91c433826d2f322bcc1dc9958b6b143867151d64934797e0df744ce751ced82b"
  },
  "plum-pudding": {
   "title": "File:Christmas pudding (11927643275).jpg",
@@ -1286,6 +1700,15 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "sha256": "15f0b93f805e2c144bb7b4e78b5064c4abbaeeff638aa8753104ef0adbe5c89d"
  },
+ "pork-based-chili-con-carne": {
+  "title": "File:Bowl of Chili No Beans.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Bowl_of_Chili_No_Beans.jpg/500px-Bowl_of_Chili_No_Beans.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bowl_of_Chili_No_Beans.jpg",
+  "author": "Agentseven at en.wikipedia",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "sha256": "e585dee1f6ee7251053673b3ceb5ee9910841e37990432b38e5c9330a722cc1f"
+ },
  "pork-carnitas": {
   "title": "File:CarnitasMercadodeAntojitos.JPG",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/CarnitasMercadodeAntojitos.JPG/960px-CarnitasMercadodeAntojitos.JPG",
@@ -1294,6 +1717,24 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "ae7340ac34331f83cc484a05273ac1ae52043d1371c5858fad77871c9efb9196"
+ },
+ "portuguese-steak-with-beer-sauce": {
+  "title": "File:Wagyu rump steak and eggs - Jones the Grocer, Chadstone.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Wagyu_rump_steak_and_eggs_-_Jones_the_Grocer%2C_Chadstone.jpg/960px-Wagyu_rump_steak_and_eggs_-_Jones_the_Grocer%2C_Chadstone.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Wagyu_rump_steak_and_eggs_-_Jones_the_Grocer,_Chadstone.jpg",
+  "author": "Alpha from Melbourne, Australia",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "be2524b8cac613acf7d22faa52a8790bcd0189e42761a853cefe225ace8a99b2"
+ },
+ "potato-and-eggplant-curry": {
+  "title": "File:Baigan ( Brinjal ) Bharta.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Baigan_%28_Brinjal_%29_Bharta.jpg/960px-Baigan_%28_Brinjal_%29_Bharta.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Baigan_(_Brinjal_)_Bharta.jpg",
+  "author": "Mike130012",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "8532acc3382d1cec2aa48a5e68c493c7c55ca34f1b1ce2b6fcdaf792a31879b4"
  },
  "potato-soup": {
   "title": "File:Potato cheese soup.jpg",
@@ -1330,6 +1771,15 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "c3850c818fd7b21809f05c9c8b9491bf2147aaf2d8f57de39b4c3761f242bc47"
+ },
+ "pulled-rabbit": {
+  "title": "File:001520 Gebratenes Kaninchen, 2013.JPG",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/001520_Gebratenes_Kaninchen%2C_2013.JPG/960px-001520_Gebratenes_Kaninchen%2C_2013.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:001520_Gebratenes_Kaninchen,_2013.JPG",
+  "author": "Silar",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "sha256": "04ebaf096733ae6e6d45c941f37af962ccaca9ff62607b9c08612c029c6026b3"
  },
  "pumpkin-loaves": {
   "title": "File:Pumpkin bread (4210037386).jpg",
@@ -1394,6 +1844,15 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "5a2c575bd65d714534b8684b0f70a4e3862e6ccb47656e310918b342465615c5"
  },
+ "red-sauce": {
+  "title": "File:Sauce Bolognese (CC) (10141064186).jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Sauce_Bolognese_%28CC%29_%2810141064186%29.jpg/960px-Sauce_Bolognese_%28CC%29_%2810141064186%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sauce_Bolognese_(CC)_(10141064186).jpg",
+  "author": "Pink Sherbet Photography from Utah, USA",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "sha256": "e332de7e3606c195cef839a0f9d77b2077a7b1534d122a566571519b0e2b0e22"
+ },
  "rice": {
   "title": "File:SZ 深圳Shenzhen 稻香園自選餐廳 Daoxiang Yuan Restaurant August 2023 Px3 05.jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/SZ_%E6%B7%B1%E5%9C%B3Shenzhen_%E7%A8%BB%E9%A6%99%E5%9C%92%E8%87%AA%E9%81%B8%E9%A4%90%E5%BB%B3_Daoxiang_Yuan_Restaurant_August_2023_Px3_05.jpg/960px-SZ_%E6%B7%B1%E5%9C%B3Shenzhen_%E7%A8%BB%E9%A6%99%E5%9C%92%E8%87%AA%E9%81%B8%E9%A4%90%E5%BB%B3_Daoxiang_Yuan_Restaurant_August_2023_Px3_05.jpg",
@@ -1402,6 +1861,15 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "84273792fbb1be7ebf6b8f94cefc41b38f772a4fe390da651fa4a8b88ac75eac"
+ },
+ "rice-pudding": {
+  "title": "File:Low-Carb Rice Pudding with cinnamon.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Low-Carb_Rice_Pudding_with_cinnamon.jpg/960px-Low-Carb_Rice_Pudding_with_cinnamon.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Low-Carb_Rice_Pudding_with_cinnamon.jpg",
+  "author": "FitTasteTic",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "4a28f96b38b78c8a89f9107977e00f4c3914825871d6e79bf2ecd55b617d5453"
  },
  "ricotta": {
   "title": "File:Ricotta01.jpg",
@@ -1420,6 +1888,15 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "2b2656f7f9266ac37c9e1ee3e82c737f4e88c9984ec7c58b6c4a50a33be1c082"
+ },
+ "russian-1000-islands-sauce": {
+  "title": "File:Frysauce.JPG",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Frysauce.JPG/500px-Frysauce.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Frysauce.JPG",
+  "author": "Authalic",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "sha256": "f4457134adbea70bb85c25ff971db9657cb10d78a86b0a62d984da487778eacf"
  },
  "salsa": {
   "title": "File:Salsa (14898350279).jpg",
@@ -1466,6 +1943,33 @@
   "licenseUrl": "",
   "sha256": "9644231bbe7d8da07dbbbe771b5082853944e330c806592d17ed857995f97652"
  },
+ "savory-squash": {
+  "title": "File:Roasted pumpkin.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Roasted_pumpkin.jpg/960px-Roasted_pumpkin.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Roasted_pumpkin.jpg",
+  "author": "GWphotograph",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "720081e7e66379c834f157077cfcb685191facb926818ab061d1a324eaf49eb1"
+ },
+ "scandinavian-coffee-cake": {
+  "title": "File:Drakes-Coffee-Cake.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Drakes-Coffee-Cake.jpg/960px-Drakes-Coffee-Cake.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Drakes-Coffee-Cake.jpg",
+  "author": "Evan-Amos",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "sha256": "56caa2ef738e7dc7bc25287667ea2e269f44393452012a4d147a1f03e8cc44b3"
+ },
+ "schinkenfleckerl-gratinated": {
+  "title": "File:Makaronilaatikko.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Makaronilaatikko.jpg/960px-Makaronilaatikko.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Makaronilaatikko.jpg",
+  "author": "Suvi Korhonen",
+  "license": "CC BY 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+  "sha256": "55981f8d0517f37620d23a71927d0271f9b48246645670f5f3abb86cf3fa2406"
+ },
  "scouse": {
   "title": "File:Lobscouse, Lobby, Scouse.jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Lobscouse%2C_Lobby%2C_Scouse.jpg/960px-Lobscouse%2C_Lobby%2C_Scouse.jpg",
@@ -1474,6 +1978,15 @@
   "license": "CC0",
   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "sha256": "56c22ff932f826d369b2f731dd5ec10b08b4eb1dce39533bd5d3577f7870abd6"
+ },
+ "seafood-pasta": {
+  "title": "File:19 05 2018 Spaghetti Marinara with mussels, squid rings, prawns, scallops & chorizo in a tomato and onion cream sauce (made with love by my lovely hubby) (41506021664).jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/19_05_2018_Spaghetti_Marinara_with_mussels%2C_squid_rings%2C_prawns%2C_scallops_%26_chorizo_in_a_tomato_and_onion_cream_sauce_%28made_with_love_by_my_lovely_hubby%29_%2841506021664%29.jpg/960px-thumbnail.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:19_05_2018_Spaghetti_Marinara_with_mussels,_squid_rings,_prawns,_scallops_%26_chorizo_in_a_tomato_and_onion_cream_sauce_(made_with_love_by_my_lovely_hubby)_(41506021664).jpg",
+  "author": "CharmaineZoe's Marvelous Melange from England",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "sha256": "b67af73ffe5be30db9a5239cfed6733b308c245fda34c0c96567e870095988c3"
  },
  "shepherds-pie": {
   "title": "File:Shepherdess Pie1.jpg",
@@ -1538,6 +2051,15 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "8ea68a44e0bca88f5864ae1880f8f702232002fc2f0bc4f5beeee6908c37a2c0"
  },
+ "simple-sauce": {
+  "title": "File:Frysauce.JPG",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Frysauce.JPG/500px-Frysauce.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Frysauce.JPG",
+  "author": "Authalic",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "sha256": "f4457134adbea70bb85c25ff971db9657cb10d78a86b0a62d984da487778eacf"
+ },
  "smoked-salmon-pasta-primavera": {
   "title": "File:Pasta primavera.jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Pasta_primavera.jpg/960px-Pasta_primavera.jpg",
@@ -1592,6 +2114,33 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "sha256": "7fd863ebe4bcf001797ac3321c9f6649eaa3719dc4fd318892c81d0ce677c297"
  },
+ "spatchcock-chicken": {
+  "title": "File:Pollo al horno al estilo árabe.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Pollo_al_horno_al_estilo_%C3%A1rabe.jpg/960px-Pollo_al_horno_al_estilo_%C3%A1rabe.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pollo_al_horno_al_estilo_%C3%A1rabe.jpg",
+  "author": "Juan Emilio Prades Bel",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "c9a8e00def2550273a5c07428748a83234de41e84bfb0c5c6a284360e3a7c204"
+ },
+ "spiced-apple-pancakes": {
+  "title": "File:Racuchy from Poznan.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Racuchy_from_Poznan.jpg/960px-Racuchy_from_Poznan.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Racuchy_from_Poznan.jpg",
+  "author": "MOs810",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "sha256": "47c0dfeb298dbb26a85651de48f1e86328598db957d92397b28869d59c81ad4c"
+ },
+ "spiced-cantaloupe": {
+  "title": "File:Flickr - cyclonebill - Melon.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Flickr_-_cyclonebill_-_Melon.jpg/960px-Flickr_-_cyclonebill_-_Melon.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Melon.jpg",
+  "author": "cyclonebill",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "1276c126286618d9097951b0b16b5ca0ac54663347ed808fbd8f31106f7dcd18"
+ },
  "spicy-kung-pao-style-chicken": {
   "title": "File:宫宝鸡丁饭 Gong Bao Chicken Rice - Sichuan Dining Room AUD8.80 (3217082625).jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/%E5%AE%AB%E5%AE%9D%E9%B8%A1%E4%B8%81%E9%A5%AD_Gong_Bao_Chicken_Rice_-_Sichuan_Dining_Room_AUD8.80_%283217082625%29.jpg/960px-%E5%AE%AB%E5%AE%9D%E9%B8%A1%E4%B8%81%E9%A5%AD_Gong_Bao_Chicken_Rice_-_Sichuan_Dining_Room_AUD8.80_%283217082625%29.jpg",
@@ -1600,6 +2149,15 @@
   "license": "CC BY-SA 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "sha256": "11ae13cbbcafcc1723e6335d858ebdb2a3fd243b105f9168855ba41ee1b28f81"
+ },
+ "spicy-mayo": {
+  "title": "File:Flickr - cyclonebill - Aïoli med safran.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Flickr_-_cyclonebill_-_A%C3%AFoli_med_safran.jpg/960px-Flickr_-_cyclonebill_-_A%C3%AFoli_med_safran.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_A%C3%AFoli_med_safran.jpg",
+  "author": "cyclonebill",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "c70ec84bff32c1fe4170d9dac4465ea8929e9ca8e1234c717d309163543efd23"
  },
  "spinach-rice-casserole": {
   "title": "File:Σπανακόρυζο Spanakorizo (Las Siete Orillas project) (2).jpg",
@@ -1619,6 +2177,15 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "d48e85facb485c4c706ca9c2ad98413e1683b9da6a657b80dde92fd555b42904"
  },
+ "sticky-porkchops": {
+  "title": "File:Char Siew with Pak Choy.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Char_Siew_with_Pak_Choy.jpg/960px-Char_Siew_with_Pak_Choy.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Char_Siew_with_Pak_Choy.jpg",
+  "author": "Sumit Surai",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "04d53d0dc839c419116baafd8bb1eadb516b09e954853eaa5ca8ed5b22121b1e"
+ },
  "stir-fried-chicken-with-an-orange-sauce": {
   "title": "File:Panda Express side of Orange Chicken (27627715120).jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Panda_Express_side_of_Orange_Chicken_%2827627715120%29.jpg/960px-Panda_Express_side_of_Orange_Chicken_%2827627715120%29.jpg",
@@ -1627,6 +2194,15 @@
   "license": "CC BY-SA 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "sha256": "11901c358ef998f3be55de718b6ec1c5458e760012ba2b9767f5a03062538795"
+ },
+ "stoemp": {
+  "title": "File:2015 1021 Andijviestamppot met speklap.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/2015_1021_Andijviestamppot_met_speklap.jpg/960px-2015_1021_Andijviestamppot_met_speklap.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:2015_1021_Andijviestamppot_met_speklap.jpg",
+  "author": "Takeaway",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "5503d1d9ab9a102873c5fa1bf66a4ea5dec98ae26cb755672f05c9031b7e65fb"
  },
  "stoofvlees": {
   "title": "File:Jielbeaumadier carbonade flamande 2010.jpg",
@@ -1664,6 +2240,15 @@
   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "sha256": "5548a77ec1287b97738aaa6dc945711fc6d500c3d9449ece8a66ce75cd7175fb"
  },
+ "taco-meat": {
+  "title": "File:Picadillo norteño.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Picadillo_norte%C3%B1o.jpg/960px-Picadillo_norte%C3%B1o.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Picadillo_norte%C3%B1o.jpg",
+  "author": "Wotancito",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "75b2f9bcc5271f16a5b992d56b4af97e24ce2a6ebec920864104c08ff33e37e4"
+ },
  "tiroler-groestl": {
   "title": "File:Kartoffel-Gröstl mit Rehbratenfleisch.jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Kartoffel-Gr%C3%B6stl_mit_Rehbratenfleisch.jpg/960px-Kartoffel-Gr%C3%B6stl_mit_Rehbratenfleisch.jpg",
@@ -1681,6 +2266,15 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "51b2bb11c9128a0310ceb7c431153b0b48efd6ec8c98bc08a02099bc1c573763"
+ },
+ "tofu-stir-fry": {
+  "title": "File:Chop suey made in Ankara.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Chop_suey_made_in_Ankara.jpg/960px-Chop_suey_made_in_Ankara.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Chop_suey_made_in_Ankara.jpg",
+  "author": "E4024",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "b7b33fe5cc2dba3dbcf8a9bdb201fe4e7f940ae8b35d552efe492e50decb84e8"
  },
  "tomato-and-grilled-paprika-soup": {
   "title": "File:Cream of Tomato Soup with Brie Toast.jpg",
@@ -1745,6 +2339,15 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "d0c829051240043963656200321d2e104cbc541d4320913317ff798115deaef3"
  },
+ "turkish-yogurt-soup": {
+  "title": "File:Yayla çorba.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Yayla_%C3%A7orba.jpg/960px-Yayla_%C3%A7orba.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Yayla_%C3%A7orba.jpg",
+  "author": "E4024",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "01b6c1f4728c5049ab5304cca2b7c791caa41d5ed19e52f3ccfc78cfd040fee6"
+ },
  "turmeric-flatbread": {
   "title": "File:Індійський наан.jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/%D0%86%D0%BD%D0%B4%D1%96%D0%B9%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BD%D0%B0%D0%B0%D0%BD.jpg/960px-%D0%86%D0%BD%D0%B4%D1%96%D0%B9%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BD%D0%B0%D0%B0%D0%BD.jpg",
@@ -1753,6 +2356,15 @@
   "license": "CC0",
   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "sha256": "3dd89225b300cfd8b4d8541641a9c0984e1b51968369076eded79b50861f3365"
+ },
+ "two-ingredient-pancakes": {
+  "title": "File:Vegan pancake.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Vegan_pancake.jpg/960px-Vegan_pancake.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Vegan_pancake.jpg",
+  "author": "Nathalia Soares",
+  "license": "CC BY 3.0 br",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/br/deed.en",
+  "sha256": "4665cd3a56aa391279edce516f4ce8220b3af9b1ab171c1fa35baac51f2211b5"
  },
  "tzatziki": {
   "title": "File:Tzatziki meze or appetizer, also used as a sauce.jpg",
@@ -1772,6 +2384,15 @@
   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
   "sha256": "0c049c2ccd2a36db417a1f827b25ecb48dc490d62552e1fd65f0becdfa3a12ba"
  },
+ "venezuelan-arepa": {
+  "title": "File:Fried corn patties in Arepa, February 2008.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Fried_corn_patties_in_Arepa%2C_February_2008.jpg/500px-Fried_corn_patties_in_Arepa%2C_February_2008.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Fried_corn_patties_in_Arepa,_February_2008.jpg",
+  "author": "Steven Depolo",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "sha256": "fe336b6990d204bf04bc07b00d2ca1355c2a9a239434ae09fd6c8b156f0a3f02"
+ },
  "winter-risotto": {
   "title": "File:Pumpkin risotto.jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Pumpkin_risotto.jpg/960px-Pumpkin_risotto.jpg",
@@ -1790,6 +2411,15 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "da8ba27f8a686b501e897b5fdf0ed3e9d5b0a142a3b3d3d939dc31b568b21f88"
  },
+ "yogurt": {
+  "title": "File:Hangop bord.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Hangop_bord.jpg/960px-Hangop_bord.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hangop_bord.jpg",
+  "author": "Kliek",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "sha256": "77ffe8edfe52af96781f5a651cfbb6f706f4873a6ab73ffa5a5f31ebf8b46fd2"
+ },
  "zaatar": {
   "title": "File:Israeli zaatar manakeesh.jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Israeli_zaatar_manakeesh.jpg/960px-Israeli_zaatar_manakeesh.jpg",
@@ -1798,6 +2428,15 @@
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "sha256": "ee0aa048d1e32719d3349b981d7a075dae66bf395203faf3d98e070e86fcb94f"
+ },
+ "zaatar-chicken-bulgur-bowls": {
+  "title": "File:Flickr - cyclonebill - Kyllingefrikadeller med bulgur og chutney.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Flickr_-_cyclonebill_-_Kyllingefrikadeller_med_bulgur_og_chutney.jpg/960px-Flickr_-_cyclonebill_-_Kyllingefrikadeller_med_bulgur_og_chutney.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Kyllingefrikadeller_med_bulgur_og_chutney.jpg",
+  "author": "cyclonebill",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "02aa2bb13ada71ba630fe2cd3c66024da5e363b7ae87c93e5667984526d04c66"
  },
  "zarangollo": {
   "title": "File:Zarangollo estilo Hellín.jpg",
