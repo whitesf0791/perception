@@ -4,6 +4,8 @@ export interface Quantity {
   /** Midpoint when the recipe gives a range. */
   value: number;
   isRange: boolean;
+  /** Upper end of a range, otherwise the same as value. */
+  max: number;
   unit: 'g' | 'ml' | 'count';
   /** For counts: "clove", "stick", "can", "large" ... or null. */
   measure: string | null;
@@ -36,6 +38,8 @@ function num(s: string): number {
 function normalize(line: string): string {
   let s = line.replace(/[½⅓⅔¼¾⅛⅜⅝⅞⅕⅖⅙]/g, (c) => ` ${FRAC[c]} `);
   s = fold(s).replace(/[–—~]/g, '-').replace(/⁄/g, '/').replace(/(\d)\s*and\s+(\d+\s*\/)/g, '$1 $2');
+  // ".25 tsp" would otherwise be read as 25.
+  s = s.replace(/(^|[^\d.])\.(\d)/g, '$10.$2');
   return s.replace(/\s+/g, ' ').replace(/^\W*?(?=[a-z\d])/, '').replace(/^(about|approx\w*|around|ca\.?|circa)\s+/, '').trim();
 }
 
@@ -51,7 +55,9 @@ export function quantities(line: string): Quantity[] {
     if (!(a > 0) || !(b > 0)) continue;
     // "2 1/2" can be read as a range typo such as "3-2": take it only if it goes up.
     if (b < a) continue;
+    const had = out.length;
     push(out, (a + b) / 2, a !== b, m[4] ?? '', !!m[3], after);
+    if (out.length > had) out[had]!.max *= (2 * b) / (a + b);
   }
   if (!out.length) {
     const m = /^(half an?|an?|one|two|three|four|five|six|seven|eight|nine|ten|twelve|half)\s+([a-z]+)/.exec(s);
@@ -62,13 +68,13 @@ export function quantities(line: string): Quantity[] {
 
 function push(out: Quantity[], value: number, isRange: boolean, unit: string, fluid: boolean, after: string) {
   // "2 x 400g" is two of them; "2 x 2 cm" is a size.
-  if (unit === 'x' && /^\s*\d+(?:[.,]\d+)?\s*(?:g|kg|ml|oz|lbs?)\b/.test(after)) { out.push({ value, isRange, unit: 'count', measure: null, exact: false }); return; }
+  if (unit === 'x' && /^\s*\d+(?:[.,]\d+)?\s*(?:g|kg|ml|oz|lbs?)\b/.test(after)) { out.push({ value, max: value, isRange, unit: 'count', measure: null, exact: false }); return; }
   if (/^(cm|mm|inch|inches|in|min|minutes?|hours?|h|hrs?|days?|people|servings?|x|%|f|degrees?)$/.test(unit)) return;
-  if (fluid && /^(oz|ounces?)$/.test(unit)) { out.push({ value: value * 29.5735, isRange, unit: 'ml', measure: null, exact: false }); return; }
-  for (const [re, k] of GRAMS) if (re.test(unit)) { out.push({ value: value * k, isRange, unit: 'g', measure: null, exact: true }); return; }
-  for (const [re, k] of ML) if (re.test(unit)) { out.push({ value: value * k, isRange, unit: 'ml', measure: null, exact: false }); return; }
+  if (fluid && /^(oz|ounces?)$/.test(unit)) { out.push({ value: value * 29.5735, max: value * 29.5735, isRange, unit: 'ml', measure: null, exact: false }); return; }
+  for (const [re, k] of GRAMS) if (re.test(unit)) { out.push({ value: value * k, max: value * k, isRange, unit: 'g', measure: null, exact: true }); return; }
+  for (const [re, k] of ML) if (re.test(unit)) { out.push({ value: value * k, max: value * k, isRange, unit: 'ml', measure: null, exact: false }); return; }
   let measure: string | null = null;
   if (MEASURES.test(unit)) measure = unit;
   else { const n = /^\s*([a-z]+)/.exec(after)?.[1]; if (n && MEASURES.test(n)) measure = n; }
-  out.push({ value, isRange, unit: 'count', measure, exact: false });
+  out.push({ value, max: value, isRange, unit: 'count', measure, exact: false });
 }

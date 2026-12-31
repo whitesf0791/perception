@@ -6,6 +6,7 @@ import type { Field } from '../../core/types.ts';
 import { ALLERGEN_LABEL, cap, LABEL_WARNING, STATUS_HELP, STATUS_STYLE, time } from '../labels.ts';
 import { toggleFavorite, useStore } from '../store.tsx';
 import { Photo } from '../ui.tsx';
+import { AddToPlan } from './Plan.tsx';
 
 const FIELD: Record<Field, string> = { title: 'title', description: 'description', ingredients: 'ingredients', directions: 'directions', notes: 'notes' };
 
@@ -78,6 +79,7 @@ export function Detail({ id }: { id: string }) {
       <Photo id={r.id} className="mt-4 max-h-72 w-full rounded-lg" />
       <div className="mt-4 flex flex-wrap gap-2">
         <button className="btn btn-main" aria-pressed={favorites.has(r.id)} onClick={() => void toggleFavorite(r.id)}>{favorites.has(r.id) ? 'Remove from favorites' : 'Add to favorites'}</button>
+        <AddToPlan j={j} />
         {mine && <a className="btn" href={`#/edit/${r.id}`}>Edit recipe</a>}
       </div>
       {r.description && <p className="mt-4 whitespace-pre-line">{r.description}</p>}

@@ -35,6 +35,11 @@ export interface NutritionEntry {
 
 export interface LineResult { index: number; text: string; state: 'counted' | 'ignored' | 'problem' | 'user'; grams: number | null; food: string | null; reason: string | null }
 
+export const SLOTS = ['breakfast', 'lunch', 'dinner', 'snack'] as const;
+export type Slot = (typeof SLOTS)[number];
+/** One recipe on one day. `date` is a local calendar date, YYYY-MM-DD. `times` scales the whole recipe. */
+export interface PlanEntry { id: string; date: string; slot: Slot; recipeId: string; times: number }
+
 export interface RecipeSource {
   repo: string; url: string; license: string; author: string; commit: string;
 }

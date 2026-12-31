@@ -1,12 +1,12 @@
 import { Capacitor } from '@capacitor/core';
-import { ALLERGENS, type NutritionEntry, type Recipe } from '../core/types.ts';
-import { db, type Favorite, type SavedSettings } from './db.ts';
+import { ALLERGENS, SLOTS, type NutritionEntry, type PlanEntry, type Recipe } from '../core/types.ts';
+import { db, type Extra, type Favorite, type Got, type SavedSettings } from './db.ts';
 
-export interface Backup { app: 'plain-recipes'; version: 1; exportedAt: string; settings: SavedSettings | null; favorites: Favorite[]; recipes: Recipe[]; nutrition: NutritionEntry[] }
+export interface Backup { app: 'plain-recipes'; version: 1 | 2; exportedAt: string; settings: SavedSettings | null; favorites: Favorite[]; recipes: Recipe[]; nutrition: NutritionEntry[]; plan?: PlanEntry[]; got?: Got[]; extras?: Extra[] }
 
 export async function readAll(): Promise<Backup> {
-  const [settings, favorites, recipes, nutrition] = await Promise.all([db.settings.get('main'), db.favorites.toArray(), db.recipes.toArray(), db.nutrition.toArray()]);
-  return { app: 'plain-recipes', version: 1, exportedAt: new Date().toISOString(), settings: settings ?? null, favorites, recipes, nutrition };
+  const [settings, favorites, recipes, nutrition, plan, got, extras] = await Promise.all([db.settings.get('main'), db.favorites.toArray(), db.recipes.toArray(), db.nutrition.toArray(), db.plan.toArray(), db.got.toArray(), db.extras.toArray()]);
+  return { app: 'plain-recipes', version: 2, exportedAt: new Date().toISOString(), settings: settings ?? null, favorites, recipes, nutrition, plan, got, extras };
 }
 
 export async function exportBackup(): Promise<void> {
@@ -44,24 +44,36 @@ const lineOk = (l: unknown) => l === 'skip' || (obj(l) && foodOk(l.food) && Numb
 const nutritionOk = (n: unknown) =>
   obj(n) && typeof n.recipeId === 'string' && numOrNull(n.servings) && obj(n.lines) && Object.values(n.lines).every(lineOk) && Array.isArray(n.extra) && n.extra.every((x: unknown) => x !== 'skip' && lineOk(x)) && typeof n.complete === 'boolean';
 
+const planOk = (e: unknown) =>
+  obj(e) && typeof e.id === 'string' && typeof e.recipeId === 'string' && /^\d{4}-\d\d-\d\d$/.test(e.date) && (SLOTS as readonly string[]).includes(e.slot) && typeof e.times === 'number' && e.times > 0 && e.times <= 20;
+
 /** Rejects the whole file if any part is wrong: a half-read allergy list would be worse than none. */
 export function parseBackup(text: string): Backup {
   let b: unknown;
   try { b = JSON.parse(text); } catch { throw new Error('This file is not valid JSON.'); }
   if (!obj(b) || b.app !== 'plain-recipes') throw new Error('This is not a Plain Recipes backup.');
-  if (b.version !== 1) throw new Error(`Backup version ${b.version} is not supported by this app version.`);
+  if (b.version !== 1 && b.version !== 2) throw new Error(`Backup version ${b.version} is not supported by this app version.`);
   if (b.settings !== null && !settingsOk(b.settings)) throw new Error('The allergy settings in this file are damaged. Nothing was imported.');
   if (!Array.isArray(b.favorites) || !b.favorites.every((f: unknown) => obj(f) && typeof f.id === 'string')) throw new Error('The favorites in this file are damaged. Nothing was imported.');
   if (!Array.isArray(b.recipes) || !b.recipes.every(recipeOk)) throw new Error('A recipe in this file is damaged. Nothing was imported.');
   if (!Array.isArray(b.nutrition) || !b.nutrition.every(nutritionOk)) throw new Error('The nutrition entries in this file are damaged. Nothing was imported.');
+  if (b.version === 2) {
+    if (!Array.isArray(b.plan) || !b.plan.every(planOk)) throw new Error('The meal plan in this file is damaged. Nothing was imported.');
+    if (!Array.isArray(b.got) || !b.got.every((g: unknown) => obj(g) && typeof g.id === 'string') || !Array.isArray(b.extras) || !b.extras.every((x: unknown) => obj(x) && typeof x.id === 'string' && typeof x.text === 'string' && typeof x.done === 'boolean')) throw new Error('The shopping list in this file is damaged. Nothing was imported.');
+  }
   return b as unknown as Backup;
 }
 
 export async function restore(b: Backup): Promise<void> {
-  await db.transaction('rw', db.settings, db.favorites, db.recipes, db.nutrition, async () => {
+  await db.transaction('rw', [db.settings, db.favorites, db.recipes, db.nutrition, db.plan, db.got, db.extras], async () => {
     // A backup without settings leaves the current allergy selection alone.
     if (b.settings) await db.settings.put(b.settings);
     await Promise.all([db.favorites.clear(), db.recipes.clear(), db.nutrition.clear()]);
     await Promise.all([db.favorites.bulkPut(b.favorites), db.recipes.bulkPut(b.recipes), db.nutrition.bulkPut(b.nutrition)]);
+    // Files from app version 1.0 have no plan. They leave the current one alone.
+    if (b.plan) {
+      await Promise.all([db.plan.clear(), db.got.clear(), db.extras.clear()]);
+      await Promise.all([db.plan.bulkPut(b.plan), db.got.bulkPut(b.got ?? []), db.extras.bulkPut(b.extras ?? [])]);
+    }
   });
 }

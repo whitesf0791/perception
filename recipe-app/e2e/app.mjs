@@ -103,7 +103,7 @@ await step('custom term with synonym hides recipes', async () => {
   await nav('Allergies'); await page.getByRole('button', { name: 'Remove chicken' }).click(); await main.getByText('also hen, poultry').waitFor({ state: 'detached' });
 });
 await step('own recipe goes through the same scan', async () => {
-  await nav('Add');
+  await nav('Browse'); await page.getByRole('link', { name: 'Add recipe' }).click();
   await page.fill('#title', 'Test rice'); await page.fill('#ingredients', '200 g rice\n1 tbsp olive oil'); await page.fill('#serves', '2');
   await page.fill('#directions', 'Boil the rice.\nFinish with butter.');
   await main.getByText('CONTAINS', { exact: true }).waitFor();
@@ -129,8 +129,55 @@ await step('nutrition: fill in amounts', async () => {
   await main.getByText('per serving').waitFor();
   await shot('8-nutrition');
   await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await main.getByRole('heading', { name: /^Amounts for/ }).waitFor({ state: 'detached' });
   await page.goto(`${base}#/recipe/roesti`);
   await main.getByText(/ncludes amounts you entered/).waitFor();
+});
+await step('plan: add from recipe, pick from day, change, hidden cannot be planned', async () => {
+  await page.goto(`${base}#/recipe/arroz-chaufa`);
+  await main.getByText('cannot be planned').waitFor();
+  await page.goto(`${base}#/recipe/bebek-mropol`);
+  await page.getByRole('button', { name: 'Add to plan' }).click();
+  await page.getByLabel('Amount').selectOption('2');
+  await page.getByRole('button', { name: 'Add to plan' }).click();
+  await main.getByText('Planned for Today').waitFor();
+  await nav('Plan');
+  await main.getByText('Bebek Mropol').waitFor();
+  await main.getByText('Dinner, 2 times').waitFor();
+  await page.getByRole('link', { name: 'Add a meal on Today' }).click();
+  await page.fill('#pick-search', 'arroz chaufa');
+  await main.getByText('No recipe that passes').waitFor();
+  await page.fill('#pick-search', 'beef goulash');
+  await main.getByText('Beef Goulash').first().click();
+  await shot('11-pick');
+  await page.getByRole('button', { name: 'Add to plan' }).click();
+  await main.getByRole('heading', { name: 'Plan', exact: true }).waitFor();
+  await main.getByText('Beef Goulash').waitFor();
+  await shot('12-plan');
+});
+await step('shopping: ticks survive, own items are scanned', async () => {
+  await page.getByRole('link', { name: 'Shopping list' }).click();
+  const garlic = main.getByRole('checkbox', { name: /^Garlic/i });
+  await garlic.waitFor();
+  await shot('13-shopping');
+  await garlic.check(); await page.waitForTimeout(300); await page.reload();
+  assert(await main.getByRole('checkbox', { name: /^Garlic/i }).isChecked());
+  await page.fill('#extra', 'butter'); await page.getByRole('button', { name: 'Add', exact: true }).click();
+  await main.getByText('CONTAINS: butter').waitFor();
+  await page.fill('#extra', 'kitchen paper'); await page.getByRole('button', { name: 'Add', exact: true }).click();
+  await shot('14-extras');
+});
+await step('a new allergy removes a planned recipe from plan and list', async () => {
+  await nav('Allergies');
+  await page.fill('#term', 'duck'); await page.getByRole('button', { name: 'Add term' }).click(); await page.getByRole('button', { name: 'Remove duck' }).waitFor();
+  await nav('Plan');
+  await main.getByText('a planned recipe is hidden').first().waitFor();
+  assert.equal(await main.getByText('Bebek').count(), 0);
+  await shot('15-plan-hidden');
+  await page.getByRole('link', { name: 'Shopping list' }).click();
+  await main.getByText(/planned recipes? (is|are) left out/).waitFor();
+  assert.equal(await main.getByText(/duck|coconut milk/i).count(), 0);
+  await nav('Allergies'); await page.getByRole('button', { name: 'Remove duck' }).click();
 });
 let backup;
 await step('limits have no default, then filter', async () => {
@@ -148,7 +195,8 @@ await step('export, bad import, wipe, import', async () => {
   const [d] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Export backup' }).click()]);
   backup = fs.readFileSync(await d.path(), 'utf8');
   const b = JSON.parse(backup);
-  assert.deepEqual([b.recipes.length, b.favorites.length, b.nutrition.length, b.settings.allergens.length], [1, 1, 1, 3]);
+  assert.deepEqual([b.recipes.length, b.favorites.length, b.nutrition.length, b.settings.allergens.length, b.plan.length, b.extras.length, b.version], [1, 1, 1, 3, 2, 2, 2]);
+  assert(b.got.length >= 1);
   const up = (text) => page.setInputFiles('#import', { name: 'b.json', mimeType: 'application/json', buffer: Buffer.from(text) });
   await up(JSON.stringify({ ...b, settings: { ...b.settings, allergens: ['milk', 'bogus'] } }));
   await main.getByText('Nothing was imported').waitFor();
@@ -158,6 +206,7 @@ await step('export, bad import, wipe, import', async () => {
   await nav('Settings'); await up(backup);
   await page.getByRole('button', { name: 'Replace my data' }).click();
   await main.getByText('Backup imported').waitFor();
+  await nav('Plan'); await main.getByText('Beef Goulash').waitFor();
   await nav('Allergies');
   assert(await page.getByRole('checkbox', { name: /^Milk/ }).isChecked());
 });

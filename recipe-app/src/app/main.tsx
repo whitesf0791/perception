@@ -7,12 +7,14 @@ import { Browse, Favorites } from './screens/Browse.tsx';
 import { Detail } from './screens/Detail.tsx';
 import { Edit } from './screens/Edit.tsx';
 import { NutritionEdit } from './screens/NutritionEdit.tsx';
+import { PickMeal, Plan } from './screens/Plan.tsx';
 import { SettingsScreen } from './screens/Settings.tsx';
+import { Shopping } from './screens/Shopping.tsx';
 import { StoreProvider, useStore } from './store.tsx';
 import { useRoute } from './ui.tsx';
 import './style.css';
 
-const TABS = [['', 'Browse'], ['favorites', 'Favorites'], ['allergies', 'Allergies'], ['add', 'Add'], ['settings', 'Settings']] as const;
+const TABS = [['', 'Browse'], ['favorites', 'Favorites'], ['plan', 'Plan'], ['allergies', 'Allergies'], ['settings', 'Settings']] as const;
 
 function Shell() {
   const route = useRoute();
@@ -21,7 +23,9 @@ function Shell() {
   if (!settings.onboarded) return <main className="mx-auto h-full max-w-2xl overflow-y-auto px-4 pt-[max(1rem,var(--safe-area-inset-top,env(safe-area-inset-top)))] pb-8"><Allergies first /></main>;
   const screen =
     page === 'recipe' ? <Detail key={id} id={id} /> : page === 'edit' ? <Edit key={id} id={id} /> : page === 'nutrition' ? <NutritionEdit key={id} id={id} />
-      : page === 'favorites' ? <Favorites /> : page === 'allergies' ? <Allergies /> : page === 'add' ? <Edit key="new" /> : page === 'settings' ? <SettingsScreen /> : null;
+      : page === 'favorites' ? <Favorites /> : page === 'allergies' ? <Allergies /> : page === 'add' ? <Edit key="new" /> : page === 'settings' ? <SettingsScreen />
+        : page === 'plan' ? <Plan week={id} /> : page === 'pick' ? <PickMeal date={id} /> : page === 'shopping' ? <Shopping week={id} /> : null;
+  const tab = page === 'shopping' || page === 'pick' ? 'plan' : page === 'add' ? '' : page;
   return (
     <div className="flex h-full flex-col">
       {/* Browse stays mounted so its search and scroll position survive opening a recipe. */}
@@ -29,7 +33,7 @@ function Shell() {
       {screen && <main key={route} className="min-h-0 flex-1 overflow-y-auto"><div className="mx-auto max-w-2xl px-4 pt-[max(1rem,var(--safe-area-inset-top,env(safe-area-inset-top)))] pb-8">{screen}</div></main>}
       <nav className="flex border-t border-line bg-bg pb-[var(--safe-area-inset-bottom,env(safe-area-inset-bottom))]">
         {TABS.map(([k, label]) => (
-          <a key={k} href={`#/${k}`} aria-current={page === k ? 'page' : undefined} className={`flex min-h-14 flex-1 items-center justify-center text-sm ${page === k ? 'border-t-3 border-beet font-bold text-beet' : 'border-t-3 border-transparent text-dim'}`}>{label}</a>
+          <a key={k} href={`#/${k}`} aria-current={tab === k ? 'page' : undefined} className={`flex min-h-14 flex-1 items-center justify-center text-sm ${tab === k ? 'border-t-3 border-beet font-bold text-beet' : 'border-t-3 border-transparent text-dim'}`}>{label}</a>
         ))}
       </nav>
     </div>

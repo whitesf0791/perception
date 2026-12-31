@@ -40,7 +40,7 @@ export function SettingsScreen() {
       </div>
       {pending && (
         <div className="mt-3 rounded-lg bg-warnbg p-3 text-warn">
-          <p>This file is from {new Date(pending.exportedAt).toLocaleString()} with {pending.favorites.length} favorites and {pending.recipes.length} recipes. Importing replaces your current favorites, recipes and nutrition entries{pending.settings ? ', and your allergy settings' : ''}.</p>
+          <p>This file is from {new Date(pending.exportedAt).toLocaleString()} with {pending.favorites.length} favorites and {pending.recipes.length} recipes. Importing replaces your current favorites, recipes and nutrition entries{pending.plan ? ', your meal plan and shopping list' : ''}{pending.settings ? ', and your allergy settings' : ''}.</p>
           <div className="mt-3 flex gap-2"><button className="btn btn-main" onClick={() => void run(async () => { await restore(pending); setPending(null); return 'Backup imported. Check your allergy list.'; })}>Replace my data</button><button className="btn" onClick={() => setPending(null)}>Cancel</button></div>
         </div>
       )}

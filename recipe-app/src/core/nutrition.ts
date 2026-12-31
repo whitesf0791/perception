@@ -12,7 +12,7 @@ const DRAINED_CAN_G = 250;
 export interface FoodsJson { foods: [key: string, food: Food][]; negligible: string[] }
 export const reviveFoods = (j: FoodsJson): Foods => ({ byPhrase: new Map(j.foods), negligible: new Set(j.negligible) });
 
-function phrasesIn(line: string): { key: string; phrase: string }[] {
+export function phrasesIn(line: string): { key: string; phrase: string }[] {
   const toks = tokenize(line);
   const out: { key: string; phrase: string }[] = [];
   for (let i = 0; i < toks.length; ) {

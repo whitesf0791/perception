@@ -19,7 +19,7 @@ export function Browse() {
 
   return (
     <>
-      <h1 className="h1">Recipes</h1>
+      <div className="flex items-center justify-between gap-3"><h1 className="h1">Recipes</h1><a className="btn" href="#/add">Add recipe</a></div>
       <div className="mt-3 flex gap-2">
         <input id="search" type="search" className="field flex-1" placeholder="Search recipes" aria-label="Search recipes" value={q.text} onChange={(e) => set({ text: e.target.value })} />
         <button className="btn" aria-expanded={open} onClick={() => setOpen(!open)}>Filters{active ? ` (${active})` : ''}</button>

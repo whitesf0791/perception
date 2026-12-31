@@ -27,7 +27,8 @@ cd android && PLAIN_RECIPES_KEYSTORE=/path/to/keystore.properties ./gradlew asse
 - `src/core/lexicon.ts`: every food phrase the app knows and what it means for each allergen.
 - `src/core/allergens.ts`: scans title, description, ingredients, directions, notes and linked recipes.
 - `src/core/raw.ts`: decides whether onion and garlic are clearly cooked.
-- `src/core/filter.ts`: the single gate used by every list.
+- `src/core/filter.ts`: the single gate used by every list, the planner and the shopping list.
+- `src/core/shopping.ts`: builds the shopping list and adds up amounts only when units clearly match.
 - `data/REPORT.md` and `data/MANUAL-REVIEW.md`: pipeline report and manual review results.
 
 Recipes come from public-domain-recipes and based.cooking (Unlicense). Nutrient data: USDA FoodData Central (CC0).

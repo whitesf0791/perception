@@ -1,4 +1,4 @@
-/** The single gate every list goes through: browse, search, favorites and, later, the planner. */
+/** The single gate every list goes through: browse, search, favorites, planner and shopping list. */
 import type { Kind, Recipe, Status } from './types.ts';
 import { evaluate, scanWithLinks, type Selection, type Trigger } from './allergens.ts';
 import { swappable } from './substitutions.ts';

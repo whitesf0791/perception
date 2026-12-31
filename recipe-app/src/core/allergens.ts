@@ -22,7 +22,7 @@ export interface Trigger {
 export interface CustomTerm { name: string; synonyms: string[] }
 export interface Selection { allergens: Allergen[]; custom: CustomTerm[] }
 
-const strip = (s: string) =>
+export const strip = (s: string) =>
   s.replace(/!\[[^\]]*\]\([^)]*\)/g, ' ').replace(/\]\([^)]*\)/g, '] ').replace(/https?:\/\/\S+/g, ' ').replace(/<[^>]+>/g, ' ');
 
 const fuzzyMemo = new Map<string, Entry | null>();

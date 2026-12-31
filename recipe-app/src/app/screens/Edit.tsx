@@ -3,6 +3,7 @@ import { judgeAll } from '../../core/filter.ts';
 import type { Kind, Recipe } from '../../core/types.ts';
 import { db } from '../db.ts';
 import { ALLERGEN_LABEL, cap, STATUS_HELP, STATUS_STYLE } from '../labels.ts';
+import { dropEntry } from '../plan.ts';
 import { useStore } from '../store.tsx';
 import { go } from '../ui.tsx';
 
@@ -46,7 +47,7 @@ export function Edit({ id }: { id?: string }) {
     await db.recipes.put(r);
     location.replace(`#/recipe/${r.id}`);
   };
-  const remove = async () => { await db.transaction('rw', db.recipes, db.favorites, db.nutrition, async () => { await Promise.all([db.recipes.delete(old!.id), db.favorites.delete(old!.id), db.nutrition.delete(old!.id)]); }); go(''); };
+  const remove = async () => { await db.transaction('rw', db.recipes, db.favorites, db.nutrition, db.plan, db.got, async () => { for (const e of await db.plan.where('recipeId').equals(old!.id).toArray()) await dropEntry(e.id); await Promise.all([db.recipes.delete(old!.id), db.favorites.delete(old!.id), db.nutrition.delete(old!.id)]); }); go(''); };
 
   return (
     <>

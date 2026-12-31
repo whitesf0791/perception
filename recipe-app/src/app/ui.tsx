@@ -17,17 +17,19 @@ export const go = (r: string) => { location.hash = `/${r}`; };
 export const Photo = ({ id, className }: { id: string; className: string }) =>
   IMAGES.has(id) ? <img src={`pix/${id}.webp`} alt="" loading="lazy" className={`object-cover ${className}`} /> : null;
 
-export function Toggle({ on, set, label, hint }: { on: boolean; set: (v: boolean) => void | Promise<void>; label: string; hint?: string }) {
+/** Checkbox that answers at once and goes back if saving fails. */
+export function Tick({ on, set, onFail }: { on: boolean; set: (v: boolean) => unknown; onFail?: (failed: boolean) => void }) {
   const [shown, setShown] = useState(on);
-  const [failed, setFailed] = useState(false);
   useEffect(() => setShown(on), [on]);
-  const change = async (v: boolean) => {
-    setShown(v); setFailed(false);
-    try { await set(v); } catch { setShown(!v); setFailed(true); }
-  };
+  const change = async (v: boolean) => { setShown(v); onFail?.(false); try { await set(v); } catch { setShown(!v); onFail?.(true); } };
+  return <input type="checkbox" checked={shown} onChange={(e) => void change(e.target.checked)} className="mt-0.5 size-6 shrink-0 accent-beet" />;
+}
+
+export function Toggle({ on, set, label, hint }: { on: boolean; set: (v: boolean) => void | Promise<void>; label: string; hint?: string }) {
+  const [failed, setFailed] = useState(false);
   return (
     <label className="flex min-h-11 items-start gap-3 py-2">
-      <input type="checkbox" checked={shown} onChange={(e) => void change(e.target.checked)} className="mt-0.5 size-6 shrink-0 accent-beet" />
+      <Tick on={on} set={set} onFail={setFailed} />
       <span><span className="font-medium">{label}</span>{hint && <span className="block text-sm text-dim">{hint}</span>}{failed && <span role="alert" className="block font-medium text-stop">Not saved. Try again.</span>}</span>
     </label>
   );
@@ -39,14 +41,14 @@ export function Status({ j }: { j: Judged }) {
   return <span className={`rounded px-1.5 py-0.5 text-sm font-semibold ${STATUS_STYLE[j.status]}`}>{j.status}{j.swap && ', swap available'}</span>;
 }
 
-function Row({ j }: { j: Judged }) {
+function Row({ j, onPick }: { j: Judged; onPick?: (id: string) => void }) {
   const { recipe: r } = j;
   const { settings: s } = useStore();
   const t = totalMinutes(r), n = r.nutrition?.perServing;
   const carbsOk = n && s.maxCarbs !== null && n.carbs <= s.maxCarbs, proteinOk = n && s.minProtein !== null && n.protein >= s.minProtein;
   return (
     <li>
-      <a href={`#/recipe/${r.id}`} className="flex gap-3 border-b border-line py-3">
+      <a href={`#/recipe/${r.id}`} onClick={onPick && ((e) => { e.preventDefault(); onPick(r.id); })} className="flex gap-3 border-b border-line py-3">
         <div className="min-w-0 flex-1">
           <h3 className="text-lg font-semibold leading-snug">{r.title}</h3>
           <p className="text-dim">{[t !== null && time(t), n ? `about ${n.carbs} g carbs, ${n.protein} g protein` : null].filter(Boolean).join(' · ') || r.tags.slice(0, 3).join(', ')}</p>
@@ -59,12 +61,12 @@ function Row({ j }: { j: Judged }) {
   );
 }
 
-export function RecipeList({ list, empty }: { list: Judged[]; empty: string }) {
+export function RecipeList({ list, empty, onPick }: { list: Judged[]; empty: string; onPick?: (id: string) => void }) {
   const [n, setN] = useState(40);
   if (!list.length) return <p className="py-8 text-dim">{empty}</p>;
   return (
     <>
-      <ul>{list.slice(0, n).map((j) => <Row key={j.recipe.id} j={j} />)}</ul>
+      <ul>{list.slice(0, n).map((j) => <Row key={j.recipe.id} j={j} onPick={onPick} />)}</ul>
       {list.length > n && <button className="btn my-4 w-full" onClick={() => setN(n + 40)}>Show more ({list.length - n} left)</button>}
     </>
   );
