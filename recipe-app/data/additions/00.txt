@@ -123,6 +123,7 @@ i salt
 a About 1 tablespoon of oil and half a teaspoon of cinnamon per potato.
 n Leave space between the fries. Soaking them in water for 30 minutes and drying them well makes them crisper.
 # basic-waffles
+v 10
 n The recipe makes about 20 waffles. They freeze well and can go straight into the toaster.
 # batter-pudding
 d A 19th-century boiled pudding made from eggs, flour and milk, served with wine sauce.

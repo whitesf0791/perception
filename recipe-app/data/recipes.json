@@ -2252,7 +2252,7 @@
   },
   "added": {
    "description": null,
-   "servings": null,
+   "servings": 10,
    "prepMinutes": null,
    "cookMinutes": null,
    "cuisines": [],
