@@ -1,0 +1,71 @@
+import { useEffect, useState } from 'react';
+import type { Judged } from '../core/filter.ts';
+import { totalMinutes } from '../core/filter.ts';
+import images from '../../data/images.json';
+import { STATUS_STYLE, time } from './labels.ts';
+import { useStore } from './store.tsx';
+
+const IMAGES = new Set(images);
+
+export function useRoute(): string {
+  const [h, set] = useState(location.hash);
+  useEffect(() => { const f = () => set(location.hash); addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
+  return h.replace(/^#\/?/, '');
+}
+export const go = (r: string) => { location.hash = `/${r}`; };
+
+export const Photo = ({ id, className }: { id: string; className: string }) =>
+  IMAGES.has(id) ? <img src={`pix/${id}.webp`} alt="" loading="lazy" className={`object-cover ${className}`} /> : null;
+
+export function Toggle({ on, set, label, hint }: { on: boolean; set: (v: boolean) => void | Promise<void>; label: string; hint?: string }) {
+  const [shown, setShown] = useState(on);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => setShown(on), [on]);
+  const change = async (v: boolean) => {
+    setShown(v); setFailed(false);
+    try { await set(v); } catch { setShown(!v); setFailed(true); }
+  };
+  return (
+    <label className="flex min-h-11 items-start gap-3 py-2">
+      <input type="checkbox" checked={shown} onChange={(e) => void change(e.target.checked)} className="mt-0.5 size-6 shrink-0 accent-beet" />
+      <span><span className="font-medium">{label}</span>{hint && <span className="block text-sm text-dim">{hint}</span>}{failed && <span role="alert" className="block font-medium text-stop">Not saved. Try again.</span>}</span>
+    </label>
+  );
+}
+
+export function Status({ j }: { j: Judged }) {
+  const { settings } = useStore();
+  if (!settings.allergens.length && !settings.custom.length) return null;
+  return <span className={`rounded px-1.5 py-0.5 text-sm font-semibold ${STATUS_STYLE[j.status]}`}>{j.status}{j.swap && ', swap available'}</span>;
+}
+
+function Row({ j }: { j: Judged }) {
+  const { recipe: r } = j;
+  const { settings: s } = useStore();
+  const t = totalMinutes(r), n = r.nutrition?.perServing;
+  const carbsOk = n && s.maxCarbs !== null && n.carbs <= s.maxCarbs, proteinOk = n && s.minProtein !== null && n.protein >= s.minProtein;
+  return (
+    <li>
+      <a href={`#/recipe/${r.id}`} className="flex gap-3 border-b border-line py-3">
+        <div className="min-w-0 flex-1">
+          <h3 className="text-lg font-semibold leading-snug">{r.title}</h3>
+          <p className="text-dim">{[t !== null && time(t), n ? `about ${n.carbs} g carbs, ${n.protein} g protein` : null].filter(Boolean).join(' · ') || r.tags.slice(0, 3).join(', ')}</p>
+          {(carbsOk || proteinOk) && <p className="text-sm font-medium text-beet">{[carbsOk && `Within your ${s.maxCarbs} g carb limit`, proteinOk && `Meets your ${s.minProtein} g protein goal`].filter(Boolean).join('. ')} (estimate, {r.nutrition!.confidence} confidence)</p>}
+          {j.status !== 'NO MATCH FOUND' && <p className="mt-1"><Status j={j} /></p>}
+        </div>
+        <Photo id={r.id} className="size-20 shrink-0 rounded-lg" />
+      </a>
+    </li>
+  );
+}
+
+export function RecipeList({ list, empty }: { list: Judged[]; empty: string }) {
+  const [n, setN] = useState(40);
+  if (!list.length) return <p className="py-8 text-dim">{empty}</p>;
+  return (
+    <>
+      <ul>{list.slice(0, n).map((j) => <Row key={j.recipe.id} j={j} />)}</ul>
+      {list.length > n && <button className="btn my-4 w-full" onClick={() => setN(n + 40)}>Show more ({list.length - n} left)</button>}
+    </>
+  );
+}

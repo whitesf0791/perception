@@ -1,0 +1,33 @@
+# Plain Recipes
+
+Offline Android recipe app with an allergy filter. No account, no tracking, no network permission.
+
+| Command | Does |
+| --- | --- |
+| `npm ci` | Installs dependencies |
+| `npm run fetch` | Downloads the pinned recipe and USDA sources into `.cache` |
+| `npm run pipeline` | Rebuilds `data/`, the report and the photos in `public/pix` |
+| `npm test` | Unit tests |
+| `npm run build` | Type check and web build into `dist` |
+| `node e2e/app.mjs` | Drives the built app in a phone-sized browser (needs Playwright) |
+
+## Release build
+
+Needs JDK 21 and the Android SDK (platform 36). `public/pix` is not in git, so run the fetch and pipeline steps first.
+
+```
+npm run build && npx cap sync android
+cd android && PLAIN_RECIPES_KEYSTORE=/path/to/keystore.properties ./gradlew assembleRelease
+```
+
+`keystore.properties` holds `storeFile`, `storePassword`, `keyAlias` and `keyPassword`. Keep it and the `.jks` file out of git. Raise `versionCode` in `android/app/build.gradle` for every update. An update signed with another key will not install over the old app.
+
+## How the filter works
+
+- `src/core/lexicon.ts`: every food phrase the app knows and what it means for each allergen.
+- `src/core/allergens.ts`: scans title, description, ingredients, directions, notes and linked recipes.
+- `src/core/raw.ts`: decides whether onion and garlic are clearly cooked.
+- `src/core/filter.ts`: the single gate used by every list.
+- `data/REPORT.md` and `data/MANUAL-REVIEW.md`: pipeline report and manual review results.
+
+Recipes come from public-domain-recipes and based.cooking (Unlicense). Nutrient data: USDA FoodData Central (CC0).

@@ -25,10 +25,24 @@ export interface Selection { allergens: Allergen[]; custom: CustomTerm[] }
 const strip = (s: string) =>
   s.replace(/!\[[^\]]*\]\([^)]*\)/g, ' ').replace(/\]\([^)]*\)/g, '] ').replace(/https?:\/\/\S+/g, ' ').replace(/<[^>]+>/g, ' ');
 
+const fuzzyMemo = new Map<string, Entry | null>();
 function fuzzy(t: Token): Entry | null {
+  let e = fuzzyMemo.get(t.stem);
+  if (e === undefined) fuzzyMemo.set(t.stem, (e = findNear(t)));
+  return e;
+}
+
+/** Set of letters as bits. One edit changes at most two letters, so very different sets can be skipped cheaply. */
+const letters = (w: string) => { let b = 0; for (let i = 0; i < w.length; i++) b |= 1 << (w.charCodeAt(i) & 31); return b; };
+const bits = (n: number) => { let c = 0; while (n) { n &= n - 1; c++; } return c; };
+let targets: { stem: string; entry: Entry; mask: number }[] | null = null;
+
+function findNear(t: Token): Entry | null {
   if (t.stem.length < 5 || REAL_WORDS.has(t.stem)) return null;
   const max = t.stem.length >= 8 ? 2 : 1;
-  for (const w of ALLERGEN_WORDS) if (w.stem.length >= 5 && editDistance(t.stem, w.stem, max) <= max) return w.entry;
+  targets ??= ALLERGEN_WORDS.filter((w) => w.stem.length >= 5).map((w) => ({ ...w, mask: letters(w.stem) }));
+  const mask = letters(t.stem);
+  for (const w of targets) if (Math.abs(w.stem.length - t.stem.length) <= max && bits(mask ^ w.mask) <= 2 * max && editDistance(t.stem, w.stem, max) <= max) return w.entry;
   return null;
 }
 

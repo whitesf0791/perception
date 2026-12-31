@@ -1,0 +1,171 @@
+// Drives the built app (dist/) in a phone-sized browser. Usage: node e2e/app.mjs [screenshot dir]. Needs Playwright.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import http from 'node:http';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('playwright');
+
+const dist = path.resolve(import.meta.dirname, '../dist'), shots = process.argv[2];
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp' };
+const server = http.createServer((q, s) => {
+  const f = path.join(dist, decodeURIComponent(new URL(q.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
+  if (!f.startsWith(dist) || !fs.existsSync(f)) return s.writeHead(404).end();
+  s.writeHead(200, { 'content-type': types[path.extname(f)] ?? 'application/octet-stream' }).end(fs.readFileSync(f));
+}).listen(0);
+const base = `http://localhost:${server.address().port}/`;
+const browser = await chromium.launch();
+const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+const page = await ctx.newPage();
+page.setDefaultTimeout(4000);
+const errors = [], outside = [];
+page.on('pageerror', (e) => errors.push(String(e)));
+page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+page.on('request', (r) => { if (!r.url().startsWith(base) && !/^(blob|data):/.test(r.url())) outside.push(r.url()); });
+const shot = async (n) => {
+  const wide = await page.evaluate(() => [...document.querySelectorAll('main:not([hidden])')].some((m) => m.scrollWidth > m.clientWidth));
+  assert(!wide, `${n} scrolls sideways`);
+  if (shots) await page.screenshot({ path: path.join(shots, `${n}.png`) });
+};
+const main = page.locator('main:not([hidden])');
+const nav = (n) => page.locator('nav').getByText(n, { exact: true }).click();
+const step = async (n, f) => { try { await f(); console.log('ok  ', n); } catch (e) { console.log('FAIL', n, String(e).slice(0, 700)); if (shots) await page.screenshot({ path: path.join(shots, 'fail.png') }); process.exit(1); } };
+
+await page.goto(base);
+await step('first run asks for allergies, no recipes yet', async () => {
+  await page.getByText('What do you need to avoid?').waitFor();
+  assert.equal(await page.locator('nav').count(), 0);
+  await shot('1-first-run');
+  for (const a of ['Milk', 'Egg', 'Sesame']) await page.getByRole('checkbox', { name: new RegExp(`^${a}`) }).check();
+  await page.getByRole('button', { name: /Hide these and show/ }).click();
+  await page.getByRole('heading', { name: 'Recipes' }).waitFor();
+});
+await step('fast taps are all saved', async () => {
+  await nav('Allergies');
+  await page.getByRole('heading', { name: 'Allergies' }).waitFor();
+  await page.evaluate(() => { for (const l of document.querySelectorAll('main:not([hidden]) label')) if (/^(Fish|Peanut|Soy|Tree nuts)/.test(l.innerText)) l.click(); });
+  await page.waitForTimeout(300); await page.reload();
+  for (const a of ['Milk', 'Fish', 'Peanut', 'Soy', 'Tree nuts']) assert(await page.getByRole('checkbox', { name: new RegExp(`^${a}`) }).isChecked(), a);
+  for (const a of ['Fish', 'Peanut', 'Soy', 'Tree nuts']) await page.getByRole('checkbox', { name: new RegExp(`^${a}`) }).uncheck();
+  await nav('Browse');
+});
+await step('hidden recipes stay out of search', async () => {
+  await page.fill('#search', 'arroz chaufa');
+  await main.getByText('Every match is hidden').waitFor();
+  await page.fill('#search', '');
+  await shot('2-browse');
+});
+await step('filters', async () => {
+  await page.getByRole('button', { name: /Filters/ }).click();
+  await page.selectOption('#time', '30');
+  await page.fill('#ingredient', 'garlic');
+  await page.waitForTimeout(200);
+  assert(await main.locator('li').count() > 0);
+  await shot('3-filters');
+  await page.getByRole('button', { name: 'Clear filters' }).click();
+  await page.getByRole('button', { name: /Filters/ }).click();
+});
+await step('detail opened directly shows status and trigger text', async () => {
+  await page.goto(`${base}#/recipe/arroz-chaufa`);
+  await main.getByText('CONTAINS', { exact: true }).first().waitFor();
+  await main.getByText('Your filter hides this recipe').waitFor();
+  assert.match(await main.locator('mark').allInnerTexts().then((x) => x.join('|')), /sesame oil/i);
+  await main.getByText('cannot detect cross-contamination').first().waitFor();
+  await shot('4-detail');
+});
+await step('favorite of a hidden recipe is counted, not listed', async () => {
+  await page.getByRole('button', { name: 'Add to favorites' }).click();
+  await nav('Favorites');
+  await main.getByText('1 favorite is hidden').waitFor();
+  assert.equal(await main.locator('li').count(), 0);
+});
+await step('opt-in toggles mark recipes', async () => {
+  await nav('Allergies');
+  await page.getByRole('checkbox', { name: /Show CONTAINS/ }).check();
+  await main.getByText('Lists now include recipes').waitFor();
+  await shot('5-allergies');
+  await nav('Favorites');
+  await main.locator('li').getByText('CONTAINS').waitFor();
+  await shot('6-favorites');
+  await nav('Allergies');
+  await page.getByRole('checkbox', { name: /Show CONTAINS/ }).uncheck();
+});
+await step('custom term with synonym hides recipes', async () => {
+  await nav('Browse'); await page.fill('#search', 'chicken wings'); await main.locator('li').getByText('Chicken Wings').waitFor(); await page.fill('#search', '');
+  await nav('Allergies');
+  await page.fill('#term', 'chicken'); await page.fill('#synonyms', 'hen, poultry');
+  await page.getByRole('button', { name: 'Add term' }).click();
+  await main.getByText('also hen, poultry').waitFor();
+  await nav('Browse');
+  await page.fill('#search', 'chicken wings');
+  await main.getByText('Every match is hidden').waitFor();
+  await page.fill('#search', '');
+  await nav('Allergies'); await page.getByRole('button', { name: 'Remove chicken' }).click(); await main.getByText('also hen, poultry').waitFor({ state: 'detached' });
+});
+await step('own recipe goes through the same scan', async () => {
+  await nav('Add');
+  await page.fill('#title', 'Test rice'); await page.fill('#ingredients', '200 g rice\n1 tbsp olive oil'); await page.fill('#serves', '2');
+  await page.fill('#directions', 'Boil the rice.\nFinish with butter.');
+  await main.getByText('CONTAINS', { exact: true }).waitFor();
+  await shot('7-add');
+  await page.getByRole('button', { name: 'Save recipe' }).click();
+  await main.getByText('Your filter hides this recipe').waitFor();
+  await nav('Browse'); await page.fill('#search', 'test rice');
+  await main.getByText('Every match is hidden').waitFor();
+  await page.fill('#search', '');
+});
+await step('nutrition: fill in amounts', async () => {
+  await page.goto(`${base}#/nutrition/roesti`);
+  await main.getByText('Not enough data yet').waitFor();
+  await page.fill('#servings', '4');
+  for (let i = 0; i < 20; i++) { const b = main.getByRole('button', { name: 'Leave out' }).first(); if (!(await b.count())) break; await b.click(); }
+  await page.getByRole('button', { name: 'Add something the list leaves out' }).click();
+  await main.getByLabel('Find the food in USDA data').fill('butter salted');
+  await main.locator('ul ul button, .bg-panel ul button').first().click();
+  await main.getByLabel('Total grams').fill('50');
+  await page.getByRole('button', { name: 'Use 50 g' }).click();
+  const done = main.getByRole('checkbox', { name: /everything else/ });
+  if (await done.count()) await done.check();
+  await main.getByText('per serving').waitFor();
+  await shot('8-nutrition');
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await page.goto(`${base}#/recipe/roesti`);
+  await main.getByText(/ncludes amounts you entered/).waitFor();
+});
+let backup;
+await step('limits have no default, then filter', async () => {
+  await nav('Settings');
+  assert.equal(await page.inputValue('#carbs'), ''); assert.equal(await page.inputValue('#protein'), '');
+  await page.fill('#carbs', '60');
+  await shot('9-settings');
+  await nav('Browse');
+  await page.getByRole('button', { name: /Filters/ }).click();
+  await page.getByRole('checkbox', { name: /At most 60 g carbs/ }).check();
+  await main.getByText('Within your 60 g carb limit').first().waitFor();
+});
+await step('export, bad import, wipe, import', async () => {
+  await nav('Settings');
+  const [d] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Export backup' }).click()]);
+  backup = fs.readFileSync(await d.path(), 'utf8');
+  const b = JSON.parse(backup);
+  assert.deepEqual([b.recipes.length, b.favorites.length, b.nutrition.length, b.settings.allergens.length], [1, 1, 1, 3]);
+  const up = (text) => page.setInputFiles('#import', { name: 'b.json', mimeType: 'application/json', buffer: Buffer.from(text) });
+  await up(JSON.stringify({ ...b, settings: { ...b.settings, allergens: ['milk', 'bogus'] } }));
+  await main.getByText('Nothing was imported').waitFor();
+  await page.evaluate(() => new Promise((r) => { const q = indexedDB.open('plain-recipes'); q.onsuccess = () => { const t = q.result.transaction([...q.result.objectStoreNames], 'readwrite'); for (const n of q.result.objectStoreNames) t.objectStore(n).clear(); t.oncomplete = () => { q.result.close(); r(); }; }; }));
+  await page.reload();
+  await page.getByRole('button', { name: 'I have nothing to avoid' }).click();
+  await nav('Settings'); await up(backup);
+  await page.getByRole('button', { name: 'Replace my data' }).click();
+  await main.getByText('Backup imported').waitFor();
+  await nav('Allergies');
+  assert(await page.getByRole('checkbox', { name: /^Milk/ }).isChecked());
+});
+await step('selection survives a restart', async () => {
+  await page.goto('about:blank'); await page.goto(base);
+  await page.fill('#search', 'arroz chaufa');
+  await main.getByText('Every match is hidden').waitFor();
+});
+await step('dark theme', async () => { await page.emulateMedia({ colorScheme: 'dark' }); await page.goto(`${base}#/recipe/arroz-chaufa`); await main.getByText('Swaps', { exact: true }).waitFor(); assert(await main.locator('mark').first().evaluate((m) => getComputedStyle(m).color === getComputedStyle(m.parentElement).color)); await shot('10-dark'); });
+await step('no outside requests, no errors', async () => { assert.deepEqual(outside, []); assert.deepEqual(errors, []); });
+await browser.close(); server.close();

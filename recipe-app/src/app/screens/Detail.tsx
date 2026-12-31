@@ -1,0 +1,106 @@
+import type { ReactNode } from 'react';
+import type { Trigger } from '../../core/allergens.ts';
+import { adviseSwaps } from '../../core/substitutions.ts';
+import { allowed, totalMinutes } from '../../core/filter.ts';
+import type { Field } from '../../core/types.ts';
+import { ALLERGEN_LABEL, cap, LABEL_WARNING, STATUS_HELP, STATUS_STYLE, time } from '../labels.ts';
+import { toggleFavorite, useStore } from '../store.tsx';
+import { Photo } from '../ui.tsx';
+
+const FIELD: Record<Field, string> = { title: 'title', description: 'description', ingredients: 'ingredients', directions: 'directions', notes: 'notes' };
+
+function Marked({ text, line }: { text: string; line: string }): ReactNode {
+  const i = line.toLowerCase().indexOf(text.toLowerCase());
+  if (i < 0) return line;
+  // Long steps are cut to the part around the match.
+  const from = i > 90 ? line.lastIndexOf(' ', i - 60) + 1 : 0, end = i + text.length, to = line.length > end + 120 ? line.indexOf(' ', end + 90) : line.length;
+  return <>{from > 0 && '… '}{line.slice(from, i)}<mark className="bg-transparent font-bold text-inherit underline decoration-2">{line.slice(i, end)}</mark>{line.slice(end, to < 0 ? line.length : to)}{to >= 0 && to < line.length && ' …'}</>;
+}
+
+export function Detail({ id }: { id: string }) {
+  const { byId, settings: s, favorites, entries } = useStore();
+  const j = byId.get(id);
+  if (!j) return <p>This recipe no longer exists. <a className="text-beet underline" href="#/">Back to recipes</a></p>;
+  const { recipe: r, status, triggers } = j;
+  const filtering = s.allergens.length + s.custom.length > 0;
+  const names = (t: Trigger) => t.allergens.filter((a) => s.allergens.includes(a)).map((a) => ALLERGEN_LABEL[a]).join(', ');
+  const seen = new Set<string>();
+  const found = triggers.filter((t) => { const k = `${t.status}|${t.text.toLowerCase()}|${t.field}|${t.via ?? ''}|${t.line}`; if (seen.has(k)) return false; seen.add(k); return true; });
+  const groups = (['CONTAINS', 'CHECK LABEL', 'UNVERIFIED'] as const).map((st) => [st, found.filter((t) => t.status === st)] as const).filter(([, l]) => l.length);
+  const info = found.filter((t) => t.status === 'INFO');
+  const swaps = status === 'CONTAINS' ? adviseSwaps(r, triggers, s) : [];
+  const n = r.nutrition?.perServing, mine = r.id.startsWith('u-'), t = totalMinutes(r);
+
+  return (
+    <article>
+      <button className="btn mb-3" onClick={() => history.back()}>Back</button>
+      <h1 className="h1">{r.title}</h1>
+      <p className="mt-1 text-dim">{[t !== null && time(t), r.servings ? `serves ${r.servings.min === r.servings.max ? r.servings.min : `${r.servings.min} to ${r.servings.max}`}` : r.servingsRaw ? `makes ${r.servingsRaw}` : null, ...r.cuisines.map(cap)].filter(Boolean).join(' · ')}</p>
+
+      {filtering && (
+        <section className={`mt-4 rounded-lg p-4 ${STATUS_STYLE[status]}`} aria-label="Allergy check">
+          <p className="text-xl font-bold">{status}</p>
+          <p>{STATUS_HELP[status]}</p>
+          {!allowed(j, s) && <p className="mt-2 font-semibold">Your filter hides this recipe in lists.</p>}
+          {groups.map(([st, l]) => (
+            <div key={st} className="mt-3">
+              <p className="font-semibold">{st}</p>
+              <ul className="mt-1 space-y-2">
+                {l.map((x, i) => (
+                  <li key={i} className="border-l-2 border-current pl-3">
+                    <p><strong>{names(x) || (x.status === 'UNVERIFIED' ? 'Unknown' : 'Your term')}</strong> in the {FIELD[x.field]}{x.via && ` of the linked recipe ${x.via}`}: {x.why}</p>
+                    <p><Marked text={x.text} line={x.line} /></p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          {info.length > 0 && <div className="mt-3"><p className="font-semibold">Present, but cooked according to the directions</p><ul className="mt-1 space-y-2">{info.map((x, i) => <li key={i} className="border-l-2 border-current pl-3"><p><strong>{names(x)}</strong>{x.via && ` in the linked recipe ${x.via}`}: {x.why}</p><p>{x.line}</p></li>)}</ul></div>}
+          <p className="mt-3 font-medium">{LABEL_WARNING}</p>
+        </section>
+      )}
+
+      {swaps.length > 0 && (
+        <section>
+          <h2 className="h2">Swaps</h2>
+          <p className="text-dim">Each swap was checked against everything you selected.{triggers.some((x) => x.status === 'CHECK LABEL' || x.status === 'UNVERIFIED') && ' Swaps do not resolve the CHECK LABEL and UNVERIFIED items above.'}</p>
+          <ul className="divide-y divide-line">
+            {swaps.map((a, i) => (
+              <li key={i} className="py-3">
+                <p className="font-semibold">{cap(a.trigger.text.toLowerCase())}: {ALLERGEN_LABEL[a.allergen]}, {a.role}{a.trigger.via && ` (in ${a.trigger.via})`}</p>
+                {a.message ? <p>{a.message}</p> : a.swaps.map((x) => <p key={x.use}><strong>{cap(x.use)}.</strong> {x.how}</p>)}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <Photo id={r.id} className="mt-4 max-h-72 w-full rounded-lg" />
+      <div className="mt-4 flex flex-wrap gap-2">
+        <button className="btn btn-main" aria-pressed={favorites.has(r.id)} onClick={() => void toggleFavorite(r.id)}>{favorites.has(r.id) ? 'Remove from favorites' : 'Add to favorites'}</button>
+        {mine && <a className="btn" href={`#/edit/${r.id}`}>Edit recipe</a>}
+      </div>
+      {r.description && <p className="mt-4 whitespace-pre-line">{r.description}</p>}
+
+      <h2 className="h2">Ingredients</h2>
+      {r.ingredients.map((g, i) => <div key={i}>{g.name && <h3 className="mt-3 font-semibold">{g.name}</h3>}<ul className="list-disc pl-5">{g.items.map((x, k) => <li key={k} className="py-1">{x}</li>)}</ul></div>)}
+      {r.links.length > 0 && <p className="mt-2">Uses: {r.links.map((l, i) => <span key={l}>{i > 0 && ', '}{byId.has(l) ? <a className="text-beet underline" href={`#/recipe/${l}`}>{byId.get(l)!.recipe.title}</a> : l}</span>)}</p>}
+
+      <h2 className="h2">Directions</h2>
+      <ol className="space-y-3">{r.directions.map((x, i) => <li key={i} className={/^.{1,60}:$/.test(x) ? 'pt-2 font-semibold' : ''}>{x}</li>)}</ol>
+      {r.notes.length > 0 && <><h2 className="h2">Notes</h2>{r.notes.map((x, i) => <p key={i} className="mt-2">{x}</p>)}</>}
+
+      <h2 className="h2">Nutrition per serving</h2>
+      {n ? (
+        <>
+          <dl className="grid grid-cols-4 gap-2 rounded-lg bg-panel p-3 text-center">{([['Carbs', `${n.carbs} g`], ['Fiber', `${n.fiber} g`], ['Protein', `${n.protein} g`], ['Calories', n.kcal]] as const).map(([k, v]) => <div key={k}><dt className="text-sm text-dim">{k}</dt><dd className="text-xl font-bold">{v}</dd></div>)}</dl>
+          <p className="mt-2">Estimate, {r.nutrition!.confidence} confidence. {r.nutrition!.reasons.length > 0 && <span className="text-dim">{r.nutrition!.reasons.map(cap).join('. ')}.</span>}</p>
+        </>
+      ) : <p><strong>Not enough data.</strong> <span className="text-dim">{r.nutrition?.reasons.slice(0, 4).map(cap).join('. ')}{(r.nutrition?.reasons.length ?? 0) > 4 && `. And ${r.nutrition!.reasons.length - 4} more`}.</span></p>}
+      <a className="btn mt-3" href={`#/nutrition/${r.id}`}>{entries.has(r.id) ? 'Edit your amounts' : n ? 'Correct the amounts' : 'Fill in the amounts'}</a>
+
+      <h2 className="h2">Source</h2>
+      {mine ? <p>Added by you.</p> : <p className="break-words text-sm text-dim">By {r.source.author}. From {r.source.repo}. License: {r.source.license}. {r.source.url}</p>}
+    </article>
+  );
+}

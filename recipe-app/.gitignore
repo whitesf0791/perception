@@ -5,3 +5,6 @@ android/app/build/
 *.jks
 *.keystore
 keystore.properties
+public/pix/
+test-results/
+*.apk
