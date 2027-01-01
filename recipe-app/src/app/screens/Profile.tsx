@@ -97,7 +97,7 @@ export const About = () => (
     <BackButton />
     <h1 className="h1">About</h1>
     <p className="mt-2">{LABEL_WARNING}</p>
-    <p className="mt-2">Recipes: Public Domain Recipes and Based Cooking, both released under the Unlicense. Each recipe names its author and source. Text marked as added by this app is not from the authors.</p>
+    <p className="mt-2">Recipes: Public Domain Recipes and Based Cooking, both released under the Unlicense. The app also has recipes written by AI for it, marked on their pages and not kitchen-tested. Each recipe names its author and source. Text marked as added by this app is not from the authors.</p>
     <p className="mt-2">Some photos come from Wikimedia Commons and show a similar dish. The recipe page names the photographer and license.</p>
     <p className="mt-2">Nutrient data: U.S. Department of Agriculture, Agricultural Research Service. FoodData Central, SR Legacy and Foundation Foods. fdc.nal.usda.gov. Public domain (CC0).</p>
     <p className="mt-2 text-dim">Version {pkg.version}. No account, no tracking, no network connection.</p>

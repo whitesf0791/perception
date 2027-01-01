@@ -72,6 +72,22 @@ risotto rice; arborio rice; arborio; carnaroli; vialone nano; bomba rice | Rice,
 brown rice | Rice, brown, long-grain, raw
 pasta; spaghetti; penne; penne rigate; fusilli; macaroni; elbow macaroni; elbow pasta; linguine; fettuccine; lasagna; vermicelli; rigatoni; ziti; mostaccioli | Pasta, dry, enriched | lasagna=20
 egg noodle | Noodles, egg, dry, enriched
+cooked udon noodle; cooked udon | ~Noodles, japanese, somen, cooked
+sake | Alcoholic beverage, rice (sake)
+dashi | ~Fish broth
+miso; white miso; miso paste | Miso
+napa cabbage | Cabbage, chinese (pe-tsai), raw
+shiitake; shiitake mushroom | Mushrooms, shiitake, raw
+poblano; poblano pepper | Peppers, poblano, seeded, raw
+tomatillo | Tomatillos, raw | each=34 medium=34
+green olive | Olives, pickled, canned or bottled, green
+queso fresco | Cheese, fresh, queso fresco
+corn kernel | Corn, sweet, yellow, raw
+lettuce | ~Lettuce, green leaf, raw
+beef sirloin; sirloin | ~Beef, top sirloin, steak, separable lean and fat, trimmed to 1/8" fat, all grades, raw
+pork tenderloin | Pork, fresh, loin, tenderloin, separable lean and fat, raw
+ground chicken | Chicken, ground, raw
+lean ground beef | ~Beef, ground, 90% lean meat / 10% fat, raw
 rice noodle | Rice noodles, dry
 flour tortilla | ~Tortillas, ready-to-bake or -fry, flour, refrigerated | each=45
 corn tortilla | ~Tortillas, ready-to-bake or -fry, corn | each=26
@@ -221,4 +237,4 @@ clove; cinnamon; cinnamon stick; cinamon; cinnamom; cinammon; nutmeg; ground nut
 garlic powder; onion powder; ginger powder; basil; oregano; origan; thyme; rosemary; sage; parsley; parsely; cilantro; dill; dill weed; mint; marjoram; majoran; chive; tarragon; savoury; savory; lovage; herb; italian herb; mixed herb; herbes de provence; herbs de provence; epazote; bay leaf; bayleaf; bayleave; loorber; kaffir lime leaf; lemongrass; pandan; galangal; ribwort; provence;
 baking powder; baking soda; yeast; dry yeast; instant yeast; active dry yeast; fresh yeast; baker's yeast; cream of tartar; xanthan gum; alum; vanilla; vanilla extract; vanilla essence; vanilla bean; essence; extract; lemon peel; orange peel; zest; lemon zest; peel; liquid smoke; bitters;
 vinegar; white vinegar; red wine vinegar; white wine vinegar; apple cider vinegar; cider vinegar; rice vinegar; malt vinegar; wine vinegar; hot sauce; tabasco; tabasco sauce; tea bag; teabag; black tea; stevia; erythritol; monk fruit;
-bouillon cube; bouillon; stock cube; bullion; better than bullion; baking paper; parchment paper; aluminum foil; tin foil; foil; thermometer; nori; seed; juice; brine; loaf; grease; green; meat; bone; creamy`;
+bouillon cube; bouillon; stock cube; bullion; better than bullion; baking paper; parchment paper; aluminum foil; tin foil; foil; thermometer; nori; seed; juice; brine; loaf; grease; green; meat; bone; creamy; chipotle in adobo; shirataki; shirataki noodle; guajillo; guajillo chile; chile de arbol; chiles de arbol; thai chile; capers; caper; holy basil; thai basil`;

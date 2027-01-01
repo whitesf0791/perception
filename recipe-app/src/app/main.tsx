@@ -5,7 +5,7 @@ import { createRoot } from 'react-dom/client';
 import { Allergies } from './screens/Allergies.tsx';
 import { Browse, Favorites } from './screens/Browse.tsx';
 import { Detail } from './screens/Detail.tsx';
-import { Edit } from './screens/Edit.tsx';
+import { Edit, Paste } from './screens/Edit.tsx';
 import { NutritionEdit } from './screens/NutritionEdit.tsx';
 import { PickMeal, Plan } from './screens/Plan.tsx';
 import { About, BackupScreen, Limits, Profile } from './screens/Profile.tsx';
@@ -23,9 +23,9 @@ function Shell() {
   if (!settings.onboarded) return <div className="h-full pt-[var(--safe-area-inset-top,env(safe-area-inset-top))]"><main className="mx-auto h-full max-w-2xl overflow-y-auto px-4 pt-4 pb-8"><Allergies first /></main></div>;
   const screen =
     page === 'recipe' ? <Detail key={id} id={id} /> : page === 'edit' ? <Edit key={id} id={id} /> : page === 'nutrition' ? <NutritionEdit key={id} id={id} />
-      : page === 'favorites' ? <Favorites /> : page === 'allergies' ? <Allergies /> : page === 'add' ? <Edit key="new" /> : page === 'profile' ? <Profile /> : page === 'limits' ? <Limits /> : page === 'backup' ? <BackupScreen /> : page === 'about' ? <About />
+      : page === 'favorites' ? <Favorites /> : page === 'allergies' ? <Allergies /> : page === 'add' ? <Edit key="new" /> : page === 'paste' ? <Paste /> : page === 'profile' ? <Profile /> : page === 'limits' ? <Limits /> : page === 'backup' ? <BackupScreen /> : page === 'about' ? <About />
         : page === 'plan' ? <Plan week={id} /> : page === 'pick' ? <PickMeal date={id} /> : page === 'shopping' ? <Shopping week={id} /> : null;
-  const tab = page === 'shopping' || page === 'pick' ? 'plan' : page === 'add' ? '' : ['allergies', 'limits', 'backup', 'about'].includes(page) ? 'profile' : page;
+  const tab = page === 'shopping' || page === 'pick' ? 'plan' : page === 'add' || page === 'paste' ? '' : ['allergies', 'limits', 'backup', 'about'].includes(page) ? 'profile' : page;
   return (
     // The top inset sits outside the scrolling area, so pages never slide under the clock.
     <div className="flex h-full flex-col pt-[var(--safe-area-inset-top,env(safe-area-inset-top))]">

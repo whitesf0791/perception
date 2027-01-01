@@ -3,7 +3,7 @@ import type { Trigger } from '../../core/allergens.ts';
 import { DIETS, judgeDiet, type Fit } from '../../core/diets.ts';
 import { adviseSwaps } from '../../core/substitutions.ts';
 import { allowed, cuisinesOf, totalTime, type Judged } from '../../core/filter.ts';
-import type { Field } from '../../core/types.ts';
+import { ORIGINAL, type Field } from '../../core/types.ts';
 import { ALLERGEN_LABEL, cap, DIET_LABEL, LABEL_WARNING, STATUS_HELP, STATUS_STYLE, time } from '../labels.ts';
 import { toggleFavorite, useStore } from '../store.tsx';
 import { Photo, PhotoCredit } from '../ui.tsx';
@@ -66,7 +66,7 @@ export function Detail({ id }: { id: string }) {
   const groups = (['CONTAINS', 'CHECK LABEL', 'UNVERIFIED'] as const).map((st) => [st, found.filter((t) => t.status === st)] as const).filter(([, l]) => l.length);
   const info = found.filter((t) => t.status === 'INFO');
   const swaps = status === 'CONTAINS' ? adviseSwaps(r, triggers, s) : [];
-  const n = r.nutrition?.perServing, mine = r.id.startsWith('u-'), t = totalTime(r), a = r.added;
+  const n = r.nutrition?.perServing, mine = r.id.startsWith('u-'), t = totalTime(r), a = r.added, original = r.source.repo === ORIGINAL.repo;
 
   return (
     <article>
@@ -74,6 +74,8 @@ export function Detail({ id }: { id: string }) {
       <h1 className="h1">{r.title}</h1>
       <p className="mt-1 text-dim">{[t && `${t.estimated ? 'about ' : ''}${time(t.minutes)}`, r.servings ? `serves ${r.servings.min === r.servings.max ? r.servings.min : `${r.servings.min} to ${r.servings.max}`}` : a?.servings ? `about ${a.servings} ${a.servings === 1 ? 'serving' : 'servings'}` : r.servingsRaw ? `makes ${r.servingsRaw}` : null, ...cuisinesOf(r).map(cap)].filter(Boolean).join(' · ')}</p>
       {(t?.estimated || a?.servings) && <p className="text-sm text-dim">{t?.estimated && a?.servings ? 'Time and servings are' : t?.estimated ? 'Time is' : 'Servings are'} estimated by this app. The author gives none.</p>}
+
+      {original && <p className="mt-3 rounded-lg bg-panel p-3"><strong>Written by AI for this app. Nobody has cooked it from this text yet.</strong> Taste as you go and check meat with a thermometer.</p>}
 
       {filtering && (
         <section className={`mt-4 rounded-lg p-4 ${STATUS_STYLE[status]}`} aria-label="Allergy check">
@@ -148,7 +150,7 @@ export function Detail({ id }: { id: string }) {
       <Styles j={j} />
 
       <h2 className="h2">Source</h2>
-      {mine ? <p>Added by you.</p> : <p className="break-words text-sm text-dim">By {r.source.author}. From {r.source.repo}. License: {r.source.license}. {r.source.url}</p>}
+      {mine ? <p className="break-words">Added by you.{r.source.url && ` From: ${r.source.url}`}</p> : original ? <p className="text-sm text-dim">Written by AI for this app, based on a traditional dish. License: {r.source.license}.</p> : <p className="break-words text-sm text-dim">By {r.source.author}. From {r.source.repo}. License: {r.source.license}. {r.source.url}</p>}
     </article>
   );
 }

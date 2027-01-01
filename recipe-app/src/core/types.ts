@@ -84,3 +84,6 @@ export interface Recipe {
   nutrition?: NutritionResult;
   added?: Added;
 }
+
+/** Source of the recipes in data/originals.md. */
+export const ORIGINAL = { repo: 'Plain Recipes', license: 'CC0 1.0 (public domain)', author: 'AI, for this app' } as const;

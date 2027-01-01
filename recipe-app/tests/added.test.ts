@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Added, Allergen, Recipe } from '../src/core/types.ts';
-import { ALLERGENS } from '../src/core/types.ts';
+import { ALLERGENS, ORIGINAL } from '../src/core/types.ts';
 import { attach, emptyAdded, loadAdditions, parseAdditions } from '../pipeline/additions.ts';
 import { evaluate, scanWithLinks } from '../src/core/allergens.ts';
 import { totalTime } from '../src/core/filter.ts';
@@ -10,7 +10,8 @@ import foodsJson from '../data/foods.json';
 import photosJson from '../data/photos.json';
 import { judge, make } from './helpers.ts';
 
-const recipes = recipesJson as unknown as Recipe[];
+/** Recipes from the two collections. The app's own have nothing to add to. */
+const recipes = (recipesJson as unknown as Recipe[]).filter((r) => r.source.repo !== ORIGINAL.repo);
 const add = (p: Partial<Added>): Added => ({ ...emptyAdded(), ...p });
 const RANK = { 'NO MATCH FOUND': 0, UNVERIFIED: 1, 'CHECK LABEL': 2, CONTAINS: 3 };
 

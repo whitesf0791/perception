@@ -1,24 +1,55 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { parsePaste } from '../../core/paste.ts';
 import { judgeAll } from '../../core/filter.ts';
 import type { Kind, Recipe } from '../../core/types.ts';
 import { db } from '../db.ts';
 import { ALLERGEN_LABEL, cap, STATUS_HELP, STATUS_STYLE } from '../labels.ts';
 import { dropEntry } from '../plan.ts';
 import { useStore } from '../store.tsx';
-import { go } from '../ui.tsx';
+import { BackButton, go } from '../ui.tsx';
 
 const lines = (s: string) => s.split('\n').map((x) => x.replace(/^\s*(?:[-*•]|\d+[.)])\s+/, '').trim()).filter(Boolean);
 const int = (s: string) => { const n = parseInt(s, 10); return n > 0 ? n : null; };
 const KINDS: Kind[] = ['meal', 'breakfast', 'side', 'snack', 'dessert', 'drink', 'condiment', 'component'];
 const KIND_LABEL: Partial<Record<Kind, string>> = { meal: 'Main dish', condiment: 'Sauce or condiment', component: 'Bread, dough or basics' };
 
+/** Text handed from the paste screen to the form. Cleared once used. */
+let handed: string | null = null;
+
+export function Paste() {
+  const [text, setText] = useState('');
+  const p = useMemo(() => (text.trim() ? parsePaste(text) : null), [text]);
+  const [failed, setFailed] = useState(false);
+  const fromClipboard = async () => { try { const t = await navigator.clipboard.readText(); setFailed(!t); if (t) setText(t); } catch { setFailed(true); } };
+  const n = (k: number, one: string) => `${k} ${one}${k === 1 ? '' : 's'}`;
+  return (
+    <>
+      <BackButton />
+      <h1 className="h1">Paste a recipe</h1>
+      <p className="mt-2">Copy the text from a website, message or note and paste it here. The app sorts it into ingredients and steps, and you correct it before saving.</p>
+      <p className="mt-2 text-dim">Recipes you paste stay on this phone.</p>
+      <button className="btn mt-4" onClick={() => void fromClipboard()}>Paste from clipboard</button>
+      {failed && <p role="alert" className="mt-2 text-warn">The app could not read the clipboard. Hold your finger in the box below and choose Paste.</p>}
+      <label className="mt-4 block">Recipe text<textarea id="paste" className="field" rows={12} value={text} onChange={(e) => setText(e.target.value)} placeholder={'Lemon chicken\nServes 4\n\nIngredients\n600 g chicken thighs\n\nDirections\n1. Heat the oven.'} /></label>
+      {p && <p role="status" className={`mt-3 rounded-lg p-3 ${p.ingredients.length && p.directions.length ? 'bg-panel' : 'bg-warnbg text-warn'}`}>Found {n(p.ingredients.length, 'ingredient')} and {n(p.directions.length, 'step')}.{!(p.ingredients.length && p.directions.length) && ' Add the missing part in the next screen.'}</p>}
+      {p && p.skipped.length > 0 && <details className="mt-3"><summary className="min-h-11 py-2">Left out: {n(p.skipped.length, 'line')}</summary><ul className="text-sm text-dim">{p.skipped.map((l, i) => <li key={i} className="break-words">{l}</li>)}</ul></details>}
+      <button className="btn btn-main mt-4" disabled={!p} onClick={() => { handed = text; go('add'); }}>Check and edit</button>
+    </>
+  );
+}
+
+const fromPaste = (t: string) => { const p = parsePaste(t); return { title: p.title, description: p.description, prep: p.prep?.toString() ?? '', cook: p.cook?.toString() ?? '', servings: p.servings?.toString() ?? '', ingredients: p.ingredients.join('\n'), directions: p.directions.join('\n'), notes: p.notes.join('\n'), url: p.url }; };
+
 export function Edit({ id }: { id?: string }) {
   const { byId, settings } = useStore();
   const old = id ? byId.get(id)?.recipe : undefined;
+  const [pasted] = useState(() => (id ? null : handed));
+  useEffect(() => { handed = null; }, []);
   const [f, setF] = useState(() => ({
     title: old?.title ?? '', description: old?.description ?? '', kind: old?.kind ?? ('meal' as Kind), cuisine: old?.cuisines.join(', ') ?? '',
     prep: old?.prepMinutes?.toString() ?? '', cook: old?.cookMinutes?.toString() ?? '', servings: old?.servings?.min.toString() ?? '',
-    ingredients: old?.ingredients.flatMap((g) => [...(g.name ? [`${g.name}:`] : []), ...g.items]).join('\n') ?? '', directions: old?.directions.join('\n') ?? '', notes: old?.notes.join('\n') ?? '',
+    ingredients: old?.ingredients.flatMap((g) => [...(g.name ? [`${g.name}:`] : []), ...g.items]).join('\n') ?? '', directions: old?.directions.join('\n') ?? '', notes: old?.notes.join('\n') ?? '', url: old?.source.url ?? '',
+    ...(pasted ? fromPaste(pasted) : null),
   }));
   const [asking, setAsking] = useState(false);
   const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF({ ...f, [k]: e.target.value });
@@ -32,7 +63,7 @@ export function Edit({ id }: { id?: string }) {
       id: old?.id ?? 'u-draft', title: f.title.trim(), description: f.description.trim(), tags: cuisines, kind: f.kind, cuisines, meals: f.kind === 'breakfast' ? ['breakfast'] : [],
       prepMinutes: int(f.prep), cookMinutes: int(f.cook), servings: n ? { min: n, max: n } : null, servingsRaw: n ? String(n) : null,
       ingredients: groups.filter((g) => g.items.length || g.name), directions: lines(f.directions), notes: lines(f.notes), links: [], image: null,
-      source: { repo: 'user', url: '', license: 'Private', author: 'You', commit: '' },
+      source: { repo: 'user', url: f.url.trim(), license: 'Private', author: 'You', commit: '' },
     };
   }, [f, old]);
   const verdict = useMemo(() => judgeAll([draft], settings)[0]!, [draft, settings]);
@@ -51,7 +82,9 @@ export function Edit({ id }: { id?: string }) {
 
   return (
     <>
-      <h1 className="h1">{old ? 'Edit recipe' : 'Add a recipe'}</h1>
+      <h1 className="h1">{old ? 'Edit recipe' : pasted ? 'Check the recipe' : 'Add a recipe'}</h1>
+      {!old && !pasted && <a className="btn mt-3" href="#/paste">Paste a recipe instead</a>}
+      {pasted && <p className="mt-2 rounded-lg bg-warnbg p-3 text-warn">Compare this with the original before you save. The allergy check only sees what is here, so a missing ingredient is a missed warning.</p>}
       <div className="mt-4 grid gap-4">
         <label>Title<input id="title" className="field" value={f.title} onChange={set('title')} /></label>
         <div className="grid grid-cols-2 gap-3">
@@ -67,6 +100,7 @@ export function Edit({ id }: { id?: string }) {
         <label>Directions, one step per line<textarea id="directions" className="field" rows={8} value={f.directions} onChange={set('directions')} /></label>
         <label>Notes<textarea id="notes" className="field" rows={3} value={f.notes} onChange={set('notes')} /></label>
         <label>Description<textarea id="description" className="field" rows={2} value={f.description} onChange={set('description')} /></label>
+        <label>Where it is from<input id="url" className="field" value={f.url} onChange={set('url')} placeholder="Website, book or person" /></label>
       </div>
       {filtering && draft.ingredients.length > 0 && (
         <section className={`mt-4 rounded-lg p-4 ${STATUS_STYLE[verdict.status]}`} aria-label="Allergy check" role="status">

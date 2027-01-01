@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Recipe } from '../src/core/types.ts';
+import { ORIGINAL } from '../src/core/types.ts';
 import { CACHE, REPOS, ROOT } from './sources.ts';
 import { parseRecipe, setKindOverrides } from './parse.ts';
 import { similarPairs, type Pair } from './dedupe.ts';
@@ -46,6 +47,17 @@ for (const src of REPOS) {
       if (p.warnings.length) warnings.set(id, p.warnings);
     } catch (e) { failed.push({ file: `${src.repo}/content/${f}`, error: (e as Error).message }); }
   }
+}
+
+// Recipes written for this app. Kept in the same format as the sources.
+for (const part of fs.readFileSync(path.join(ROOT, 'data/originals.md'), 'utf8').split(/^=== /m).slice(1)) {
+  const id = part.slice(0, part.indexOf('\n')).trim();
+  if (recipes.has(id) || bodies.has(id)) throw new Error(`originals.md: ${id} already exists`);
+  const p = parseRecipe(id, part.slice(part.indexOf('\n') + 1), { repo: ORIGINAL.repo, url: '', license: ORIGINAL.license, commit: '' }, new Map());
+  if (p.warnings.length) throw new Error(`originals.md: ${id}: ${p.warnings.join(', ')}`);
+  p.recipe.source.author = ORIGINAL.author;
+  recipes.set(id, p.recipe);
+  files++;
 }
 
 const pairs = similarPairs([...recipes.values()], 0.45);

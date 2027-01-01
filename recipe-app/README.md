@@ -28,6 +28,8 @@ cd android && PLAIN_RECIPES_KEYSTORE=/path/to/keystore.properties ./gradlew asse
 - `src/core/allergens.ts`: scans title, description, ingredients, directions, notes and linked recipes.
 - `src/core/raw.ts`: decides whether onion and garlic are clearly cooked.
 - `data/additions/*.txt`: what this app adds to recipes (amounts, steps, tips, corrections). `pipeline/additions.ts` explains the format. Scanned like the recipe; can only make a result stricter.
+- `data/originals.md`: 30 Mexican, Thai and Japanese recipes written by AI for this app. Not kitchen-tested; the app says so on each page.
+- `src/core/paste.ts`: sorts pasted recipe text into the form. Everything it leaves out is listed on the screen.
 - `data/photos.json`: photos from Wikimedia Commons with author, license, page and checksum, for recipes without their own.
 - `src/core/filter.ts`: the single gate used by every list, the planner and the shopping list.
 - `src/core/diets.ts`: dietary styles (vegan, low carb and so on), judged from ingredients. They only narrow a list; they never loosen the allergy filter.
@@ -35,4 +37,4 @@ cd android && PLAIN_RECIPES_KEYSTORE=/path/to/keystore.properties ./gradlew asse
 - `src/core/shopping.ts`: builds the shopping list and adds up amounts only when units clearly match.
 - `data/REPORT.md` and `data/MANUAL-REVIEW.md`: pipeline report and manual review results.
 
-Recipes come from public-domain-recipes and based.cooking (Unlicense). Nutrient data: USDA FoodData Central (CC0).
+Recipes come from public-domain-recipes and based.cooking (Unlicense), plus the app's own (CC0). Nutrient data: USDA FoodData Central (CC0).

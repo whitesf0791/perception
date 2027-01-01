@@ -115,6 +115,26 @@ await step('own recipe goes through the same scan', async () => {
   await main.getByText('Every match is hidden').waitFor();
   await page.fill('#search', '');
 });
+await step('a pasted recipe is sorted, checked and saved', async () => {
+  await nav('Browse'); await page.getByRole('link', { name: 'Add recipe' }).click();
+  await page.getByRole('link', { name: 'Paste a recipe instead' }).click();
+  await page.fill('#paste', 'Pasted Lemon Chicken\nhttps://example.com/lemon\nPrep Time: 10 mins\nCook Time: 25 mins\nServes 4\n\nIngredients\n\n• 600 g chicken thighs\n• 2 tbsp butter\n\nInstructions\n1. Melt the butter.\n2. Fry the chicken for 20 minutes.\n\nNotes\nGood with rice.');
+  await main.getByText('Found 2 ingredients and 2 steps.').waitFor();
+  await shot('7-paste');
+  await page.getByRole('button', { name: 'Check and edit' }).click();
+  await main.getByText('Compare this with the original').waitFor();
+  const got = await page.evaluate(() => ['title', 'prep', 'cook', 'serves', 'ingredients', 'directions', 'notes', 'url'].map((i) => document.getElementById(i).value).join('|'));
+  if (got !== 'Pasted Lemon Chicken|10|25|4|600 g chicken thighs\n2 tbsp butter|Melt the butter.\nFry the chicken for 20 minutes.|Good with rice.|https://example.com/lemon') throw new Error(got);
+  await main.getByText('CONTAINS', { exact: true }).waitFor();
+  await shot('7-paste-check');
+  await page.getByRole('button', { name: 'Save recipe' }).click();
+  await main.getByText('From: https://example.com/lemon').waitFor();
+});
+await step('recipes written for the app say so', async () => {
+  await page.goto(`${base}#/recipe/gyudon`);
+  await main.getByText('Written by AI for this app. Nobody has cooked it').waitFor();
+  await shot('7-original');
+});
 await step('nutrition: fill in amounts', async () => {
   await page.goto(`${base}#/nutrition/roesti`);
   await main.getByText('Not enough data yet').waitFor();
@@ -180,7 +200,7 @@ await step('a new allergy removes a planned recipe from plan and list', async ()
   assert.equal(await main.getByText(/duck|coconut milk/i).count(), 0);
   await profile('Allergies'); await page.getByRole('button', { name: 'Remove duck' }).click();
 });
-let backup;
+let backup, unlimited;
 await step('limits have no default, then filter', async () => {
   await profile('Nutrition limits');
   assert.equal(await page.inputValue('#carbs'), ''); assert.equal(await page.inputValue('#protein'), '');
@@ -188,6 +208,7 @@ await step('limits have no default, then filter', async () => {
   await shot('9-settings');
   await nav('Browse');
   await page.getByRole('button', { name: /Filters/ }).click();
+  unlimited = parseInt(await main.getByRole('status').first().innerText());
   await page.getByRole('checkbox', { name: /At most 60 g carbs/ }).check();
   await main.getByText('Within your 60 g carb limit').first().waitFor();
 });
@@ -195,8 +216,9 @@ await step('cuisine buttons and the exact list share one choice', async () => {
   const count = async () => +(await main.getByRole('status').first().innerText()).match(/^\d+/)[0];
   const until = async (ok) => { for (let i = 0; i < 40; i++) { const n = await count(); if (ok(n)) return n; await page.waitForTimeout(100); } throw new Error(`count stayed at ${await count()}`); };
   const chip = (n) => main.getByRole('button', { name: n, exact: true });
+  const limited = await until((n) => n < unlimited);
   await page.getByRole('checkbox', { name: /At most 60 g carbs/ }).uncheck();
-  const before = await until((n) => n > 10);
+  const before = await until((n) => n > limited);
   await chip('All Asian').click(); const it = await until((n) => n > 0 && n < before);
   await chip('Latin American').click(); const both = await until((n) => n > it);
   await main.getByRole('button', { name: /^Show \d+ desserts/ }).click(); await until((n) => n > both);
@@ -252,7 +274,7 @@ await step('export, bad import, wipe, import', async () => {
   const [d] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Export backup' }).click()]);
   backup = fs.readFileSync(await d.path(), 'utf8');
   const b = JSON.parse(backup);
-  assert.deepEqual([b.recipes.length, b.favorites.length, b.nutrition.length, b.settings.allergens.length, b.plan.length, b.extras.length, b.version], [1, 1, 1, 3, 2, 2, 2]);
+  assert.deepEqual([b.recipes.length, b.favorites.length, b.nutrition.length, b.settings.allergens.length, b.plan.length, b.extras.length, b.version], [2, 1, 1, 3, 2, 2, 2]);
   assert(b.got.length >= 1);
   const up = (text) => page.setInputFiles('#import', { name: 'b.json', mimeType: 'application/json', buffer: Buffer.from(text) });
   await up(JSON.stringify({ ...b, settings: { ...b.settings, allergens: ['milk', 'bogus'] } }));
