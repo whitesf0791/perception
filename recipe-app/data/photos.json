@@ -188,6 +188,15 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "sha256": "ac16293eb90f2ada8973a5108315a1ae39f6f2ddcf21b082aeea035c08788d7c"
  },
+ "beef-picadillo": {
+  "title": "File:Mexican picadillo.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Mexican_picadillo.jpg/960px-Mexican_picadillo.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mexican_picadillo.jpg",
+  "author": "Gravin mant",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "05b106a65f922120903685abf3170cb0e3569d244a36705dc9563fcd175b0b2f"
+ },
  "beef-stew": {
   "title": "File:Irish Stew (10320713316).jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Irish_Stew_%2810320713316%29.jpg/960px-Irish_Stew_%2810320713316%29.jpg",
@@ -196,6 +205,15 @@
   "license": "CC BY 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "sha256": "13645c2b55d36f63a67c64d1c7a4ee26284a072e710a32532d988acde15325a6"
+ },
+ "beef-sukiyaki": {
+  "title": "File:Bowl of sukiyaki closeup.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Bowl_of_sukiyaki_closeup.jpg/960px-Bowl_of_sukiyaki_closeup.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bowl_of_sukiyaki_closeup.jpg",
+  "author": "Masayoshi Sekimura from Tokyo, Japan",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "sha256": "0352532646d22ec865839117dd7145be8b11cb2d076487d071357e3f76c52dfc"
  },
  "beef-tips": {
   "title": "File:Beef stew at restaurant Frans & Sandra.jpg",
@@ -341,6 +359,15 @@
   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "sha256": "3f8137eb8fd83dc477f59149a8a0b0a244487d26d0d6d694f84828cf8c48d44e"
  },
+ "camarones-a-la-diabla": {
+  "title": "File:La Playa - November 2022 - Sarah Stierch 05.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/La_Playa_-_November_2022_-_Sarah_Stierch_05.jpg/960px-La_Playa_-_November_2022_-_Sarah_Stierch_05.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:La_Playa_-_November_2022_-_Sarah_Stierch_05.jpg",
+  "author": "Missvain",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "sha256": "b5271ca7dc95b6669ebb9b1749a4a4a737a7d7565d36546b261e755e0d5f067f"
+ },
  "cannellini-bean-salad": {
   "title": "File:White bean mediterranean salad.jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/White_bean_mediterranean_salad.jpg/960px-White_bean_mediterranean_salad.jpg",
@@ -431,6 +458,15 @@
   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "sha256": "a50eb17d770230f40bfa398dcf51fb8d14a841186e652a82165c51e1fd480a8c"
  },
+ "chicken-mushroom-udon": {
+  "title": "File:Kashiwa Udon Kyushu.JPG",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Kashiwa_Udon_Kyushu.JPG/960px-Kashiwa_Udon_Kyushu.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Kashiwa_Udon_Kyushu.JPG",
+  "author": "NY066",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "sha256": "aea197c69eb2fad31a6cbb8f904b14eaae1e9b28b09fa4481f82f4eafccd73d4"
+ },
  "chicken-paprikash": {
   "title": "File:Paprikahuhn.jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Paprikahuhn.jpg/960px-Paprikahuhn.jpg",
@@ -503,6 +539,15 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "sha256": "17c6508d022df97db304332875e000a17c562507a031d9b7acc5c033276f1541"
  },
+ "chicken-teriyaki": {
+  "title": "File:Chicken teriyaki.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Chicken_teriyaki.jpg/960px-Chicken_teriyaki.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Chicken_teriyaki.jpg",
+  "author": "Flickr.com user \"Blue Lotus\"",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "sha256": "2d30b83854c3a1bebedcef68d3694949d53eb2a22dbf1bc6aa8ae1341b29c76d"
+ },
  "chicken-tikka-masala": {
   "title": "File:Chicken tikka masala from Italy.JPG",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Chicken_tikka_masala_from_Italy.JPG/960px-Chicken_tikka_masala_from_Italy.JPG",
@@ -511,6 +556,15 @@
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "sha256": "b95785ffbca50d25d2af6e3a12032b2b2dd324769e151e0eee93e1cc81763ca4"
+ },
+ "chicken-tinga": {
+  "title": "File:Tinga.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Tinga.jpg/960px-Tinga.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tinga.jpg",
+  "author": "El Mono Español",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "f63fc89b519aa3d578f7e83f19993f832356decd645d937dbd3d00954de483b8"
  },
  "chicken-tomato-spinach-curry": {
   "title": "File:SAAG LAMB - Mini Madras 2026-05-14.jpg",
@@ -529,6 +583,15 @@
   "license": "CC BY-SA 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "sha256": "3bd2364cc0d95cfd2244208dee0fedb7c704c8a4e34c4c05613b83ffa8cd80ee"
+ },
+ "chicken-yakitori": {
+  "title": "File:Typical yakitori 001.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Typical_yakitori_001.jpg/960px-Typical_yakitori_001.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Typical_yakitori_001.jpg",
+  "author": "Ocdp",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "sha256": "3edf07beee45f07dbc2562871002eca106675600e809192235875497c420584b"
  },
  "chili-con-carne": {
   "title": "File:2009-365-247 Fine Dining Question (3888364585).jpg",
@@ -971,6 +1034,15 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "sha256": "2274cfa65021764410f1afe0b1e81578fd73fa01ffaf23730a46cbf54ecb35ac"
  },
+ "gai-yang": {
+  "title": "File:Kai yang 1.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Kai_yang_1.jpg/960px-Kai_yang_1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Kai_yang_1.jpg",
+  "author": "lazy fri13th",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "sha256": "32176827d8763a97fd2400ec880907ab011be5860d7f7819d62b3e61a28ed4bb"
+ },
  "galinha-caipira": {
   "title": "File:Chicken stew, Kolkata street food.jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Chicken_stew%2C_Kolkata_street_food.jpg/960px-Chicken_stew%2C_Kolkata_street_food.jpg",
@@ -1124,6 +1196,15 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "7752aabf5ea92edf78e6ede408a45a5ba0351db99a75b8435589fd159a9adecf"
  },
+ "gyudon": {
+  "title": "File:Gyuu-don 011.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Gyuu-don_011.jpg/960px-Gyuu-don_011.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Gyuu-don_011.jpg",
+  "author": "Ocdp",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "sha256": "17c0b1709012d70377ced68e4660998bc14cf367dec9cfac3dbfafc673ca5125"
+ },
  "hakka-style-meatballs": {
   "title": "File:Sweet and sour meatball1.jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Sweet_and_sour_meatball1.jpg/960px-Sweet_and_sour_meatball1.jpg",
@@ -1214,6 +1295,15 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "6f6cc2a9a32b4d3d7880f8b10bb7924ca61d1ae9efb1a1e2a6629e9cfb0806fa"
  },
+ "huevos-rancheros": {
+  "title": "File:Huevos rancheros.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Huevos_rancheros.jpg/960px-Huevos_rancheros.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Huevos_rancheros.jpg",
+  "author": "1000b",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "0c6998fa407a543e8f77f04ecb79e1411d5b4f472b9c935a3f46d7f8b99748b6"
+ },
  "indian-tea": {
   "title": "File:阿里巴巴印度餐廳 - panoramio (36).jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/%E9%98%BF%E9%87%8C%E5%B7%B4%E5%B7%B4%E5%8D%B0%E5%BA%A6%E9%A4%90%E5%BB%B3_-_panoramio_%2836%29.jpg/960px-%E9%98%BF%E9%87%8C%E5%B7%B4%E5%B7%B4%E5%8D%B0%E5%BA%A6%E9%A4%90%E5%BB%B3_-_panoramio_%2836%29.jpg",
@@ -1286,6 +1376,24 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "733b8a8648cb1db3612d4dc861ed6257662ae88b8ff7a3ac92d8ddf2ed49df99"
  },
+ "khao-pad-gai": {
+  "title": "File:Khao Phat Mu.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Khao_Phat_Mu.jpg/960px-Khao_Phat_Mu.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Khao_Phat_Mu.jpg",
+  "author": "User:Mattes",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "sha256": "0697f98661df9274f629102196b03594fbba61eee300247e74ae3c9a7118313e"
+ },
+ "khao-tom-moo": {
+  "title": "File:Khao tom pla.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Khao_tom_pla.jpg/960px-Khao_tom_pla.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Khao_tom_pla.jpg",
+  "author": "Takeaway",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "sha256": "2f47b81c8e97d63ed007bf66a3c98dc7a443cf7c52ef94a2e47e67bcf54292bf"
+ },
  "kombucha": {
   "title": "File:Kombucha scobies.jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Kombucha_scobies.jpg/960px-Kombucha_scobies.jpg",
@@ -1303,6 +1411,15 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "d1f0e03238062edf8798edb39490df7cd827353569794c61f4958d53e5110232"
+ },
+ "larb-gai": {
+  "title": "File:Day 224- Chicken Larb (7947748382).jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Day_224-_Chicken_Larb_%287947748382%29.jpg/960px-Day_224-_Chicken_Larb_%287947748382%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Day_224-_Chicken_Larb_(7947748382).jpg",
+  "author": "Sodanie Chea from Norwalk, Ca, United States",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "sha256": "a7cd75a756c171e655bbc8b962fff4d071c2a557c9e40400210a41d86143a5ab"
  },
  "lebanese-lentil-soup": {
   "title": "File:Aux Quatre Épices (Pamplemousses) - soupe de lentilles.jpg",
@@ -1457,6 +1574,15 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "f847602e865daa3bcd681d890ee018bf7fb89dbe0c5a45e0c051153b307e7e04"
  },
+ "miso-glazed-salmon": {
+  "title": "File:Salmon Teriyaki.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Salmon_Teriyaki.jpg/960px-Salmon_Teriyaki.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Salmon_Teriyaki.jpg",
+  "author": "Calvin Marquess",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "sha256": "73d8dd3b5f4c5f03d29cd1b6451e5618151859ed3fa2fbb0756051f3a60df82c"
+ },
  "miso-soup": {
   "title": "File:Pholiota microspora miso soup 001.jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Pholiota_microspora_miso_soup_001.jpg/960px-Pholiota_microspora_miso_soup_001.jpg",
@@ -1510,6 +1636,15 @@
   "license": "CC BY 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "sha256": "dda8d50567393d5be331bc87b50446a16c066dc4f962a40895007dba42530182"
+ },
+ "nikujaga": {
+  "title": "File:Nikujaga 肉じゃが.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Nikujaga_%E8%82%89%E3%81%98%E3%82%83%E3%81%8C.jpg/960px-Nikujaga_%E8%82%89%E3%81%98%E3%82%83%E3%81%8C.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Nikujaga_%E8%82%89%E3%81%98%E3%82%83%E3%81%8C.jpg",
+  "author": "ノボホショコロトソ",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "sha256": "435884b08fb4fd9a19a2fb2083925ae1ea5006e460f4545d11dc395dd4844651"
  },
  "no-knead-pizza-dough": {
   "title": "File:Dough Rising (33376211891).jpg",
@@ -1646,6 +1781,33 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "sha256": "1607efc489c1f368a95f997bd729048a753cc16b9a27427205e0d02cacc9dbfd"
  },
+ "oyakodon": {
+  "title": "File:Oyakodon 001.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Oyakodon_001.jpg/960px-Oyakodon_001.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Oyakodon_001.jpg",
+  "author": "Ocdp",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "sha256": "ce415d38dcf5dc0c08affec117585cf9db6687defa803304e7280601807b60cf"
+ },
+ "pad-kra-pao": {
+  "title": "File:Gai Krapow.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Gai_Krapow.jpg/960px-Gai_Krapow.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Gai_Krapow.jpg",
+  "author": "Thank You (23 Millions+) views",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "sha256": "06c4ff334cfd31634a4ab4de25aa53dc8e7c7a313d8fb1af78fdf1d9cfabc730"
+ },
+ "pad-see-ew": {
+  "title": "File:Josh's first dish- Pad See Ew.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Josh%27s_first_dish-_Pad_See_Ew.jpg/960px-Josh%27s_first_dish-_Pad_See_Ew.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Josh%27s_first_dish-_Pad_See_Ew.jpg",
+  "author": "Josh Evnin",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "50dfe4888e7734057e8761dfe1474860488ea6a42433db626bcc4ca371fd03e1"
+ },
  "panang-style-beef-curry": {
   "title": "File:Panangbeefcurry.jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Panangbeefcurry.jpg/960px-Panangbeefcurry.jpg",
@@ -1735,6 +1897,15 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "1179ee49f7b418c84b3aa297c886477cca4b8fb10f0a65500e0176c1791eecc6"
+ },
+ "pescado-a-la-veracruzana": {
+  "title": "File:HuachinangoVeracruzana.JPG",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/HuachinangoVeracruzana.JPG/960px-HuachinangoVeracruzana.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:HuachinangoVeracruzana.JPG",
+  "author": "Thelmadatter",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "sha256": "ff2d93f6d4274e43440bdd62188aa1d5d46a70e71fd6212d0db9b44866348568"
  },
  "pesto-chicken-quinoa-bowls": {
   "title": "File:Quinoa sundried tomato and arugula salad.jpg",
@@ -2186,6 +2357,15 @@
   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "sha256": "b5d514932e39683d313ffbb72c24916b54c8cd58d9058bcf492b0148a81389da"
  },
+ "sopa-de-albondigas": {
+  "title": "File:SopaAlbondigasPot.JPG",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/SopaAlbondigasPot.JPG/960px-SopaAlbondigasPot.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:SopaAlbondigasPot.JPG",
+  "author": "Thelmadatter",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "sha256": "0e0e62d98b5de5d515a600b46e38dacb43f4a626790be8d5dec3461c2e632f45"
+ },
  "sourdough-starter": {
   "title": "File:Active sourdough starter (49883187806).jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Active_sourdough_starter_%2849883187806%29.jpg/960px-Active_sourdough_starter_%2849883187806%29.jpg",
@@ -2366,6 +2546,24 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "75b2f9bcc5271f16a5b992d56b4af97e24ce2a6ebec920864104c08ff33e37e4"
  },
+ "tamagoyaki": {
+  "title": "File:Dashimaki tamago by june29.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Dashimaki_tamago_by_june29.jpg/960px-Dashimaki_tamago_by_june29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Dashimaki_tamago_by_june29.jpg",
+  "author": "june29",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "sha256": "69583b6ef6185cf03a0fc3c394f7582cb6588d6a7677929fb1a07021e8527396"
+ },
+ "thai-green-chicken-curry": {
+  "title": "File:Green Curry, Siam House, Paris 002.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Green_Curry%2C_Siam_House%2C_Paris_002.jpg/960px-Green_Curry%2C_Siam_House%2C_Paris_002.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Green_Curry,_Siam_House,_Paris_002.jpg",
+  "author": "Guilhem Vellut from Paris, France",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "sha256": "562bc8318105278d77ee900fc5784e56b41ad77d62b3103608d4771ac60cf1e1"
+ },
  "tiroler-groestl": {
   "title": "File:Kartoffel-Gröstl mit Rehbratenfleisch.jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Kartoffel-Gr%C3%B6stl_mit_Rehbratenfleisch.jpg/960px-Kartoffel-Gr%C3%B6stl_mit_Rehbratenfleisch.jpg",
@@ -2392,6 +2590,15 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "b7b33fe5cc2dba3dbcf8a9bdb201fe4e7f940ae8b35d552efe492e50decb84e8"
+ },
+ "tom-kha-gai": {
+  "title": "File:Flickr preppybyday 4711943668--Tom kha gai.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Flickr_preppybyday_4711943668--Tom_kha_gai.jpg/960px-Flickr_preppybyday_4711943668--Tom_kha_gai.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flickr_preppybyday_4711943668--Tom_kha_gai.jpg",
+  "author": "Evan Joshua Swigart (TheCulinaryGeek) from Chicago, Illinois, USA; hometown of Ames, Iowa, USA",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "sha256": "4566b77d7cd4536b2ef1f6250901aad5bae7efdd77e702b49e900df5d32b670b"
  },
  "tomato-and-grilled-paprika-soup": {
   "title": "File:Cream of Tomato Soup with Brie Toast.jpg",

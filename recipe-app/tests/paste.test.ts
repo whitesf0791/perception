@@ -68,6 +68,11 @@ I added walnuts!`);
     expect([p.description, ...p.notes].join(' ')).toMatch(/walnuts.*peanut|peanut.*walnuts/);
     expect(p.prep).toBe(10);
   });
+  it('keeps a long first paragraph whole', () => {
+    const p = parsePaste(`${'Mix flour and eggs, then bake. '.repeat(8)}Top with walnuts.`);
+    expect(p.title).toBe('');
+    expect(JSON.stringify(p)).toContain('walnuts');
+  });
   it('handles nothing useful without failing', () => {
     expect(parsePaste('   \n')).toMatchObject({ title: '', ingredients: [], directions: [] });
     expect(parsePaste('hello').title).toBe('hello');

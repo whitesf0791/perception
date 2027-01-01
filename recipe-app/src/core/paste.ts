@@ -96,9 +96,10 @@ export function parsePaste(raw: string): Pasted {
     if (part === 'top') top.push(line.replace(/^#+\s*/, '')); else out[part].push(body);
   }
 
-  const first = top.findIndex(Boolean);
-  if (first >= 0) out.title = top[first]!.replace(/^[*_]+|[*_]+$/g, '').replace(/\s+(?:recipe)$/i, '').slice(0, 120);
-  const rest = first < 0 ? [] : top.slice(first + 1);
+  // A first line too long for a title is a paragraph. It stays whole with the other text.
+  const first = top.findIndex((l) => l && l.length <= 120);
+  if (first >= 0) out.title = top[first]!.replace(/^[*_]+|[*_]+$/g, '').replace(/\s+(?:recipe)$/i, '');
+  const rest = top.filter((_, i) => i !== first);
   if (seen && out.ingredients.length) out.description = rest.filter(Boolean).join('\n');
   else {
     // No headings: amounts are ingredients, sentences are steps, the rest is kept as notes.

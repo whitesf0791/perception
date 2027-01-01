@@ -19,17 +19,13 @@ let handed: string | null = null;
 export function Paste() {
   const [text, setText] = useState('');
   const p = useMemo(() => (text.trim() ? parsePaste(text) : null), [text]);
-  const [failed, setFailed] = useState(false);
-  const fromClipboard = async () => { try { const t = await navigator.clipboard.readText(); setFailed(!t); if (t) setText(t); } catch { setFailed(true); } };
   const n = (k: number, one: string) => `${k} ${one}${k === 1 ? '' : 's'}`;
   return (
     <>
       <BackButton />
       <h1 className="h1">Paste a recipe</h1>
-      <p className="mt-2">Copy the text from a website, message or note and paste it here. The app sorts it into ingredients and steps, and you correct it before saving.</p>
+      <p className="mt-2">Copy the text from a website, message or note and paste it below: hold your finger in the box and choose Paste. The app sorts it into ingredients and steps, and you correct it before saving.</p>
       <p className="mt-2 text-dim">Recipes you paste stay on this phone.</p>
-      <button className="btn mt-4" onClick={() => void fromClipboard()}>Paste from clipboard</button>
-      {failed && <p role="alert" className="mt-2 text-warn">The app could not read the clipboard. Hold your finger in the box below and choose Paste.</p>}
       <label className="mt-4 block">Recipe text<textarea id="paste" className="field" rows={12} value={text} onChange={(e) => setText(e.target.value)} placeholder={'Lemon chicken\nServes 4\n\nIngredients\n600 g chicken thighs\n\nDirections\n1. Heat the oven.'} /></label>
       {p && <p role="status" className={`mt-3 rounded-lg p-3 ${p.ingredients.length && p.directions.length ? 'bg-panel' : 'bg-warnbg text-warn'}`}>Found {n(p.ingredients.length, 'ingredient')} and {n(p.directions.length, 'step')}.{!(p.ingredients.length && p.directions.length) && ' Add the missing part in the next screen.'}</p>}
       {p && p.skipped.length > 0 && <details className="mt-3"><summary className="min-h-11 py-2">Left out: {n(p.skipped.length, 'line')}</summary><ul className="text-sm text-dim">{p.skipped.map((l, i) => <li key={i} className="break-words">{l}</li>)}</ul></details>}
