@@ -34,6 +34,11 @@ export function Tick({ on, set, onFail }: { on: boolean; set: (v: boolean) => un
   return <input type="checkbox" checked={shown} onChange={(e) => void change(e.target.checked)} className="mt-0.5 size-6 shrink-0 accent-beet" />;
 }
 
+export function Limit({ id, label, value, save }: { id: string; label: string; value: number | null; save: (v: number | null) => void }) {
+  const [t, setT] = useState(value?.toString() ?? '');
+  return <label>{label}<input id={id} className="field" inputMode="numeric" value={t} placeholder="Not set" onChange={(e) => { const v = e.target.value.replace(/\D/g, '').slice(0, 4); setT(v); save(v ? +v : null); }} /></label>;
+}
+
 export function Toggle({ on, set, label, hint }: { on: boolean; set: (v: boolean) => void | Promise<void>; label: string; hint?: string }) {
   const [failed, setFailed] = useState(false);
   return (
@@ -60,7 +65,7 @@ function Row({ j, onPick }: { j: Judged; onPick?: (id: string) => void }) {
       <a href={`#/recipe/${r.id}`} onClick={onPick && ((e) => { e.preventDefault(); onPick(r.id); })} className="flex gap-3 border-b border-line py-3">
         <div className="min-w-0 flex-1">
           <h3 className="text-lg font-semibold leading-snug">{r.title}</h3>
-          <p className="text-dim">{[t && `${t.estimated ? 'about ' : ''}${time(t.minutes)}`, n ? `about ${n.carbs} g carbs, ${n.protein} g protein` : null].filter(Boolean).join(' · ') || r.tags.slice(0, 3).join(', ')}</p>
+          <p className="text-dim">{[t && `${t.estimated ? 'about ' : ''}${time(t.minutes)}`, n ? `about ${n.carbs} g carbs, ${n.protein} g protein${s.maxKcal !== null ? `, ${n.kcal} calories` : ''}` : null].filter(Boolean).join(' · ') || r.tags.slice(0, 3).join(', ')}</p>
           {(carbsOk || proteinOk) && <p className="text-sm font-medium text-beet">{[carbsOk && `Within your ${s.maxCarbs} g carb limit`, proteinOk && `Meets your ${s.minProtein} g protein goal`].filter(Boolean).join('. ')} (estimate, {r.nutrition!.confidence} confidence)</p>}
           {j.status !== 'NO MATCH FOUND' && <p className="mt-1"><Status j={j} /></p>}
         </div>

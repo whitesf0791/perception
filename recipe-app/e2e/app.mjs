@@ -190,6 +190,36 @@ await step('limits have no default, then filter', async () => {
   await page.getByRole('checkbox', { name: /At most 60 g carbs/ }).check();
   await main.getByText('Within your 60 g carb limit').first().waitFor();
 });
+await step('dietary styles narrow the list and never show a hidden recipe', async () => {
+  await page.getByRole('checkbox', { name: /At most 60 g carbs/ }).uncheck();
+  await page.getByRole('button', { name: /Filters/ }).click();
+  const count = async () => +(await main.getByRole('status').first().innerText()).match(/^\d+/)[0];
+  const chip = (n) => main.getByRole('button', { name: n, exact: true });
+  const before = await count();
+  await chip('Vegetarian').click();
+  await page.waitForFunction((b) => +document.querySelector('main:not([hidden]) [role=status]').textContent.match(/^\d+/)[0] < b, before);
+  assert(await count() > 0);
+  await shot('11-styles');
+  await chip('Vegetarian').click(); await chip('Low carb').click();
+  await main.getByRole('checkbox', { name: /that need checking/ }).waitFor();
+  const veg = await count();
+  await main.getByRole('checkbox', { name: /that need checking/ }).check();
+  await page.waitForFunction((b) => +document.querySelector('main:not([hidden]) [role=status]').textContent.match(/^\d+/)[0] > b, veg);
+  await chip('Clear styles').click();
+  await chip('Low calorie').click();
+  await main.getByText('Enter your own number.').waitFor();
+  await main.getByText('Enter a number above to see recipes.').waitFor();
+  await page.fill('#diet-kcal', '700');
+  await main.locator('h3').first().waitFor();
+  for (const t of await main.locator('li a p').allInnerTexts()) { const m = t.match(/, (\d+) calories/); if (m) assert(+m[1] <= 700); }
+  await shot('12-low-calorie');
+  await main.locator('li a').first().click();
+  await main.getByRole('heading', { name: 'Dietary styles' }).scrollIntoViewIfNeeded();
+  await shot('13-detail-styles');
+  await page.goBack();
+  assert.equal(await chip('Low calorie').getAttribute('aria-pressed'), 'true');
+  await chip('Clear styles').click();
+});
 await step('export, bad import, wipe, import', async () => {
   await nav('Settings');
   const [d] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Export backup' }).click()]);
@@ -203,7 +233,10 @@ await step('export, bad import, wipe, import', async () => {
   await page.evaluate(() => new Promise((r) => { const q = indexedDB.open('plain-recipes'); q.onsuccess = () => { const t = q.result.transaction([...q.result.objectStoreNames], 'readwrite'); for (const n of q.result.objectStoreNames) t.objectStore(n).clear(); t.oncomplete = () => { q.result.close(); r(); }; }; }));
   await page.reload();
   await page.getByRole('button', { name: 'I have nothing to avoid' }).click();
-  await nav('Settings'); await up(backup);
+  await nav('Settings');
+  // Files from before version 1.4 have no calorie limit.
+  const { maxKcal: _, ...older } = b.settings;
+  await up(JSON.stringify({ ...b, settings: older }));
   await page.getByRole('button', { name: 'Replace my data' }).click();
   await main.getByText('Backup imported').waitFor();
   await nav('Plan'); await main.getByText('Beef Goulash').waitFor();

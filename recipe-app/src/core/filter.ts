@@ -1,6 +1,7 @@
 /** The single gate every list goes through: browse, search, favorites, planner and shopping list. */
 import type { Kind, Recipe, Status } from './types.ts';
 import { evaluate, scanWithLinks, type Selection, type Trigger } from './allergens.ts';
+import { judgeDiet, type Diet, type Fit } from './diets.ts';
 import { swappable } from './substitutions.ts';
 
 export interface Settings extends Selection {
@@ -11,18 +12,25 @@ export interface Settings extends Selection {
   /** Per meal, grams. Null means not set: there is no default target. */
   maxCarbs: number | null;
   minProtein: number | null;
+  maxKcal: number | null;
 }
 export const DEFAULT_SETTINGS: Settings = {
-  allergens: [], custom: [], showContains: false, showCheckLabel: false, showUnverified: false, showSwaps: false, maxCarbs: null, minProtein: null,
+  allergens: [], custom: [], showContains: false, showCheckLabel: false, showUnverified: false, showSwaps: false, maxCarbs: null, minProtein: null, maxKcal: null,
 };
 
 export interface Query {
   text: string; cuisine: string | null; meal: string | null; ingredient: string; maxMinutes: number | null;
-  carbs: boolean; protein: boolean; allKinds: boolean;
+  carbs: boolean; allKinds: boolean;
+  /** All chosen styles must fit. */
+  diets: Diet[];
+  /** Also list recipes where a chosen style needs a check. */
+  dietCheck: boolean;
 }
-export const EMPTY_QUERY: Query = { text: '', cuisine: null, meal: null, ingredient: '', maxMinutes: null, carbs: false, protein: false, allKinds: false };
+export const EMPTY_QUERY: Query = { text: '', cuisine: null, meal: null, ingredient: '', maxMinutes: null, carbs: false, allKinds: false, diets: [], dietCheck: false };
 
-export interface Judged { recipe: Recipe; status: Status; triggers: Trigger[]; swap: boolean }
+export interface Judged { recipe: Recipe; status: Status; triggers: Trigger[]; swap: boolean;
+  /** Everything the scan found, whatever is selected. */
+  scan: Trigger[] }
 
 export const MAIN_KINDS: ReadonlySet<Kind> = new Set<Kind>(['meal', 'breakfast', 'side']);
 
@@ -42,7 +50,7 @@ export function judgeAll(recipes: Recipe[], sel: Selection, cache?: Map<string, 
       seen.add(id); chain.push(r); queue.push(...r.links);
     }
     const { status, triggers } = evaluate(all, sel, chain);
-    return { recipe, status, triggers, swap: status === 'CONTAINS' && swappable(recipe, triggers, sel) };
+    return { recipe, status, triggers, scan: all, swap: status === 'CONTAINS' && swappable(recipe, triggers, sel) };
   });
 }
 
@@ -83,6 +91,16 @@ export function matches(r: Recipe, q: Query, s: Settings): boolean {
   if (q.maxMinutes !== null) { const t = totalTime(r); if (!t || t.minutes > q.maxMinutes) return false; }
   const n = r.nutrition?.perServing;
   if (q.carbs && s.maxCarbs !== null && (!n || n.carbs > s.maxCarbs)) return false;
-  if (q.protein && s.minProtein !== null && (!n || n.protein < s.minProtein)) return false;
   return true;
+}
+
+/** The weakest answer over the chosen styles. A style never overrides the allergy gate: callers pass recipes that already went through `allowed`. */
+export function dietFit(j: Judged, diets: Diet[], s: Settings, byId: (id: string) => Recipe | undefined): Fit {
+  let out: Fit = 'FITS';
+  for (const d of diets) {
+    const { fit } = judgeDiet(d, j.recipe, j.scan, byId, s);
+    if (fit === 'NO') return 'NO';
+    if (fit === 'CHECK') out = 'CHECK';
+  }
+  return out;
 }

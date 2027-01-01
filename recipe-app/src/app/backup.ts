@@ -33,7 +33,9 @@ const numOrNull = (x: unknown) => x === null || (typeof x === 'number' && Number
 const settingsOk = (s: unknown) =>
   obj(s) && s.key === 'main' && strs(s.allergens) && s.allergens.every((a) => (ALLERGENS as readonly string[]).includes(a)) &&
   Array.isArray(s.custom) && s.custom.every((c: unknown) => obj(c) && typeof c.name === 'string' && strs(c.synonyms)) &&
-  ['showContains', 'showCheckLabel', 'showUnverified', 'showSwaps', 'onboarded'].every((k) => typeof s[k] === 'boolean') && numOrNull(s.maxCarbs) && numOrNull(s.minProtein);
+  ['showContains', 'showCheckLabel', 'showUnverified', 'showSwaps', 'onboarded'].every((k) => typeof s[k] === 'boolean') && numOrNull(s.maxCarbs) && numOrNull(s.minProtein) &&
+  // Files from before version 1.4 have no calorie limit.
+  (s.maxKcal === undefined || numOrNull(s.maxKcal));
 const recipeOk = (r: unknown) =>
   obj(r) && typeof r.id === 'string' && r.id.startsWith('u-') && typeof r.title === 'string' && typeof r.description === 'string' && typeof r.kind === 'string' &&
   strs(r.tags) && strs(r.cuisines) && strs(r.meals) && strs(r.directions) && strs(r.notes) && strs(r.links) && numOrNull(r.prepMinutes) && numOrNull(r.cookMinutes) &&

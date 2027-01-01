@@ -3,11 +3,7 @@ import pkg from '../../../package.json';
 import { exportBackup, parseBackup, restore, type Backup } from '../backup.ts';
 import { LABEL_WARNING } from '../labels.ts';
 import { saveSettings, useStore } from '../store.tsx';
-
-function Limit({ id, label, value, save }: { id: string; label: string; value: number | null; save: (v: number | null) => void }) {
-  const [t, setT] = useState(value?.toString() ?? '');
-  return <label>{label}<input id={id} className="field" inputMode="numeric" value={t} placeholder="Not set" onChange={(e) => { const v = e.target.value.replace(/\D/g, '').slice(0, 3); setT(v); save(v ? +v : null); }} /></label>;
-}
+import { Limit } from '../ui.tsx';
 
 export function SettingsScreen() {
   const { settings: s, all, favorites } = useStore();
@@ -23,10 +19,11 @@ export function SettingsScreen() {
     <>
       <h1 className="h1">Settings</h1>
       <h2 className="h2">Limits per meal</h2>
-      <p className="text-dim">Use the numbers from your doctor or dietitian. The app has no defaults. Both appear as filters once set.</p>
+      <p className="text-dim">Use the numbers from your doctor or dietitian. The app has no defaults. Calories and protein set the Low calorie and High protein filters. Carbs set the carb filter and sharpen Low carb.</p>
       <div className="mt-3 grid grid-cols-2 gap-3">
         <Limit id="carbs" label="Most carbs, g" value={s.maxCarbs} save={(v) => void saveSettings({ maxCarbs: v })} />
         <Limit id="protein" label="Least protein, g" value={s.minProtein} save={(v) => void saveSettings({ minProtein: v })} />
+        <Limit id="kcal" label="Most calories" value={s.maxKcal} save={(v) => void saveSettings({ maxKcal: v })} />
       </div>
       <p className="mt-2 text-dim">Nutrition values are estimates. Do not use them to dose insulin.</p>
 

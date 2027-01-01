@@ -69,6 +69,5 @@ describe('search', () => {
     const r = make({});
     expect(matches(r, { ...EMPTY_QUERY, maxMinutes: 30 }, s)).toBe(false);
     expect(matches(r, { ...EMPTY_QUERY, carbs: true }, { ...s, maxCarbs: 40 })).toBe(false);
-    expect(matches(r, { ...EMPTY_QUERY, protein: true }, { ...s, minProtein: 20 })).toBe(false);
   });
 });
