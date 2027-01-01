@@ -817,6 +817,81 @@
   }
  },
  {
+  "id": "arroz-con-pollo",
+  "title": "Arroz con Pollo",
+  "description": "Chicken thighs and yellow rice cooked together, so the rice takes up the chicken juices.",
+  "tags": [
+   "caribbean",
+   "budget",
+   "chicken",
+   "rice",
+   "dinner"
+  ],
+  "kind": "meal",
+  "cuisines": [
+   "caribbean"
+  ],
+  "meals": [
+   "dinner"
+  ],
+  "prepMinutes": 15,
+  "cookMinutes": 45,
+  "servings": {
+   "min": 5,
+   "max": 5
+  },
+  "servingsRaw": "5",
+  "ingredients": [
+   {
+    "name": null,
+    "items": [
+     "900 g (2 lb) chicken thighs, bone-in",
+     "2 tbsp vegetable oil",
+     "150 g (1 medium) onion, chopped",
+     "150 g (1 medium) red bell pepper, chopped",
+     "3 cloves garlic, chopped",
+     "1 tsp cumin",
+     "1 tsp oregano",
+     "1 tsp turmeric",
+     "2 tsp salt",
+     "1/2 tsp black pepper",
+     "300 g (1 1/2 cups) long-grain rice",
+     "200 g (7 oz) canned tomatoes, crushed",
+     "540 ml (2 1/4 cups) water",
+     "130 g (1 cup) frozen peas"
+    ]
+   }
+  ],
+  "directions": [
+   "Season the chicken with half of the salt and the pepper. Heat the oil in a wide, deep pan over medium-high heat and brown the chicken for 5 minutes on each side. Lift it out.",
+   "Fry the onion and bell pepper in the same pan for 6 minutes until soft.",
+   "Add the garlic, cumin, oregano and turmeric and fry for 1 minute until fragrant.",
+   "Stir in the rice for 1 minute. Add the tomatoes, water and the rest of the salt and bring to a boil.",
+   "Set the chicken on top. Cover and cook over low heat for 25 minutes, until the rice is tender and the chicken reaches 165°F (74°C) next to the bone.",
+   "Scatter the peas over the top, cover and rest off the heat for 5 minutes until the peas are hot."
+  ],
+  "notes": [
+   "Notes:",
+   "Do not stir while the rice cooks. It turns sticky."
+  ],
+  "links": [],
+  "image": null,
+  "source": {
+   "repo": "Plain Recipes",
+   "url": "",
+   "license": "CC0 1.0 (public domain)",
+   "commit": "",
+   "author": "AI, for this app"
+  },
+  "nutrition": {
+   "perServing": null,
+   "confidence": null,
+   "reasons": [
+    "chicken thigh: edible share unknown (bone-in or skin-on)"
+   ]
+  }
+ },
+ {
   "id": "asian-style-chicken-sticky-sauce",
   "title": "Asian Style Chicken with Sticky Sauce",
   "description": "Asian style crispy coated chicken with sweetish sauce recipe. Served with boiled rice.",
@@ -1475,6 +1550,78 @@
   }
  },
  {
+  "id": "baked-oatmeal",
+  "title": "Baked Oatmeal with Apple",
+  "description": "Oats baked with apple and cinnamon. Cut it into squares for a week of breakfasts.",
+  "tags": [
+   "american",
+   "budget",
+   "breakfast",
+   "oats"
+  ],
+  "kind": "breakfast",
+  "cuisines": [
+   "american"
+  ],
+  "meals": [
+   "breakfast"
+  ],
+  "prepMinutes": 10,
+  "cookMinutes": 40,
+  "servings": {
+   "min": 6,
+   "max": 6
+  },
+  "servingsRaw": "6",
+  "ingredients": [
+   {
+    "name": null,
+    "items": [
+     "250 g (2 3/4 cups) rolled oats",
+     "1 1/2 tsp baking powder",
+     "2 tsp cinnamon",
+     "1/2 tsp salt",
+     "2 eggs",
+     "600 ml (2 1/2 cups) milk",
+     "60 ml (1/4 cup) maple syrup",
+     "3 tbsp butter, melted",
+     "300 g (2 medium) apples, in small cubes"
+    ]
+   }
+  ],
+  "directions": [
+   "Heat the oven to 350°F (175°C). Grease a 23 cm (9 inch) square baking dish.",
+   "Mix the oats, baking powder, cinnamon and salt in a large bowl.",
+   "Whisk the eggs, milk, maple syrup and butter together and pour them over the oats.",
+   "Stir in the apples and spread everything in the dish.",
+   "Bake for 35 to 40 minutes, until the middle is set and the top is golden. Cool for 10 minutes before you cut it."
+  ],
+  "notes": [
+   "Notes:",
+   "Keeps 4 days in the fridge. Eat it cold or reheat it with a splash of milk.",
+   "Use frozen berries in place of the apple if they cost less."
+  ],
+  "links": [],
+  "image": null,
+  "source": {
+   "repo": "Plain Recipes",
+   "url": "",
+   "license": "CC0 1.0 (public domain)",
+   "commit": "",
+   "author": "AI, for this app"
+  },
+  "nutrition": {
+   "perServing": {
+    "kcal": 360,
+    "carbs": 49,
+    "fiber": 6,
+    "protein": 13
+   },
+   "confidence": "medium",
+   "reasons": []
+  }
+ },
+ {
   "id": "baked-pasta-with-broccoli",
   "title": "Baked pasta with broccoli, boiled eggs and scamorza cheese",
   "description": "",
@@ -1552,6 +1699,86 @@
    "reasons": [
     "no reliable nutrition match for \"scamorza\"",
     "no reliable nutrition match for \"bechamel\""
+   ]
+  }
+ },
+ {
+  "id": "baked-potatoes-with-chili-beans",
+  "title": "Baked Potatoes with Chili Beans",
+  "description": "Crisp-skinned baked potatoes with spiced beans and cheese.",
+  "tags": [
+   "american",
+   "budget",
+   "beans",
+   "potatoes",
+   "dinner",
+   "lunch"
+  ],
+  "kind": "meal",
+  "cuisines": [
+   "american"
+  ],
+  "meals": [
+   "dinner",
+   "lunch"
+  ],
+  "prepMinutes": 10,
+  "cookMinutes": 60,
+  "servings": {
+   "min": 4,
+   "max": 4
+  },
+  "servingsRaw": "4",
+  "ingredients": [
+   {
+    "name": null,
+    "items": [
+     "1 kg (4 large) baking potatoes",
+     "2 tbsp olive oil",
+     "1 tsp salt",
+     "150 g (1 medium) onion, chopped",
+     "2 cloves garlic, chopped",
+     "2 tsp cumin",
+     "1 tsp smoked paprika",
+     "425 g (15 oz) canned kidney beans, drained and rinsed",
+     "400 g (14 oz) canned tomatoes, crushed",
+     "100 g (1 cup) cheddar, grated",
+     "120 g (1/2 cup) plain yogurt"
+    ]
+   }
+  ],
+  "directions": [
+   "Heat the oven to 400°F (200°C). Scrub the potatoes, prick them with a fork and rub them with half of the oil and half of the salt.",
+   "Bake directly on the rack for 50 to 60 minutes, until a knife slides in without resistance.",
+   "Meanwhile heat the rest of the oil in a pan over medium heat. Fry the onion for 7 minutes until soft.",
+   "Add the garlic, cumin and paprika and fry for 1 minute until fragrant.",
+   "Add the beans, tomatoes and the rest of the salt. Simmer for 15 minutes until thick.",
+   "Cut the potatoes open. Top with the beans, cheddar and yogurt."
+  ],
+  "notes": [
+   "Notes:",
+   "Do not wrap the potatoes in foil. They steam and the skin stays soft."
+  ],
+  "links": [],
+  "image": null,
+  "source": {
+   "repo": "Plain Recipes",
+   "url": "",
+   "license": "CC0 1.0 (public domain)",
+   "commit": "",
+   "author": "AI, for this app"
+  },
+  "nutrition": {
+   "perServing": {
+    "kcal": 539,
+    "carbs": 78,
+    "fiber": 15,
+    "protein": 22
+   },
+   "confidence": "low",
+   "reasons": [
+    "assumes Beans, kidney, all types, mature seeds, cooked, boiled, without salt",
+    "assumes Yogurt, plain, whole milk"
    ]
   }
  },
@@ -2352,6 +2579,84 @@
   }
  },
  {
+  "id": "bean-and-cheese-burritos",
+  "title": "Bean and Cheese Burritos",
+  "description": "Quick spiced pinto beans and cheese in a toasted flour tortilla. Good for the freezer.",
+  "tags": [
+   "mexican",
+   "budget",
+   "beans",
+   "lunch",
+   "dinner"
+  ],
+  "kind": "meal",
+  "cuisines": [
+   "mexican"
+  ],
+  "meals": [
+   "lunch",
+   "dinner"
+  ],
+  "prepMinutes": 10,
+  "cookMinutes": 25,
+  "servings": {
+   "min": 6,
+   "max": 6
+  },
+  "servingsRaw": "6",
+  "ingredients": [
+   {
+    "name": null,
+    "items": [
+     "1 tbsp vegetable oil",
+     "150 g (1 medium) onion, finely chopped",
+     "2 cloves garlic, chopped",
+     "2 tsp cumin",
+     "1 tsp paprika",
+     "850 g (two 15 oz cans) canned pinto beans, drained and rinsed",
+     "180 ml (3/4 cup) water",
+     "1 tsp salt",
+     "1 tbsp lime juice",
+     "150 g (1 1/2 cups) cheddar, grated",
+     "6 flour tortillas"
+    ]
+   }
+  ],
+  "directions": [
+   "Heat the oil in a pan over medium heat. Fry the onion for 7 minutes until soft.",
+   "Add the garlic, cumin and paprika and fry for 1 minute until fragrant.",
+   "Add the beans, water and salt. Simmer for 8 minutes, then mash roughly until thick. Stir in the lime juice.",
+   "Warm the tortillas. Put beans and cheddar on each, fold in the sides and roll up.",
+   "Toast the burritos seam side down in a dry pan for 2 minutes on each side until golden."
+  ],
+  "notes": [
+   "Notes:",
+   "To freeze: cool, wrap one by one and freeze for up to 3 months. Heat until hot all the way through."
+  ],
+  "links": [],
+  "image": null,
+  "source": {
+   "repo": "Plain Recipes",
+   "url": "",
+   "license": "CC0 1.0 (public domain)",
+   "commit": "",
+   "author": "AI, for this app"
+  },
+  "nutrition": {
+   "perServing": {
+    "kcal": 473,
+    "carbs": 63,
+    "fiber": 15,
+    "protein": 23
+   },
+   "confidence": "low",
+   "reasons": [
+    "assumes Beans, pinto, mature seeds, cooked, boiled, without salt",
+    "assumes Tortillas, ready-to-bake or -fry, flour, refrigerated"
+   ]
+  }
+ },
+ {
   "id": "bebek-mropol",
   "title": "Bebek Mropol",
   "description": "Bebek Mprol is a traditional Indonesian dish made with duck, coconut milk, and\nspices. It has a rich and savory flavor with a slightly sweet and tangy taste\nfrom the tamarind paste.",
@@ -2518,6 +2823,160 @@
     "snow pea: no quantity",
     "bean sprout: no quantity",
     "\"rice\" appears only in the directions"
+   ]
+  }
+ },
+ {
+  "id": "beef-cabbage-soup",
+  "title": "Beef and Cabbage Soup",
+  "description": "Ground beef, cabbage and tomatoes in one pot. Filling, low in starch and good for the freezer.",
+  "tags": [
+   "american",
+   "budget",
+   "beef",
+   "soup",
+   "dinner"
+  ],
+  "kind": "meal",
+  "cuisines": [
+   "american"
+  ],
+  "meals": [
+   "dinner"
+  ],
+  "prepMinutes": 15,
+  "cookMinutes": 40,
+  "servings": {
+   "min": 6,
+   "max": 6
+  },
+  "servingsRaw": "6",
+  "ingredients": [
+   {
+    "name": null,
+    "items": [
+     "500 g (18 oz) lean ground beef",
+     "150 g (1 medium) onion, chopped",
+     "120 g (2 medium) carrots, sliced",
+     "3 cloves garlic, chopped",
+     "2 tsp paprika",
+     "1 tsp oregano",
+     "600 g (1/2 large head) cabbage, chopped",
+     "400 g (14 oz) canned diced tomatoes",
+     "1.2 l (5 cups) water",
+     "2 tsp salt",
+     "1/2 tsp black pepper",
+     "1 tbsp apple cider vinegar"
+    ]
+   }
+  ],
+  "directions": [
+   "Brown the beef in a large pot over medium-high heat for 8 minutes, until no pink is left. Drain off most of the fat.",
+   "Add the onion and carrots and fry for 6 minutes until soft.",
+   "Add the garlic, paprika and oregano and fry for 1 minute until fragrant.",
+   "Add the cabbage, tomatoes, water, salt and pepper. Cover and simmer for 25 minutes, until the cabbage is tender.",
+   "Stir in the vinegar and taste for salt."
+  ],
+  "notes": [
+   "Notes:",
+   "Keeps 4 days in the fridge and 3 months in the freezer."
+  ],
+  "links": [],
+  "image": null,
+  "source": {
+   "repo": "Plain Recipes",
+   "url": "",
+   "license": "CC0 1.0 (public domain)",
+   "commit": "",
+   "author": "AI, for this app"
+  },
+  "nutrition": {
+   "perServing": {
+    "kcal": 203,
+    "carbs": 13,
+    "fiber": 5,
+    "protein": 19
+   },
+   "confidence": "low",
+   "reasons": [
+    "assumes Beef, ground, 90% lean meat / 10% fat, raw"
+   ]
+  }
+ },
+ {
+  "id": "beef-rice-stuffed-peppers",
+  "title": "Beef and Rice Stuffed Peppers",
+  "description": "Bell peppers filled with beef, rice and tomato, baked until soft under a little cheese.",
+  "tags": [
+   "american",
+   "budget",
+   "beef",
+   "rice",
+   "dinner"
+  ],
+  "kind": "meal",
+  "cuisines": [
+   "american"
+  ],
+  "meals": [
+   "dinner"
+  ],
+  "prepMinutes": 25,
+  "cookMinutes": 50,
+  "servings": {
+   "min": 4,
+   "max": 4
+  },
+  "servingsRaw": "4",
+  "ingredients": [
+   {
+    "name": null,
+    "items": [
+     "4 large (800 g) bell peppers",
+     "400 g (14 oz) lean ground beef",
+     "150 g (1 medium) onion, finely chopped",
+     "2 cloves garlic, chopped",
+     "300 g (2 cups) cooked white rice",
+     "400 g (14 oz) canned tomatoes, crushed",
+     "1 tsp oregano",
+     "1 1/4 tsp salt",
+     "1/2 tsp black pepper",
+     "80 g (3/4 cup) cheddar, grated",
+     "120 ml (1/2 cup) water"
+    ]
+   }
+  ],
+  "directions": [
+   "Heat the oven to 375°F (190°C). Cut the peppers in half lengthwise and remove the seeds. Set them cut side up in a baking dish.",
+   "Brown the beef in a pan over medium-high heat for 7 minutes, until no pink is left. Drain off most of the fat.",
+   "Add the onion and fry for 5 minutes until soft. Add the garlic and fry for 1 minute.",
+   "Stir in the rice, half of the tomatoes, the oregano, salt and pepper. Fill the peppers.",
+   "Pour the rest of the tomatoes and the water into the dish. Cover with foil and bake for 30 minutes.",
+   "Uncover, sprinkle the cheddar over the top and bake for 10 minutes, until the peppers are soft and the cheese melts."
+  ],
+  "notes": [
+   "Notes:",
+   "Green peppers are usually the cheapest. Red ones are sweeter."
+  ],
+  "links": [],
+  "image": null,
+  "source": {
+   "repo": "Plain Recipes",
+   "url": "",
+   "license": "CC0 1.0 (public domain)",
+   "commit": "",
+   "author": "AI, for this app"
+  },
+  "nutrition": {
+   "perServing": {
+    "kcal": 439,
+    "carbs": 41,
+    "fiber": 7,
+    "protein": 30
+   },
+   "confidence": "low",
+   "reasons": [
+    "assumes Beef, ground, 90% lean meat / 10% fat, raw"
    ]
   }
  },
@@ -3451,6 +3910,86 @@
     "\"butter\" appears only in the directions",
     "\"white rice\" appears only in the directions",
     "nothing measurable"
+   ]
+  }
+ },
+ {
+  "id": "black-bean-soup",
+  "title": "Black Bean Soup",
+  "description": "Thick, smoky soup made from canned black beans. Half is blended, so it turns creamy without cream.",
+  "tags": [
+   "american",
+   "budget",
+   "beans",
+   "soup",
+   "dinner",
+   "lunch"
+  ],
+  "kind": "meal",
+  "cuisines": [
+   "american"
+  ],
+  "meals": [
+   "dinner",
+   "lunch"
+  ],
+  "prepMinutes": 10,
+  "cookMinutes": 30,
+  "servings": {
+   "min": 4,
+   "max": 4
+  },
+  "servingsRaw": "4",
+  "ingredients": [
+   {
+    "name": null,
+    "items": [
+     "1 tbsp olive oil",
+     "150 g (1 medium) onion, chopped",
+     "120 g (2 medium) carrots, chopped",
+     "3 cloves garlic, chopped",
+     "2 tsp cumin",
+     "1 tsp smoked paprika",
+     "1/2 tsp oregano",
+     "850 g (two 15 oz cans) canned black beans, drained and rinsed",
+     "400 g (14 oz) canned diced tomatoes",
+     "480 ml (2 cups) water",
+     "1 tsp salt",
+     "1 tbsp lime juice"
+    ]
+   }
+  ],
+  "directions": [
+   "Heat the oil in a pot over medium heat. Fry the onion and carrots for 8 minutes until soft.",
+   "Add the garlic, cumin, paprika and oregano. Fry for 1 minute until fragrant.",
+   "Add the beans, tomatoes, water and salt. Bring to a boil, then simmer for 20 minutes.",
+   "Blend about half of the soup and stir it back in.",
+   "Stir in the lime juice and taste for salt."
+  ],
+  "notes": [
+   "Notes:",
+   "Keeps 4 days in the fridge and 3 months in the freezer.",
+   "Dried beans cost less. Cook 300 g (1 1/2 cups) dried beans until soft and use them in place of the canned ones."
+  ],
+  "links": [],
+  "image": null,
+  "source": {
+   "repo": "Plain Recipes",
+   "url": "",
+   "license": "CC0 1.0 (public domain)",
+   "commit": "",
+   "author": "AI, for this app"
+  },
+  "nutrition": {
+   "perServing": {
+    "kcal": 358,
+    "carbs": 61,
+    "fiber": 22,
+    "protein": 20
+   },
+   "confidence": "low",
+   "reasons": [
+    "assumes Beans, black, mature seeds, cooked, boiled, without salt"
    ]
   }
  },
@@ -5431,6 +5970,83 @@
   }
  },
  {
+  "id": "canned-salmon-patties",
+  "title": "Canned Salmon Patties",
+  "description": "Pan-fried patties from canned salmon, held together with egg and breadcrumbs.",
+  "tags": [
+   "american",
+   "budget",
+   "fish",
+   "dinner",
+   "lunch"
+  ],
+  "kind": "meal",
+  "cuisines": [
+   "american"
+  ],
+  "meals": [
+   "dinner",
+   "lunch"
+  ],
+  "prepMinutes": 15,
+  "cookMinutes": 10,
+  "servings": {
+   "min": 4,
+   "max": 4
+  },
+  "servingsRaw": "4",
+  "ingredients": [
+   {
+    "name": null,
+    "items": [
+     "420 g (15 oz) canned salmon, drained",
+     "2 eggs",
+     "60 g (3/4 cup) breadcrumbs",
+     "1 tbsp mustard",
+     "2 tbsp parsley, chopped",
+     "1 tbsp lemon juice",
+     "1/2 tsp black pepper",
+     "1/4 tsp salt",
+     "3 tbsp vegetable oil"
+    ]
+   }
+  ],
+  "directions": [
+   "Flake the salmon in a bowl and remove any large bones and skin.",
+   "Mix in the eggs, breadcrumbs, mustard, parsley, lemon juice, pepper and salt. Rest for 5 minutes so that the crumbs soak up the liquid.",
+   "Form 8 patties.",
+   "Heat the oil in a pan over medium heat. Fry the patties for 4 minutes on each side, until brown and 160°F (71°C) in the middle."
+  ],
+  "notes": [
+   "Notes:",
+   "The small soft bones in canned salmon can be mashed in.",
+   "Breadcrumbs and mustard are packaged products. Read both labels."
+  ],
+  "links": [],
+  "image": null,
+  "source": {
+   "repo": "Plain Recipes",
+   "url": "",
+   "license": "CC0 1.0 (public domain)",
+   "commit": "",
+   "author": "AI, for this app"
+  },
+  "nutrition": {
+   "perServing": {
+    "kcal": 407,
+    "carbs": 11,
+    "fiber": 1,
+    "protein": 27
+   },
+   "confidence": "low",
+   "reasons": [
+    "assumes Fish, salmon, Atlantic, farmed, raw",
+    "assumes Bread, crumbs, dry, grated, plain",
+    "assumes Mustard, prepared, yellow"
+   ]
+  }
+ },
+ {
   "id": "cannellini-bean-salad",
   "title": "Cannellini Bean Salad",
   "description": "",
@@ -5997,6 +6613,86 @@
    "confidence": null,
    "reasons": [
     "result not plausible (2216 kcal per serving): check servings or quantities"
+   ]
+  }
+ },
+ {
+  "id": "chana-masala",
+  "title": "Chana Masala",
+  "description": "Chickpeas in a spiced tomato and onion sauce, cooked from cans in half an hour.",
+  "tags": [
+   "indian",
+   "budget",
+   "beans",
+   "dinner"
+  ],
+  "kind": "meal",
+  "cuisines": [
+   "indian"
+  ],
+  "meals": [
+   "dinner"
+  ],
+  "prepMinutes": 10,
+  "cookMinutes": 30,
+  "servings": {
+   "min": 4,
+   "max": 4
+  },
+  "servingsRaw": "4",
+  "ingredients": [
+   {
+    "name": null,
+    "items": [
+     "2 tbsp vegetable oil",
+     "200 g (1 large) onion, finely chopped",
+     "3 cloves garlic, chopped",
+     "1 tbsp ginger, grated",
+     "2 tsp cumin",
+     "2 tsp ground coriander",
+     "1 tsp turmeric",
+     "1/4 tsp cayenne pepper",
+     "400 g (14 oz) canned tomatoes, crushed",
+     "850 g (two 15 oz cans) canned chickpeas, drained and rinsed",
+     "240 ml (1 cup) water",
+     "1 1/4 tsp salt",
+     "1 tsp garam masala",
+     "1 tbsp lemon juice"
+    ]
+   }
+  ],
+  "directions": [
+   "Heat the oil in a wide pan over medium heat. Fry the onion for 10 minutes until golden brown.",
+   "Add the garlic and ginger and fry for 1 minute until fragrant.",
+   "Stir in the cumin, coriander, turmeric and cayenne for 30 seconds.",
+   "Add the tomatoes and simmer for 6 minutes until the oil separates at the edges.",
+   "Add the chickpeas, water and salt. Simmer for 12 minutes and crush a few chickpeas to thicken the sauce.",
+   "Stir in the garam masala and lemon juice."
+  ],
+  "notes": [
+   "Notes:",
+   "Read the label of the garam masala. Brands differ.",
+   "Serve it with rice or flatbread."
+  ],
+  "links": [],
+  "image": null,
+  "source": {
+   "repo": "Plain Recipes",
+   "url": "",
+   "license": "CC0 1.0 (public domain)",
+   "commit": "",
+   "author": "AI, for this app"
+  },
+  "nutrition": {
+   "perServing": {
+    "kcal": 450,
+    "carbs": 68,
+    "fiber": 19,
+    "protein": 20
+   },
+   "confidence": "low",
+   "reasons": [
+    "assumes Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt"
    ]
   }
  },
@@ -6808,6 +7504,80 @@
    "confidence": null,
    "reasons": [
     "no reliable nutrition match for \"whole chicken\""
+   ]
+  }
+ },
+ {
+  "id": "chicken-noodle-soup",
+  "title": "Chicken Noodle Soup",
+  "description": "Bone-in thighs make the broth and the meat in one pot, so no packaged broth is needed.",
+  "tags": [
+   "american",
+   "budget",
+   "chicken",
+   "soup",
+   "dinner",
+   "lunch"
+  ],
+  "kind": "meal",
+  "cuisines": [
+   "american"
+  ],
+  "meals": [
+   "dinner",
+   "lunch"
+  ],
+  "prepMinutes": 15,
+  "cookMinutes": 50,
+  "servings": {
+   "min": 6,
+   "max": 6
+  },
+  "servingsRaw": "6",
+  "ingredients": [
+   {
+    "name": null,
+    "items": [
+     "800 g (1 3/4 lb) chicken thighs, bone-in",
+     "1 tbsp vegetable oil",
+     "150 g (1 medium) onion, chopped",
+     "240 g (4 medium) carrots, sliced",
+     "150 g (3 stalks) celery, sliced",
+     "2 cloves garlic, chopped",
+     "2 l (8 cups) water",
+     "1 bay leaf",
+     "1 tsp thyme",
+     "2 tsp salt",
+     "1/2 tsp black pepper",
+     "200 g (7 oz) egg noodles"
+    ]
+   }
+  ],
+  "directions": [
+   "Heat the oil in a large pot over medium heat. Fry the onion, carrots and celery for 8 minutes until soft.",
+   "Add the garlic and fry for 1 minute until fragrant.",
+   "Add the chicken, water, bay leaf, thyme, salt and pepper. Simmer for 30 minutes, until the chicken reaches 165°F (74°C) next to the bone.",
+   "Lift out the chicken and the bay leaf. Throw away the skin and bones and shred the meat with two forks.",
+   "Cook the noodles in the soup according to the package. Return the chicken and heat through."
+  ],
+  "notes": [
+   "Notes:",
+   "Skim the fat off the top if you want a lighter soup."
+  ],
+  "links": [],
+  "image": null,
+  "source": {
+   "repo": "Plain Recipes",
+   "url": "",
+   "license": "CC0 1.0 (public domain)",
+   "commit": "",
+   "author": "AI, for this app"
+  },
+  "nutrition": {
+   "perServing": null,
+   "confidence": null,
+   "reasons": [
+    "chicken thigh: edible share unknown (bone-in or skin-on)"
    ]
   }
  },
@@ -7723,6 +8493,87 @@
    "confidence": "low",
    "reasons": [
     "assumes Tortillas, ready-to-bake or -fry, corn"
+   ]
+  }
+ },
+ {
+  "id": "chicken-tortilla-soup",
+  "title": "Chicken Tortilla Soup",
+  "description": "Chicken, beans and corn in a spiced tomato broth, with baked tortilla strips on top.",
+  "tags": [
+   "mexican",
+   "budget",
+   "chicken",
+   "soup",
+   "dinner"
+  ],
+  "kind": "meal",
+  "cuisines": [
+   "mexican"
+  ],
+  "meals": [
+   "dinner"
+  ],
+  "prepMinutes": 15,
+  "cookMinutes": 35,
+  "servings": {
+   "min": 5,
+   "max": 5
+  },
+  "servingsRaw": "5",
+  "ingredients": [
+   {
+    "name": null,
+    "items": [
+     "4 corn tortillas, in strips",
+     "2 tbsp vegetable oil",
+     "150 g (1 medium) onion, chopped",
+     "3 cloves garlic, chopped",
+     "2 tsp cumin",
+     "1 tsp paprika",
+     "1 tsp oregano",
+     "400 g (14 oz) canned diced tomatoes",
+     "1.2 l (5 cups) water",
+     "1 3/4 tsp salt",
+     "500 g (18 oz) chicken breast, boneless and skinless",
+     "425 g (15 oz) canned black beans, drained and rinsed",
+     "200 g (1 1/3 cups) frozen corn",
+     "2 tbsp lime juice"
+    ]
+   }
+  ],
+  "directions": [
+   "Heat the oven to 375°F (190°C). Toss the tortilla strips with half of the oil and bake them for 10 to 12 minutes until crisp.",
+   "Heat the rest of the oil in a pot over medium heat. Fry the onion for 7 minutes until soft.",
+   "Add the garlic, cumin, paprika and oregano and fry for 1 minute until fragrant.",
+   "Add the tomatoes, water, salt and chicken. Simmer for 15 to 20 minutes, until the chicken reaches 165°F (74°C) in the thickest part.",
+   "Lift out the chicken and shred it with two forks. Return it with the beans and corn and simmer for 5 minutes.",
+   "Stir in the lime juice. Serve with the tortilla strips on top."
+  ],
+  "notes": [
+   "Notes:",
+   "Check that the tortillas are made from corn only if you avoid wheat."
+  ],
+  "links": [],
+  "image": null,
+  "source": {
+   "repo": "Plain Recipes",
+   "url": "",
+   "license": "CC0 1.0 (public domain)",
+   "commit": "",
+   "author": "AI, for this app"
+  },
+  "nutrition": {
+   "perServing": {
+    "kcal": 389,
+    "carbs": 44,
+    "fiber": 12,
+    "protein": 34
+   },
+   "confidence": "low",
+   "reasons": [
+    "assumes Tortillas, ready-to-bake or -fry, corn",
+    "assumes Beans, black, mature seeds, cooked, boiled, without salt"
    ]
   }
  },
@@ -9747,6 +10598,84 @@
   }
  },
  {
+  "id": "corn-and-potato-chowder",
+  "title": "Corn and Potato Chowder",
+  "description": "Creamy soup from frozen corn, potatoes and milk, with bacon on top.",
+  "tags": [
+   "american",
+   "budget",
+   "soup",
+   "potatoes",
+   "dinner"
+  ],
+  "kind": "meal",
+  "cuisines": [
+   "american"
+  ],
+  "meals": [
+   "dinner"
+  ],
+  "prepMinutes": 15,
+  "cookMinutes": 35,
+  "servings": {
+   "min": 5,
+   "max": 5
+  },
+  "servingsRaw": "5",
+  "ingredients": [
+   {
+    "name": null,
+    "items": [
+     "120 g (4 oz) bacon, chopped",
+     "150 g (1 medium) onion, chopped",
+     "100 g (2 stalks) celery, chopped",
+     "2 cloves garlic, chopped",
+     "3 tbsp flour",
+     "720 ml (3 cups) water",
+     "600 g (1 1/3 lb) potatoes, in 1 cm cubes",
+     "500 g (3 1/2 cups) frozen corn",
+     "1 tsp thyme",
+     "1 1/2 tsp salt",
+     "1/2 tsp black pepper",
+     "480 ml (2 cups) milk"
+    ]
+   }
+  ],
+  "directions": [
+   "Fry the bacon in a pot over medium heat for 7 minutes until brown and crisp. Lift it out and leave about 2 tbsp of the fat.",
+   "Fry the onion and celery in the fat for 7 minutes until soft. Add the garlic and fry for 1 minute.",
+   "Stir in the flour for 1 minute. Pour in the water little by little, stirring.",
+   "Add the potatoes, corn, thyme, salt and pepper. Simmer for 15 minutes, until the potatoes are tender.",
+   "Blend about a third of the soup and stir it back in. Add the milk and heat without boiling.",
+   "Sprinkle the bacon over the top."
+  ],
+  "notes": [
+   "Notes:",
+   "Boiling after the milk goes in can make it curdle."
+  ],
+  "links": [],
+  "image": null,
+  "source": {
+   "repo": "Plain Recipes",
+   "url": "",
+   "license": "CC0 1.0 (public domain)",
+   "commit": "",
+   "author": "AI, for this app"
+  },
+  "nutrition": {
+   "perServing": {
+    "kcal": 367,
+    "carbs": 52,
+    "fiber": 6,
+    "protein": 13
+   },
+   "confidence": "low",
+   "reasons": [
+    "assumes Pork, cured, bacon, unprepared"
+   ]
+  }
+ },
+ {
   "id": "corn-polenta",
   "title": "Corn polenta",
   "description": "Polenta is basically cereal flour boiled in water until thick.\nIt was a common peasant dish in many areas of Italy, thus many versions exist,\nvarying in consistency (from almost liquid to thick enough to make slices) and\ncereals used.\nPolenta is not to be eaten alone; instead, it may be served in a variety of\nways:\n- as a side dish, often with meat\n- with a side dish, like peas\n- with a sauce, such as meat sauce or tomato sauce\n- transformed in a main dish melting in it a slice of a savoury cheese",
@@ -11741,6 +12670,83 @@
   }
  },
  {
+  "id": "egg-fried-rice",
+  "title": "Egg Fried Rice",
+  "description": "Leftover rice, eggs, peas and carrots, fried hot and fast in one pan.",
+  "tags": [
+   "chinese",
+   "budget",
+   "rice",
+   "eggs",
+   "dinner",
+   "lunch"
+  ],
+  "kind": "meal",
+  "cuisines": [
+   "chinese"
+  ],
+  "meals": [
+   "dinner",
+   "lunch"
+  ],
+  "prepMinutes": 10,
+  "cookMinutes": 10,
+  "servings": {
+   "min": 3,
+   "max": 3
+  },
+  "servingsRaw": "3",
+  "ingredients": [
+   {
+    "name": null,
+    "items": [
+     "600 g (4 cups) cooked white rice, cold",
+     "4 eggs",
+     "200 g (1 1/2 cups) frozen peas",
+     "120 g (2 medium) carrots, in small cubes",
+     "2 cloves garlic, chopped",
+     "3 tbsp vegetable oil",
+     "2 tbsp soy sauce",
+     "1 tsp sesame oil",
+     "1/4 tsp white pepper"
+    ]
+   }
+  ],
+  "directions": [
+   "Break up the cold rice with your fingers until no lumps are left. Beat the eggs.",
+   "Heat 1 tbsp of the oil in a large pan over high heat. Scramble the eggs for 1 minute until just set and lift them out.",
+   "Heat the rest of the oil. Fry the carrots for 3 minutes, then add the garlic and peas and fry for 1 minute.",
+   "Add the rice and press it against the pan. Fry for 4 minutes, stirring now and then, until it is steaming hot and some grains brown.",
+   "Pour in the soy sauce around the edge, return the eggs and add the sesame oil and pepper. Toss and serve."
+  ],
+  "notes": [
+   "Notes:",
+   "Fresh rice turns mushy. Use rice from the day before.",
+   "Cool leftover rice quickly, keep it in the fridge and use it within a day."
+  ],
+  "links": [],
+  "image": null,
+  "source": {
+   "repo": "Plain Recipes",
+   "url": "",
+   "license": "CC0 1.0 (public domain)",
+   "commit": "",
+   "author": "AI, for this app"
+  },
+  "nutrition": {
+   "perServing": {
+    "kcal": 566,
+    "carbs": 71,
+    "fiber": 5,
+    "protein": 19
+   },
+   "confidence": "low",
+   "reasons": [
+    "assumes Soy sauce made from soy and wheat (shoyu)"
+   ]
+  }
+ },
+ {
   "id": "eggroll-in-a-bowl",
   "title": "Egg Roll in a Bowl",
   "description": "Egg rolls, but, you know, in a bowl.",
@@ -12568,6 +13574,81 @@
   }
  },
  {
+  "id": "fasolada",
+  "title": "Fasolada (Greek Bean Soup)",
+  "description": "White beans, carrots, celery and a good amount of olive oil. A Greek everyday soup made from pantry food.",
+  "tags": [
+   "greek",
+   "budget",
+   "beans",
+   "soup",
+   "dinner"
+  ],
+  "kind": "meal",
+  "cuisines": [
+   "greek"
+  ],
+  "meals": [
+   "dinner"
+  ],
+  "prepMinutes": 15,
+  "cookMinutes": 40,
+  "servings": {
+   "min": 4,
+   "max": 4
+  },
+  "servingsRaw": "4",
+  "ingredients": [
+   {
+    "name": null,
+    "items": [
+     "80 ml (1/3 cup) olive oil",
+     "150 g (1 medium) onion, chopped",
+     "180 g (3 medium) carrots, sliced",
+     "100 g (2 stalks) celery, sliced",
+     "2 tbsp tomato paste",
+     "850 g (two 15 oz cans) canned white beans, drained and rinsed",
+     "1 l (4 cups) water",
+     "1 bay leaf",
+     "1 1/4 tsp salt",
+     "1/2 tsp black pepper",
+     "2 tbsp lemon juice"
+    ]
+   }
+  ],
+  "directions": [
+   "Heat half of the oil in a pot over medium heat. Fry the onion, carrots and celery for 10 minutes until soft.",
+   "Stir in the tomato paste and fry for 1 minute.",
+   "Add the beans, water, bay leaf, salt and pepper. Simmer for 25 minutes, until the soup is slightly thick.",
+   "Take out the bay leaf. Stir in the lemon juice and the rest of the oil."
+  ],
+  "notes": [
+   "Notes:",
+   "With dried beans: soak 300 g (1 1/2 cups) overnight and simmer them until soft before you start."
+  ],
+  "links": [],
+  "image": null,
+  "source": {
+   "repo": "Plain Recipes",
+   "url": "",
+   "license": "CC0 1.0 (public domain)",
+   "commit": "",
+   "author": "AI, for this app"
+  },
+  "nutrition": {
+   "perServing": {
+    "kcal": 502,
+    "carbs": 64,
+    "fiber": 16,
+    "protein": 22
+   },
+   "confidence": "low",
+   "reasons": [
+    "assumes Beans, white, mature seeds, cooked, boiled, without salt"
+   ]
+  }
+ },
+ {
   "id": "fennel-beans-and-kale-soup",
   "title": "Fennel White Bean and Kale Soup",
   "description": "Hearty soup with lots of veggie and protein.",
@@ -13156,6 +14237,81 @@
     "olive oil: no quantity",
     "no reliable nutrition match for \"piripiri\"",
     "nothing measurable"
+   ]
+  }
+ },
+ {
+  "id": "freezer-breakfast-burritos",
+  "title": "Freezer Breakfast Burritos",
+  "description": "Eggs, potatoes, beans and cheese rolled in tortillas. Make eight at once and freeze them.",
+  "tags": [
+   "american",
+   "budget",
+   "breakfast",
+   "eggs"
+  ],
+  "kind": "breakfast",
+  "cuisines": [
+   "american"
+  ],
+  "meals": [
+   "breakfast"
+  ],
+  "prepMinutes": 20,
+  "cookMinutes": 30,
+  "servings": {
+   "min": 8,
+   "max": 8
+  },
+  "servingsRaw": "8",
+  "ingredients": [
+   {
+    "name": null,
+    "items": [
+     "500 g (3 medium) potatoes, in 1 cm cubes",
+     "2 tbsp vegetable oil",
+     "1 tsp paprika",
+     "1 1/4 tsp salt",
+     "8 eggs",
+     "60 ml (1/4 cup) milk",
+     "1 tbsp butter",
+     "425 g (15 oz) canned black beans, drained and rinsed",
+     "150 g (1 1/2 cups) cheddar, grated",
+     "8 flour tortillas"
+    ]
+   }
+  ],
+  "directions": [
+   "Heat the oil in a wide pan over medium heat. Fry the potatoes with the paprika and half of the salt for 15 minutes, until soft inside and brown outside. Lift them out.",
+   "Whisk the eggs with the milk and the rest of the salt. Melt the butter in the pan over medium-low heat and scramble the eggs for 4 minutes, until no liquid egg is left.",
+   "Let the potatoes and eggs cool for 10 minutes so that the tortillas do not get soggy.",
+   "Warm the tortillas. Fill each with potatoes, eggs, beans and cheddar, fold in the sides and roll up.",
+   "Toast them seam side down in a dry pan for 2 minutes on each side."
+  ],
+  "notes": [
+   "Notes:",
+   "Wrap one by one and freeze for up to 2 months. Thaw in the fridge overnight and heat until hot all the way through."
+  ],
+  "links": [],
+  "image": null,
+  "source": {
+   "repo": "Plain Recipes",
+   "url": "",
+   "license": "CC0 1.0 (public domain)",
+   "commit": "",
+   "author": "AI, for this app"
+  },
+  "nutrition": {
+   "perServing": {
+    "kcal": 451,
+    "carbs": 47,
+    "fiber": 8,
+    "protein": 21
+   },
+   "confidence": "low",
+   "reasons": [
+    "assumes Beans, black, mature seeds, cooked, boiled, without salt",
+    "assumes Tortillas, ready-to-bake or -fry, flour, refrigerated"
    ]
   }
  },
@@ -16822,6 +17978,72 @@
   }
  },
  {
+  "id": "honey-mustard-drumsticks",
+  "title": "Honey Mustard Chicken Drumsticks",
+  "description": "Drumsticks baked with a sticky honey and mustard glaze. Five ingredients besides salt and pepper.",
+  "tags": [
+   "american",
+   "budget",
+   "chicken",
+   "dinner"
+  ],
+  "kind": "meal",
+  "cuisines": [
+   "american"
+  ],
+  "meals": [
+   "dinner"
+  ],
+  "prepMinutes": 10,
+  "cookMinutes": 45,
+  "servings": {
+   "min": 4,
+   "max": 4
+  },
+  "servingsRaw": "4",
+  "ingredients": [
+   {
+    "name": null,
+    "items": [
+     "1.2 kg (8 pieces) chicken drumsticks",
+     "1 tsp salt",
+     "1/2 tsp black pepper",
+     "3 tbsp mustard",
+     "3 tbsp honey",
+     "1 tbsp olive oil",
+     "1 tbsp apple cider vinegar"
+    ]
+   }
+  ],
+  "directions": [
+   "Heat the oven to 425°F (220°C). Pat the drumsticks dry, season them with the salt and pepper and set them on a lined sheet pan.",
+   "Bake for 25 minutes.",
+   "Stir the mustard, honey, oil and vinegar together. Brush half of it over the chicken.",
+   "Bake for 10 minutes, turn, brush with the rest and bake for 8 to 10 minutes more, until the glaze is brown and the chicken reaches 175°F (79°C) next to the bone."
+  ],
+  "notes": [
+   "Notes:",
+   "Glaze early and the honey burns. Glaze for the last 20 minutes only.",
+   "Mustard is a packaged product. Read its label."
+  ],
+  "links": [],
+  "image": null,
+  "source": {
+   "repo": "Plain Recipes",
+   "url": "",
+   "license": "CC0 1.0 (public domain)",
+   "commit": "",
+   "author": "AI, for this app"
+  },
+  "nutrition": {
+   "perServing": null,
+   "confidence": null,
+   "reasons": [
+    "no reliable nutrition match for \"chicken drumstick\""
+   ]
+  }
+ },
+ {
   "id": "honey-sriracha-chicken-thighs",
   "title": "Honey Sriracha Chicken Thighs",
   "description": "This recipe yields a batch of relatively spicy chicken thighs. If you don't like spicy foods, you can add more honey and less sriracha.\nConversely, if you like spicy foods, consider a 1:1 ratio of sriracha and honey.",
@@ -16975,6 +18197,78 @@
    "reasons": [
     "alternatives listed, used milk",
     "servings given as 8-10, used 9"
+   ]
+  }
+ },
+ {
+  "id": "hoppin-john",
+  "title": "Hoppin' John",
+  "description": "Black-eyed peas and rice cooked with bacon. A Southern dish for New Year's Day and any weeknight.",
+  "tags": [
+   "american",
+   "budget",
+   "beans",
+   "rice",
+   "pork",
+   "dinner"
+  ],
+  "kind": "meal",
+  "cuisines": [
+   "american"
+  ],
+  "meals": [
+   "dinner"
+  ],
+  "prepMinutes": 10,
+  "cookMinutes": 40,
+  "servings": {
+   "min": 5,
+   "max": 5
+  },
+  "servingsRaw": "5",
+  "ingredients": [
+   {
+    "name": null,
+    "items": [
+     "150 g (5 oz) bacon, chopped",
+     "150 g (1 medium) onion, chopped",
+     "100 g (2 stalks) celery, chopped",
+     "2 cloves garlic, chopped",
+     "1 tsp thyme",
+     "1/4 tsp cayenne pepper",
+     "250 g (1 1/4 cups) long-grain rice",
+     "850 g (two 15 oz cans) canned black-eyed peas, drained and rinsed",
+     "600 ml (2 1/2 cups) water",
+     "1 bay leaf",
+     "1 tsp salt"
+    ]
+   }
+  ],
+  "directions": [
+   "Fry the bacon in a wide pot over medium heat for 7 minutes until brown and crisp. Leave about 1 tbsp of the fat in the pot.",
+   "Add the onion and celery and fry for 7 minutes until soft.",
+   "Add the garlic, thyme and cayenne and fry for 1 minute until fragrant.",
+   "Stir in the rice, then add the peas, water, bay leaf and salt. Bring to a boil.",
+   "Cover and cook over low heat for 18 minutes, until the rice is tender. Rest for 5 minutes and take out the bay leaf."
+  ],
+  "notes": [
+   "Notes:",
+   "Without bacon, fry the onion and celery in 2 tbsp of oil and add 1 tsp of smoked paprika."
+  ],
+  "links": [],
+  "image": null,
+  "source": {
+   "repo": "Plain Recipes",
+   "url": "",
+   "license": "CC0 1.0 (public domain)",
+   "commit": "",
+   "author": "AI, for this app"
+  },
+  "nutrition": {
+   "perServing": null,
+   "confidence": null,
+   "reasons": [
+    "no reliable nutrition match for \"black eyed pea\""
    ]
   }
  },
@@ -19501,6 +20795,82 @@
   }
  },
  {
+  "id": "lentil-bolognese",
+  "title": "Lentil Bolognese",
+  "description": "A meat-free pasta sauce. Brown lentils give it a bite much like ground beef.",
+  "tags": [
+   "italian",
+   "budget",
+   "beans",
+   "pasta",
+   "dinner"
+  ],
+  "kind": "meal",
+  "cuisines": [
+   "italian"
+  ],
+  "meals": [
+   "dinner"
+  ],
+  "prepMinutes": 15,
+  "cookMinutes": 45,
+  "servings": {
+   "min": 5,
+   "max": 5
+  },
+  "servingsRaw": "5",
+  "ingredients": [
+   {
+    "name": null,
+    "items": [
+     "2 tbsp olive oil",
+     "150 g (1 medium) onion, finely chopped",
+     "120 g (2 medium) carrots, finely chopped",
+     "3 cloves garlic, chopped",
+     "2 tbsp tomato paste",
+     "1 tsp oregano",
+     "200 g (1 cup) brown lentils, dry",
+     "800 g (28 oz) canned tomatoes, crushed",
+     "480 ml (2 cups) water",
+     "1 1/2 tsp salt",
+     "1 tsp sugar",
+     "400 g (14 oz) spaghetti"
+    ]
+   }
+  ],
+  "directions": [
+   "Heat the oil in a pot over medium heat. Fry the onion and carrots for 8 minutes until soft.",
+   "Add the garlic, tomato paste and oregano. Fry for 2 minutes until the paste darkens.",
+   "Add the lentils, tomatoes and water. Cover and simmer for 30 to 35 minutes, until the lentils are tender. Add water if it gets dry.",
+   "Stir in the salt and sugar and simmer uncovered until thick.",
+   "Cook the spaghetti according to the package. Stir a little of its cooking water into the sauce and serve it over the pasta."
+  ],
+  "notes": [
+   "Notes:",
+   "Rinse the lentils and pick out small stones first.",
+   "The sauce freezes for 3 months."
+  ],
+  "links": [],
+  "image": null,
+  "source": {
+   "repo": "Plain Recipes",
+   "url": "",
+   "license": "CC0 1.0 (public domain)",
+   "commit": "",
+   "author": "AI, for this app"
+  },
+  "nutrition": {
+   "perServing": {
+    "kcal": 544,
+    "carbs": 98,
+    "fiber": 11,
+    "protein": 22
+   },
+   "confidence": "medium",
+   "reasons": []
+  }
+ },
+ {
   "id": "limoncello",
   "title": "Limoncello",
   "description": "- 🍳Wait time: 20 days",
@@ -21937,6 +23307,83 @@
     "assumes Sauce, oyster, ready-to-serve",
     "assumes Soy sauce made from soy and wheat (shoyu)",
     "assumes Sauce, fish, ready-to-serve"
+   ]
+  }
+ },
+ {
+  "id": "mujaddara",
+  "title": "Mujaddara (Lentils and Rice with Fried Onions)",
+  "description": "Lentils and rice cooked with deeply browned onions. Three cheap foods that taste like more.",
+  "tags": [
+   "lebanese",
+   "budget",
+   "beans",
+   "rice",
+   "dinner",
+   "lunch"
+  ],
+  "kind": "meal",
+  "cuisines": [
+   "lebanese"
+  ],
+  "meals": [
+   "dinner",
+   "lunch"
+  ],
+  "prepMinutes": 10,
+  "cookMinutes": 55,
+  "servings": {
+   "min": 5,
+   "max": 5
+  },
+  "servingsRaw": "5",
+  "ingredients": [
+   {
+    "name": null,
+    "items": [
+     "80 ml (1/3 cup) olive oil",
+     "600 g (3 large) onions, thinly sliced",
+     "200 g (1 cup) brown lentils, dry",
+     "1 l (4 cups) water",
+     "200 g (1 cup) long-grain rice",
+     "2 tsp cumin",
+     "1/2 tsp cinnamon",
+     "1 3/4 tsp salt",
+     "1/2 tsp black pepper",
+     "150 g (2/3 cup) plain yogurt"
+    ]
+   }
+  ],
+  "directions": [
+   "Heat the oil in a wide pan over medium heat. Fry the onions with 1/4 tsp of the salt for 25 to 30 minutes, stirring often, until deep brown.",
+   "Meanwhile simmer the lentils in the water for 15 minutes, until half tender.",
+   "Add the fried onions to the lentils and simmer for 2 minutes.",
+   "Stir in the rice, cumin, cinnamon, pepper and the rest of the salt. Cover and cook over low heat for 20 minutes, until the rice is tender.",
+   "Rest for 5 minutes off the heat. Serve with the yogurt."
+  ],
+  "notes": [
+   "Notes:",
+   "Pale onions make a dull dish. Let them turn the color of dark caramel."
+  ],
+  "links": [],
+  "image": null,
+  "source": {
+   "repo": "Plain Recipes",
+   "url": "",
+   "license": "CC0 1.0 (public domain)",
+   "commit": "",
+   "author": "AI, for this app"
+  },
+  "nutrition": {
+   "perServing": {
+    "kcal": 482,
+    "carbs": 70,
+    "fiber": 7,
+    "protein": 15
+   },
+   "confidence": "low",
+   "reasons": [
+    "assumes Yogurt, plain, whole milk"
    ]
   }
  },
@@ -25054,6 +26501,85 @@
   }
  },
  {
+  "id": "pasta-e-fagioli",
+  "title": "Pasta e Fagioli",
+  "description": "Italian pasta and bean soup. Starch from the pasta thickens the broth.",
+  "tags": [
+   "italian",
+   "budget",
+   "beans",
+   "pasta",
+   "soup",
+   "dinner"
+  ],
+  "kind": "meal",
+  "cuisines": [
+   "italian"
+  ],
+  "meals": [
+   "dinner"
+  ],
+  "prepMinutes": 10,
+  "cookMinutes": 35,
+  "servings": {
+   "min": 4,
+   "max": 4
+  },
+  "servingsRaw": "4",
+  "ingredients": [
+   {
+    "name": null,
+    "items": [
+     "2 tbsp olive oil",
+     "150 g (1 medium) onion, finely chopped",
+     "100 g (2 medium) carrots, finely chopped",
+     "50 g (1 stalk) celery, finely chopped",
+     "3 cloves garlic, chopped",
+     "1 tsp rosemary",
+     "400 g (14 oz) canned tomatoes, crushed",
+     "850 g (two 15 oz cans) canned cannellini beans, drained and rinsed",
+     "1 l (4 cups) water",
+     "1 1/2 tsp salt",
+     "150 g (5 oz) small pasta",
+     "30 g (1/3 cup) parmesan, grated"
+    ]
+   }
+  ],
+  "directions": [
+   "Heat the oil in a pot over medium heat. Fry the onion, carrots and celery for 10 minutes until soft.",
+   "Add the garlic and rosemary and fry for 1 minute until fragrant.",
+   "Mash a third of the beans with a fork. Add all the beans, the tomatoes, water and salt. Simmer for 12 minutes.",
+   "Add the pasta and cook until tender, stirring often so that it does not stick.",
+   "Rest for 5 minutes. Sprinkle the parmesan over the top."
+  ],
+  "notes": [
+   "Notes:",
+   "The pasta keeps soaking up liquid. Add water when you reheat it.",
+   "If you plan to freeze it, freeze the soup without the pasta."
+  ],
+  "links": [],
+  "image": null,
+  "source": {
+   "repo": "Plain Recipes",
+   "url": "",
+   "license": "CC0 1.0 (public domain)",
+   "commit": "",
+   "author": "AI, for this app"
+  },
+  "nutrition": {
+   "perServing": {
+    "kcal": 572,
+    "carbs": 93,
+    "fiber": 18,
+    "protein": 29
+   },
+   "confidence": "low",
+   "reasons": [
+    "assumes Beans, white, mature seeds, cooked, boiled, without salt"
+   ]
+  }
+ },
+ {
   "id": "pasta-navy-style",
   "title": "Pasta Navy Style",
   "description": "This is one of the three pasta dishes that I usually cook. It's a Russian pasta\nrecipe that is fast and easy to make and is quite tasty.",
@@ -26808,6 +28334,82 @@
   }
  },
  {
+  "id": "pork-chops-with-apples",
+  "title": "Pork Chops with Apples and Onions",
+  "description": "Seared pork chops with a quick pan sauce of apples, onion and mustard.",
+  "tags": [
+   "american",
+   "budget",
+   "pork",
+   "dinner"
+  ],
+  "kind": "meal",
+  "cuisines": [
+   "american"
+  ],
+  "meals": [
+   "dinner"
+  ],
+  "prepMinutes": 10,
+  "cookMinutes": 25,
+  "servings": {
+   "min": 4,
+   "max": 4
+  },
+  "servingsRaw": "4",
+  "ingredients": [
+   {
+    "name": null,
+    "items": [
+     "700 g (4 medium) pork chops, boneless",
+     "1 1/4 tsp salt",
+     "1/2 tsp black pepper",
+     "2 tbsp olive oil",
+     "200 g (1 large) onion, sliced",
+     "300 g (2 medium) apples, sliced",
+     "1 tsp thyme",
+     "180 ml (3/4 cup) water",
+     "1 tbsp mustard",
+     "1 tbsp butter"
+    ]
+   }
+  ],
+  "directions": [
+   "Season the chops with 1 tsp of the salt and the pepper. Heat the oil in a wide pan over medium-high heat and brown the chops for 3 minutes on each side. Lift them out.",
+   "Fry the onion in the same pan for 6 minutes until soft and golden.",
+   "Add the apples, thyme and the rest of the salt. Fry for 4 minutes.",
+   "Stir in the water and mustard and scrape up the brown bits.",
+   "Return the chops and simmer for 4 to 6 minutes, until they reach 145°F (63°C) in the middle. Stir in the butter and rest for 3 minutes."
+  ],
+  "notes": [
+   "Notes:",
+   "Firm apples keep their shape. Soft ones turn to sauce, which also works.",
+   "Mustard is a packaged product. Read its label."
+  ],
+  "links": [],
+  "image": null,
+  "source": {
+   "repo": "Plain Recipes",
+   "url": "",
+   "license": "CC0 1.0 (public domain)",
+   "commit": "",
+   "author": "AI, for this app"
+  },
+  "nutrition": {
+   "perServing": {
+    "kcal": 493,
+    "carbs": 15,
+    "fiber": 3,
+    "protein": 35
+   },
+   "confidence": "low",
+   "reasons": [
+    "assumes Pork, fresh, loin, whole, separable lean and fat, raw",
+    "assumes Mustard, prepared, yellow"
+   ]
+  }
+ },
+ {
   "id": "portuguese-creamy-cod",
   "title": "Portuguese Creamy Cod",
   "description": "Called Bacalhau com Natas in Portuguese, this is a traditional Portuguese dish.",
@@ -26896,6 +28498,77 @@
     "\"olive oil\" appears only in the directions",
     "\"oil\" appears only in the directions"
    ]
+  }
+ },
+ {
+  "id": "potato-egg-hash",
+  "title": "Potato and Egg Hash",
+  "description": "Crisp potatoes, peppers and onion with eggs cooked right in the pan.",
+  "tags": [
+   "american",
+   "budget",
+   "breakfast",
+   "eggs",
+   "potatoes"
+  ],
+  "kind": "breakfast",
+  "cuisines": [
+   "american"
+  ],
+  "meals": [
+   "breakfast"
+  ],
+  "prepMinutes": 10,
+  "cookMinutes": 30,
+  "servings": {
+   "min": 3,
+   "max": 3
+  },
+  "servingsRaw": "3",
+  "ingredients": [
+   {
+    "name": null,
+    "items": [
+     "700 g (1 1/2 lb) potatoes, in 1 cm cubes",
+     "3 tbsp vegetable oil",
+     "150 g (1 medium) onion, chopped",
+     "150 g (1 medium) red bell pepper, chopped",
+     "2 cloves garlic, chopped",
+     "1 tsp smoked paprika",
+     "1 1/4 tsp salt",
+     "1/2 tsp black pepper",
+     "6 eggs"
+    ]
+   }
+  ],
+  "directions": [
+   "Heat the oil in a wide pan over medium-high heat. Spread the potatoes in one layer and fry for 12 minutes, turning them only twice, until crisp.",
+   "Add the onion and bell pepper and fry for 7 minutes until soft.",
+   "Add the garlic, paprika, salt and pepper and fry for 1 minute until fragrant.",
+   "Make 6 hollows and crack an egg into each. Cover and cook over low heat for 5 to 6 minutes, until the whites and yolks are firm."
+  ],
+  "notes": [
+   "Notes:",
+   "Dry the potato cubes with a towel first. Wet potatoes do not crisp."
+  ],
+  "links": [],
+  "image": null,
+  "source": {
+   "repo": "Plain Recipes",
+   "url": "",
+   "license": "CC0 1.0 (public domain)",
+   "commit": "",
+   "author": "AI, for this app"
+  },
+  "nutrition": {
+   "perServing": {
+    "kcal": 479,
+    "carbs": 50,
+    "fiber": 7,
+    "protein": 19
+   },
+   "confidence": "medium",
+   "reasons": []
   }
  },
  {
@@ -28829,6 +30502,84 @@
   }
  },
  {
+  "id": "red-beans-and-rice",
+  "title": "Red Beans and Rice",
+  "description": "Louisiana-style kidney beans simmered with smoked sausage until the sauce thickens by itself, served over rice.",
+  "tags": [
+   "american",
+   "cajun",
+   "budget",
+   "beans",
+   "rice",
+   "dinner"
+  ],
+  "kind": "meal",
+  "cuisines": [
+   "american",
+   "cajun"
+  ],
+  "meals": [
+   "dinner"
+  ],
+  "prepMinutes": 15,
+  "cookMinutes": 45,
+  "servings": {
+   "min": 6,
+   "max": 6
+  },
+  "servingsRaw": "6",
+  "ingredients": [
+   {
+    "name": null,
+    "items": [
+     "300 g (10 oz) smoked sausage, sliced",
+     "1 tbsp vegetable oil",
+     "150 g (1 medium) onion, chopped",
+     "150 g (1 medium) bell pepper, chopped",
+     "100 g (2 stalks) celery, chopped",
+     "3 cloves garlic, chopped",
+     "1 tsp paprika",
+     "1 tsp thyme",
+     "1/4 tsp cayenne pepper",
+     "2 bay leaves",
+     "850 g (two 15 oz cans) canned kidney beans, drained and rinsed",
+     "600 ml (2 1/2 cups) water",
+     "1/2 tsp salt",
+     "370 g (2 cups) white rice, uncooked"
+    ]
+   }
+  ],
+  "directions": [
+   "Heat the oil in a wide pot over medium heat. Brown the sausage for 6 minutes and lift it out.",
+   "Fry the onion, bell pepper and celery in the same pot for 8 minutes until soft.",
+   "Add the garlic, paprika, thyme and cayenne. Fry for 1 minute until fragrant.",
+   "Add the beans, water, bay leaves, salt and sausage. Simmer uncovered for 30 minutes, stirring now and then.",
+   "Meanwhile cook the rice according to the package.",
+   "Mash some of the beans against the side of the pot until the sauce is thick. Take out the bay leaves and serve over the rice."
+  ],
+  "notes": [
+   "Notes:",
+   "Smoked sausage is a mixed product. Read its label.",
+   "The beans taste better on the second day. They freeze well without the rice."
+  ],
+  "links": [],
+  "image": null,
+  "source": {
+   "repo": "Plain Recipes",
+   "url": "",
+   "license": "CC0 1.0 (public domain)",
+   "commit": "",
+   "author": "AI, for this app"
+  },
+  "nutrition": {
+   "perServing": null,
+   "confidence": null,
+   "reasons": [
+    "no reliable nutrition match for \"sausage\""
+   ]
+  }
+ },
+ {
   "id": "red-lentil-dahl",
   "title": "Red Lentil Dahl",
   "description": "",
@@ -29777,6 +31528,84 @@
   }
  },
  {
+  "id": "salisbury-steak",
+  "title": "Salisbury Steak with Mushroom Gravy",
+  "description": "Ground beef patties simmered in an onion and mushroom gravy made from scratch.",
+  "tags": [
+   "american",
+   "budget",
+   "beef",
+   "dinner"
+  ],
+  "kind": "meal",
+  "cuisines": [
+   "american"
+  ],
+  "meals": [
+   "dinner"
+  ],
+  "prepMinutes": 20,
+  "cookMinutes": 30,
+  "servings": {
+   "min": 4,
+   "max": 4
+  },
+  "servingsRaw": "4",
+  "ingredients": [
+   {
+    "name": null,
+    "items": [
+     "600 g (1 1/3 lb) lean ground beef",
+     "1 egg",
+     "40 g (1/2 cup) breadcrumbs",
+     "1 tbsp tomato paste",
+     "1 1/2 tsp salt",
+     "1/2 tsp black pepper",
+     "2 tbsp vegetable oil",
+     "150 g (1 medium) onion, sliced",
+     "250 g (9 oz) mushrooms, sliced",
+     "2 tbsp butter",
+     "3 tbsp flour",
+     "480 ml (2 cups) beef broth"
+    ]
+   }
+  ],
+  "directions": [
+   "Mix the beef, egg, breadcrumbs, tomato paste, 1 tsp of the salt and the pepper. Form 4 oval patties.",
+   "Heat the oil in a wide pan over medium-high heat. Brown the patties for 3 minutes on each side and lift them out.",
+   "Fry the onion and mushrooms in the same pan for 9 minutes until golden.",
+   "Melt the butter in the pan and stir in the flour for 1 minute. Pour in the broth little by little, stirring, and add the rest of the salt.",
+   "Return the patties and simmer for 8 to 10 minutes, until they reach 160°F (71°C) in the middle and the gravy is thick."
+  ],
+  "notes": [
+   "Notes:",
+   "Broth and breadcrumbs are packaged products. Read both labels."
+  ],
+  "links": [],
+  "image": null,
+  "source": {
+   "repo": "Plain Recipes",
+   "url": "",
+   "license": "CC0 1.0 (public domain)",
+   "commit": "",
+   "author": "AI, for this app"
+  },
+  "nutrition": {
+   "perServing": {
+    "kcal": 494,
+    "carbs": 19,
+    "fiber": 2,
+    "protein": 37
+   },
+   "confidence": "low",
+   "reasons": [
+    "assumes Beef, ground, 90% lean meat / 10% fat, raw",
+    "assumes Bread, crumbs, dry, grated, plain",
+    "assumes Soup, chicken broth, ready-to-serve"
+   ]
+  }
+ },
+ {
   "id": "salsa",
   "title": "Salsa",
   "description": "",
@@ -30154,6 +31983,75 @@
    "reasons": [
     "servings not stated",
     "cabbage: no quantity"
+   ]
+  }
+ },
+ {
+  "id": "sausage-cabbage-skillet",
+  "title": "Sausage and Cabbage Skillet",
+  "description": "Smoked sausage browned in one pan with cabbage, onion and a sharp mustard finish.",
+  "tags": [
+   "american",
+   "budget",
+   "pork",
+   "dinner"
+  ],
+  "kind": "meal",
+  "cuisines": [
+   "american"
+  ],
+  "meals": [
+   "dinner"
+  ],
+  "prepMinutes": 10,
+  "cookMinutes": 25,
+  "servings": {
+   "min": 4,
+   "max": 4
+  },
+  "servingsRaw": "4",
+  "ingredients": [
+   {
+    "name": null,
+    "items": [
+     "400 g (14 oz) smoked sausage, sliced",
+     "1 tbsp vegetable oil",
+     "150 g (1 medium) onion, sliced",
+     "800 g (1 small head) cabbage, sliced",
+     "1/2 tsp caraway seeds",
+     "1/2 tsp salt",
+     "1/2 tsp black pepper",
+     "60 ml (1/4 cup) water",
+     "1 tbsp mustard",
+     "1 tbsp apple cider vinegar"
+    ]
+   }
+  ],
+  "directions": [
+   "Heat the oil in a large pan over medium-high heat. Brown the sausage for 6 minutes and lift it out.",
+   "Fry the onion in the same pan for 5 minutes until soft.",
+   "Add the cabbage, caraway, salt, pepper and water. Cover and cook for 10 minutes, stirring twice.",
+   "Uncover and fry for 4 minutes until the edges of the cabbage brown.",
+   "Return the sausage, stir in the mustard and vinegar and heat through."
+  ],
+  "notes": [
+   "Notes:",
+   "Smoked sausage and mustard are mixed products. Read both labels."
+  ],
+  "links": [],
+  "image": null,
+  "source": {
+   "repo": "Plain Recipes",
+   "url": "",
+   "license": "CC0 1.0 (public domain)",
+   "commit": "",
+   "author": "AI, for this app"
+  },
+  "nutrition": {
+   "perServing": null,
+   "confidence": null,
+   "reasons": [
+    "no reliable nutrition match for \"sausage\""
    ]
   }
  },
@@ -30742,6 +32640,75 @@
    "reasons": [
     "sweet pepper: no quantity",
     "\"oil\" appears only in the directions"
+   ]
+  }
+ },
+ {
+  "id": "sheet-pan-chicken-thighs",
+  "title": "Sheet-Pan Chicken Thighs with Potatoes and Carrots",
+  "description": "Crisp bone-in chicken thighs roasted on one pan with potatoes and carrots underneath.",
+  "tags": [
+   "american",
+   "budget",
+   "chicken",
+   "dinner"
+  ],
+  "kind": "meal",
+  "cuisines": [
+   "american"
+  ],
+  "meals": [
+   "dinner"
+  ],
+  "prepMinutes": 15,
+  "cookMinutes": 45,
+  "servings": {
+   "min": 4,
+   "max": 4
+  },
+  "servingsRaw": "4",
+  "ingredients": [
+   {
+    "name": null,
+    "items": [
+     "1 kg (2 1/4 lb) chicken thighs, bone-in",
+     "700 g (1 1/2 lb) potatoes, in 2 cm chunks",
+     "350 g (12 oz) carrots, in thick slices",
+     "3 tbsp olive oil",
+     "2 tsp paprika",
+     "1 tsp thyme",
+     "1 1/2 tsp salt",
+     "1/2 tsp black pepper",
+     "1 lemon, in wedges"
+    ]
+   }
+  ],
+  "directions": [
+   "Heat the oven to 425°F (220°C).",
+   "Toss the potatoes and carrots on a large sheet pan with 2 tbsp of the oil and half of the salt.",
+   "Pat the chicken dry. Rub it with the rest of the oil and salt, the paprika, thyme and pepper. Set it skin side up on the potatoes and carrots.",
+   "Roast for 40 to 45 minutes, until the chicken reaches 165°F (74°C) next to the bone and the potatoes are soft.",
+   "Rest for 5 minutes and serve with the lemon."
+  ],
+  "notes": [
+   "Notes:",
+   "Dry skin turns crisp. Wet skin steams.",
+   "Bone-in thighs usually cost less than breast and are harder to overcook."
+  ],
+  "links": [],
+  "image": null,
+  "source": {
+   "repo": "Plain Recipes",
+   "url": "",
+   "license": "CC0 1.0 (public domain)",
+   "commit": "",
+   "author": "AI, for this app"
+  },
+  "nutrition": {
+   "perServing": null,
+   "confidence": null,
+   "reasons": [
+    "chicken thigh: edible share unknown (bone-in or skin-on)"
    ]
   }
  },
@@ -31769,6 +33736,77 @@
     "optional, not counted: lemon juice",
     "optional, not counted: cheese",
     "optional, not counted: egg"
+   ]
+  }
+ },
+ {
+  "id": "sloppy-joes",
+  "title": "Sloppy Joes",
+  "description": "Ground beef in a sweet and tangy tomato sauce on a bun, made without a canned sauce.",
+  "tags": [
+   "american",
+   "budget",
+   "beef",
+   "dinner"
+  ],
+  "kind": "meal",
+  "cuisines": [
+   "american"
+  ],
+  "meals": [
+   "dinner"
+  ],
+  "prepMinutes": 10,
+  "cookMinutes": 25,
+  "servings": {
+   "min": 6,
+   "max": 6
+  },
+  "servingsRaw": "6",
+  "ingredients": [
+   {
+    "name": null,
+    "items": [
+     "600 g (1 1/3 lb) lean ground beef",
+     "150 g (1 medium) onion, finely chopped",
+     "150 g (1 medium) bell pepper, finely chopped",
+     "2 cloves garlic, chopped",
+     "3 tbsp tomato paste",
+     "400 g (14 oz) canned tomatoes, crushed",
+     "1 tbsp brown sugar",
+     "1 tbsp apple cider vinegar",
+     "2 tsp chili powder",
+     "1 tsp salt",
+     "6 hamburger buns"
+    ]
+   }
+  ],
+  "directions": [
+   "Brown the beef in a wide pan over medium-high heat for 8 minutes, breaking it up, until no pink is left. Drain off most of the fat.",
+   "Add the onion and bell pepper and fry for 6 minutes until soft.",
+   "Add the garlic and tomato paste and fry for 1 minute.",
+   "Stir in the tomatoes, sugar, vinegar, chili powder and salt. Simmer for 10 minutes until thick.",
+   "Toast the buns and fill them."
+  ],
+  "notes": [
+   "Notes:",
+   "Buns and chili powder are packaged products. Read both labels.",
+   "To stretch it, add a drained can of lentils with the tomatoes."
+  ],
+  "links": [],
+  "image": null,
+  "source": {
+   "repo": "Plain Recipes",
+   "url": "",
+   "license": "CC0 1.0 (public domain)",
+   "commit": "",
+   "author": "AI, for this app"
+  },
+  "nutrition": {
+   "perServing": null,
+   "confidence": null,
+   "reasons": [
+    "no reliable nutrition match for \"hamburger bun\""
    ]
   }
  },
@@ -35023,6 +37061,83 @@
   }
  },
  {
+  "id": "sweet-potato-black-bean-tacos",
+  "title": "Sweet Potato and Black Bean Tacos",
+  "description": "Roasted sweet potato and black beans in corn tortillas with a lime yogurt sauce.",
+  "tags": [
+   "mexican",
+   "budget",
+   "beans",
+   "dinner"
+  ],
+  "kind": "meal",
+  "cuisines": [
+   "mexican"
+  ],
+  "meals": [
+   "dinner"
+  ],
+  "prepMinutes": 15,
+  "cookMinutes": 25,
+  "servings": {
+   "min": 4,
+   "max": 4
+  },
+  "servingsRaw": "4",
+  "ingredients": [
+   {
+    "name": null,
+    "items": [
+     "700 g (2 medium) sweet potatoes, in 2 cm cubes",
+     "2 tbsp olive oil",
+     "2 tsp cumin",
+     "1 tsp smoked paprika",
+     "1 tsp salt",
+     "425 g (15 oz) canned black beans, drained and rinsed",
+     "120 g (1/2 cup) plain yogurt",
+     "2 tbsp lime juice",
+     "8 corn tortillas",
+     "150 g (2 cups) cabbage, thinly sliced",
+     "2 tbsp cilantro, chopped"
+    ]
+   }
+  ],
+  "directions": [
+   "Heat the oven to 425°F (220°C). Toss the sweet potatoes on a sheet pan with the oil, cumin, paprika and 3/4 tsp of the salt.",
+   "Roast for 20 minutes, turning once, until soft and brown at the edges.",
+   "Add the beans to the pan and roast for 5 minutes until hot.",
+   "Stir the yogurt, lime juice and the rest of the salt together.",
+   "Warm the tortillas. Fill them with the sweet potatoes, beans, cabbage, sauce and cilantro."
+  ],
+  "notes": [
+   "Notes:",
+   "Leave out the yogurt and squeeze lime over the tacos for a dairy-free version."
+  ],
+  "links": [],
+  "image": null,
+  "source": {
+   "repo": "Plain Recipes",
+   "url": "",
+   "license": "CC0 1.0 (public domain)",
+   "commit": "",
+   "author": "AI, for this app"
+  },
+  "nutrition": {
+   "perServing": {
+    "kcal": 493,
+    "carbs": 88,
+    "fiber": 19,
+    "protein": 17
+   },
+   "confidence": "low",
+   "reasons": [
+    "assumes Beans, black, mature seeds, cooked, boiled, without salt",
+    "assumes Yogurt, plain, whole milk",
+    "assumes Tortillas, ready-to-bake or -fry, corn"
+   ]
+  }
+ },
+ {
   "id": "tabouleh",
   "title": "Tabouleh",
   "description": "",
@@ -36899,6 +39014,84 @@
   }
  },
  {
+  "id": "tuna-noodle-casserole",
+  "title": "Tuna Noodle Casserole",
+  "description": "Pasta, canned tuna and peas in a simple white sauce, baked under a crisp top. No canned soup.",
+  "tags": [
+   "american",
+   "budget",
+   "fish",
+   "pasta",
+   "dinner"
+  ],
+  "kind": "meal",
+  "cuisines": [
+   "american"
+  ],
+  "meals": [
+   "dinner"
+  ],
+  "prepMinutes": 15,
+  "cookMinutes": 35,
+  "servings": {
+   "min": 5,
+   "max": 5
+  },
+  "servingsRaw": "5",
+  "ingredients": [
+   {
+    "name": null,
+    "items": [
+     "300 g (10 oz) pasta",
+     "40 g (3 tbsp) butter",
+     "30 g (1/4 cup) flour",
+     "600 ml (2 1/2 cups) milk",
+     "1 tsp salt",
+     "1/2 tsp black pepper",
+     "1 tsp mustard",
+     "280 g (two 5 oz cans) canned tuna in water, drained",
+     "200 g (1 1/2 cups) frozen peas",
+     "120 g (1 cup) cheddar, grated",
+     "40 g (1/2 cup) breadcrumbs"
+    ]
+   }
+  ],
+  "directions": [
+   "Heat the oven to 375°F (190°C). Cook the pasta for 2 minutes less than the package says and drain it.",
+   "Melt the butter in the same pot over medium heat. Stir in the flour for 1 minute.",
+   "Pour in the milk little by little, whisking. Simmer for 4 minutes until thick. Stir in the salt, pepper and mustard.",
+   "Fold in the pasta, tuna, peas and two thirds of the cheddar. Spread it in a baking dish.",
+   "Sprinkle the breadcrumbs and the rest of the cheddar over the top. Bake for 20 minutes, until it bubbles and the top is golden."
+  ],
+  "notes": [
+   "Notes:",
+   "Breadcrumbs and mustard are packaged products. Read both labels."
+  ],
+  "links": [],
+  "image": null,
+  "source": {
+   "repo": "Plain Recipes",
+   "url": "",
+   "license": "CC0 1.0 (public domain)",
+   "commit": "",
+   "author": "AI, for this app"
+  },
+  "nutrition": {
+   "perServing": {
+    "kcal": 585,
+    "carbs": 67,
+    "fiber": 4,
+    "protein": 32
+   },
+   "confidence": "low",
+   "reasons": [
+    "assumes Mustard, prepared, yellow",
+    "assumes Fish, tuna, light, canned in water, drained solids (Includes foods for USDA's Food Distribution Program)",
+    "assumes Bread, crumbs, dry, grated, plain"
+   ]
+  }
+ },
+ {
   "id": "tuna-sub",
   "title": "Tuna Sub",
   "description": "Use the best tuna you can find. I like oil-packed but water is OK. Someone you know has a tuna salad recipe.",
@@ -37064,6 +39257,87 @@
     "no reliable nutrition match for \"cheese\"",
     "no reliable nutrition match for \"spinach leaf\"",
     "frying fat: absorbed amount unknown"
+   ]
+  }
+ },
+ {
+  "id": "turkey-bean-chili",
+  "title": "Turkey and Bean Chili",
+  "description": "A lean one-pot chili that stretches one pack of ground turkey to six bowls.",
+  "tags": [
+   "american",
+   "budget",
+   "turkey",
+   "beans",
+   "dinner"
+  ],
+  "kind": "meal",
+  "cuisines": [
+   "american"
+  ],
+  "meals": [
+   "dinner"
+  ],
+  "prepMinutes": 15,
+  "cookMinutes": 45,
+  "servings": {
+   "min": 6,
+   "max": 6
+  },
+  "servingsRaw": "6",
+  "ingredients": [
+   {
+    "name": null,
+    "items": [
+     "1 tbsp vegetable oil",
+     "200 g (1 large) onion, chopped",
+     "150 g (1 medium) red bell pepper, chopped",
+     "4 cloves garlic, chopped",
+     "500 g (18 oz) ground turkey",
+     "2 tbsp chili powder",
+     "2 tsp cumin",
+     "1 tsp oregano",
+     "1 1/2 tsp salt",
+     "800 g (28 oz) canned tomatoes, crushed",
+     "425 g (15 oz) canned kidney beans, drained and rinsed",
+     "425 g (15 oz) canned black beans, drained and rinsed",
+     "240 ml (1 cup) water"
+    ]
+   }
+  ],
+  "directions": [
+   "Heat the oil in a large pot over medium heat. Fry the onion and bell pepper for 8 minutes until soft.",
+   "Add the garlic and fry for 1 minute until fragrant.",
+   "Add the turkey and break it up. Cook for 8 minutes, until no pink is left and it reaches 165°F (74°C).",
+   "Stir in the chili powder, cumin, oregano and salt for 1 minute.",
+   "Add the tomatoes, beans and water. Simmer uncovered for 25 minutes until thick."
+  ],
+  "notes": [
+   "Notes:",
+   "Read the label of the chili powder. Many brands add garlic and salt.",
+   "Freeze single portions for quick lunches."
+  ],
+  "links": [],
+  "image": null,
+  "source": {
+   "repo": "Plain Recipes",
+   "url": "",
+   "license": "CC0 1.0 (public domain)",
+   "commit": "",
+   "author": "AI, for this app"
+  },
+  "nutrition": {
+   "perServing": {
+    "kcal": 371,
+    "carbs": 43,
+    "fiber": 14,
+    "protein": 31
+   },
+   "confidence": "low",
+   "reasons": [
+    "assumes Turkey, Ground, raw",
+    "assumes Beans, kidney, all types, mature seeds, cooked, boiled, without salt",
+    "assumes Beans, black, mature seeds, cooked, boiled, without salt"
    ]
   }
  },

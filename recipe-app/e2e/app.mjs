@@ -139,7 +139,7 @@ await step('own recipe goes through the same scan', async () => {
 });
 await step('a pasted recipe is sorted, checked and saved', async () => {
   await nav('Browse'); await page.getByRole('link', { name: 'Add recipe' }).click();
-  await page.getByRole('link', { name: 'Paste a recipe instead' }).click();
+  await page.getByRole('link', { name: 'Import or paste a recipe' }).click();
   await page.fill('#paste', 'Pasted Lemon Chicken\nhttps://example.com/lemon\nPrep Time: 10 mins\nCook Time: 25 mins\nServes 4\n\nIngredients\n\n• 600 g chicken thighs\n• 2 tbsp butter\n\nInstructions\n1. Melt the butter.\n2. Fry the chicken for 20 minutes.\n\nNotes\nGood with rice.');
   await main.getByText('Found 2 ingredients and 2 steps.').waitFor();
   await shot('7-paste');
@@ -151,6 +151,30 @@ await step('a pasted recipe is sorted, checked and saved', async () => {
   await shot('7-paste-check');
   await page.getByRole('button', { name: 'Save recipe' }).click();
   await main.getByText('From: https://example.com/lemon').waitFor();
+});
+await step('a saved page is imported, with and without its structured copy', async () => {
+  const card = `<div class="wprm-recipe-container"><h2 class="wprm-recipe-name">Saved Bean Bake</h2><span class="wprm-recipe-author">Test Author</span><div class="wprm-recipe-summary">Beans &amp; rice.</div>
+    <span class="wprm-recipe-prep_time-minutes">15<span class="sr-only"> minutes</span></span><span class="wprm-recipe-cook_time-hours">1</span><span class="wprm-recipe-cook_time-minutes">5</span><span class="wprm-recipe-servings">6</span><span class="wprm-recipe-cuisine">American</span>
+    <div class="wprm-recipe-ingredient-group"><h4 class="wprm-recipe-group-name">Topping</h4><ul><li class="wprm-recipe-ingredient"><span>▢ </span><span>½</span> <span>cup</span> <span>cheddar</span></li><li class="wprm-recipe-ingredient"><span>2</span> <span>cans</span> <span>black beans</span></li></ul></div>
+    <div class="wprm-recipe-instruction-group"><ul><li><div class="wprm-recipe-instruction-text">Heat the oven to 375°F.</div></li><li><div class="wprm-recipe-instruction-text">Bake the beans for 1 hour.</div></li></ul></div>
+    <div class="wprm-recipe-notes">Garnish with chopped walnuts.</div><span class="wprm-nutrition-label-text-nutrition-container"><span>Calories: </span><span>310</span><span>kcal</span></span></div>`;
+  const other = '<nav>Ingredients</nav><h1>Plain Site Stew</h1><p>A long story about autumn.</p><div class="card"><h2>Ingredients</h2><ul><li>1 lb beef</li><li>2 carrots</li></ul><h2>Instructions</h2><ol><li>Brown the beef.</li><li>Simmer with the carrots.</li></ol></div><h2>Comments</h2><p>Loved it with cashews!</p>';
+  const ld = '<script type="application/ld+json">{"@type":"Recipe","name":"Structured Soup","recipeIngredient":["1 egg"],"recipeInstructions":"Boil the egg.","author":{"name":"Someone"}}</script>';
+  // The .mhtml files come from Chromium itself, as saved on a phone.
+  const mhtml = async (html) => { const p = await ctx.newPage(); await p.route('https://example.com/**', (r) => r.fulfill({ contentType: 'text/html; charset=utf-8', body: `<html><body>${html}</body></html>` })); await p.goto('https://example.com/saved'); const c = await ctx.newCDPSession(p); const { data } = await c.send('Page.captureSnapshot', { format: 'mhtml' }); await p.close(); return data; };
+  const load = async (name, text) => {
+    await page.goto(`${base}#/paste`); await main.getByRole('heading', { name: 'Import a recipe' }).waitFor();
+    await page.setInputFiles('#page-file', { name, mimeType: 'application/octet-stream', buffer: Buffer.from(text) });
+    await main.getByText('Compare this with the original').waitFor();
+    return page.evaluate(() => ['title', 'author', 'prep', 'cook', 'serves', 'cuisine-in', 'ingredients', 'directions', 'notes', 'url'].map((i) => document.getElementById(i).value).join('|'));
+  };
+  const m = await mhtml(ld + card); assert(!m.includes('ld+json'));
+  assert.equal(await load('a.mhtml', m), 'Saved Bean Bake|Test Author|15|65|6|american|Topping:\n½ cup cheddar\n2 cans black beans|Heat the oven to 375°F.\nBake the beans for 1 hour.|Garnish with chopped walnuts.\nNutrition per serving according to the website: calories 310kcal.|https://example.com/saved');
+  await shot('23-import');
+  assert.equal(await load('b.mhtml', await mhtml(other)), 'Plain Site Stew||||||1 lb beef\n2 carrots|Brown the beef.\nSimmer with the carrots.||https://example.com/saved');
+  assert.equal(await load('c.html', `<html>${ld}<body><h1>x</h1></body></html>`), 'Structured Soup|Someone|||||1 egg|Boil the egg.||');
+  await page.goto(`${base}#/paste`); await main.getByRole('heading', { name: 'Import a recipe' }).waitFor();
+  await page.setInputFiles('#page-file', { name: 'd.html', mimeType: 'text/html', buffer: Buffer.from('<p>Nothing here</p>') }); await main.getByText('No recipe was found').waitFor(); await shot('23-import-none');
 });
 await step('recipes written for the app say so', async () => {
   await page.goto(`${base}#/recipe/gyudon`);

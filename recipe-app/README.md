@@ -28,7 +28,8 @@ cd android && PLAIN_RECIPES_KEYSTORE=/path/to/keystore.properties ./gradlew asse
 - `src/core/allergens.ts`: scans title, description, ingredients, directions, notes and linked recipes.
 - `src/core/raw.ts`: decides whether onion and garlic are clearly cooked.
 - `data/additions/*.txt`: what this app adds to recipes (amounts, steps, tips, corrections). `pipeline/additions.ts` explains the format. Scanned like the recipe; can only make a result stricter.
-- `data/originals.md`: 30 Mexican, Thai and Japanese recipes written by AI for this app. Not kitchen-tested; the app says so on each page.
+- `data/originals.md`: 60 recipes (30 Mexican, Thai and Japanese, 30 low-cost meals tagged `budget`) written by AI for this app. Not kitchen-tested; the app says so on each page.
+- `src/core/page.ts`: reads one recipe from a web page the user saved (.mhtml or .html). It fetches nothing.
 - `src/core/paste.ts`: sorts pasted recipe text into the form. Everything it leaves out is listed on the screen.
 - `data/photos.json`: photos from Wikimedia Commons with author, license, page and checksum, for recipes without their own.
 - `src/core/filter.ts`: the single gate used by every list, the planner and the shopping list.

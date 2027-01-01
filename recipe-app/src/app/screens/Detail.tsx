@@ -180,7 +180,7 @@ export function Detail({ id }: { id: string }) {
       <Styles j={j} />
 
       <h2 className="h2">Source</h2>
-      {mine ? <p className="break-words">Added by you.{r.source.url && ` From: ${r.source.url}`}</p> : original ? <p className="text-sm text-dim">Written by AI for this app, based on a traditional dish. License: {r.source.license}.</p> : <p className="break-words text-sm text-dim">By {r.source.author}. From {r.source.repo}. License: {r.source.license}. {r.source.url}</p>}
+      {mine ? <p className="break-words">Added by you.{r.source.author !== 'You' && ` By ${r.source.author}.`}{r.source.url && ` From: ${r.source.url}`}</p> : original ? <p className="text-sm text-dim">Written by AI for this app, based on a traditional dish. License: {r.source.license}.</p> : <p className="break-words text-sm text-dim">By {r.source.author}. From {r.source.repo}. License: {r.source.license}. {r.source.url}</p>}
       <PhotoCredit id={r.id} />
     </article>
   );
