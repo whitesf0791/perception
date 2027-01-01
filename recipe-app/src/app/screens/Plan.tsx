@@ -5,7 +5,7 @@ import { SLOTS, type PlanEntry, type Slot } from '../../core/types.ts';
 import { cap } from '../labels.ts';
 import { dayName, dropEntry, newId, saveEntry, shortDate, today, usePlan, weekFrom } from '../plan.ts';
 import { useStore } from '../store.tsx';
-import { FavoriteMark, Photo, RecipeList, Status } from '../ui.tsx';
+import { BackButton, closeSheet, FavoriteMark, Photo, RecipeList, Sheet, Status } from '../ui.tsx';
 
 export const TIMES = [0.5, 1, 1.5, 2, 3, 4];
 export const timesLabel = (n: number) => (n === 0.5 ? 'Half' : n === 1 ? 'As written' : `${String(n).replace('.5', '½')} times`);
@@ -53,13 +53,15 @@ function EntryForm({ entry, submit, onDone, onCancel }: { entry: Omit<PlanEntry,
 
 const slotFor = (j: Judged): Slot => (j.recipe.kind === 'breakfast' || j.recipe.meals.includes('breakfast') ? 'breakfast' : MAIN_KINDS.has(j.recipe.kind) ? 'dinner' : 'snack');
 
-export function AddToPlan({ j }: { j: Judged }) {
-  const { settings } = useStore();
-  const [open, setOpen] = useState(false);
+export function PlanSheet({ j, onClose }: { j: Judged; onClose: () => void }) {
   const [done, setDone] = useState<PlanEntry | null>(null);
-  if (!allowed(j, settings)) return <p className="self-center text-dim">Hidden by your filter, so it cannot be planned.</p>;
-  if (open) return <EntryForm entry={{ date: today(), slot: slotFor(j), recipeId: j.recipe.id, times: 1 }} submit="Add to plan" onDone={(e) => { setDone(e); setOpen(false); }} onCancel={() => setOpen(false)} />;
-  return <><button className="btn" onClick={() => { setDone(null); setOpen(true); }}>Add to plan</button>{done && <p role="status" className="w-full">Planned for {dayName(done.date)}, {shortDate(done.date)}. <a className="text-beet underline" href={`#/plan/${done.date}`}>Open plan</a></p>}</>;
+  return (
+    <Sheet title={done ? 'Planned' : 'Add to plan'} onClose={onClose}>
+      {done
+        ? <><p role="status">Planned for {dayName(done.date)}, {shortDate(done.date)}.</p><div className="mt-4 flex gap-3"><a className="btn btn-main flex-1" href={`#/plan/${done.date}`}>Open plan</a><button className="btn flex-1" onClick={() => closeSheet()}>Done</button></div></>
+        : <EntryForm entry={{ date: today(), slot: slotFor(j), recipeId: j.recipe.id, times: 1 }} submit="Add to plan" onDone={setDone} />}
+    </Sheet>
+  );
 }
 
 function Meal({ e }: { e: PlanEntry }) {
@@ -130,7 +132,7 @@ export function PickMeal({ date }: { date: string }) {
   const day = /^\d{4}-\d\d-\d\d$/.test(date) ? date : today();
   return (
     <>
-      <button className="btn mb-3" onClick={() => (picked ? setPicked(null) : history.back())}>Back</button>
+      <BackButton onClick={() => (picked ? setPicked(null) : history.back())} />
       <h1 className="h1">{j ? j.recipe.title : `Meal for ${dayName(day)}`}</h1>
       {j ? <EntryForm entry={{ date: day, slot: slotFor(j), recipeId: j.recipe.id, times: 1 }} submit="Add to plan" onDone={() => history.back()} />
         : <>

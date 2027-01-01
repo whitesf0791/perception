@@ -11,10 +11,10 @@ import { PickMeal, Plan } from './screens/Plan.tsx';
 import { About, BackupScreen, Limits, Profile } from './screens/Profile.tsx';
 import { Shopping } from './screens/Shopping.tsx';
 import { StoreProvider, useStore } from './store.tsx';
-import { useRoute } from './ui.tsx';
+import { closeSheet, Icon, Star, useRoute } from './ui.tsx';
 import './style.css';
 
-const TABS = [['', 'Browse'], ['favorites', 'Favorites'], ['plan', 'Plan'], ['profile', 'Profile']] as const;
+const TABS = [['', 'Browse', 'browse'], ['favorites', 'Favorites', null], ['plan', 'Plan', 'plan'], ['profile', 'Profile', 'profile']] as const;
 
 function Shell() {
   const route = useRoute();
@@ -33,8 +33,8 @@ function Shell() {
       <main hidden={!!screen} className="min-h-0 flex-1 overflow-y-auto"><div className="mx-auto max-w-2xl px-4 pt-4 pb-8"><Browse /></div></main>
       {screen && <main key={route} className="min-h-0 flex-1 overflow-y-auto"><div className="mx-auto max-w-2xl px-4 pt-4 pb-8">{screen}</div></main>}
       <nav className="flex border-t border-line bg-bg pb-[var(--safe-area-inset-bottom,env(safe-area-inset-bottom))]">
-        {TABS.map(([k, label]) => (
-          <a key={k} href={`#/${k}`} aria-current={tab === k ? 'page' : undefined} className={`flex min-h-14 flex-1 items-center justify-center text-sm ${tab === k ? 'border-t-3 border-beet font-bold text-beet' : 'border-t-3 border-transparent text-dim'}`}>{label}</a>
+        {TABS.map(([k, label, icon]) => (
+          <a key={k} href={`#/${k}`} aria-current={tab === k ? 'page' : undefined} className={`flex min-h-16 flex-1 flex-col items-center justify-center gap-1 text-xs ${tab === k ? 'font-bold text-beet' : 'font-medium text-dim'}`}><span className={`flex h-8 w-16 items-center justify-center rounded-full ${tab === k ? 'bg-pill' : ''}`}>{icon ? <Icon name={icon} /> : <Star on={tab === k} />}</span><span>{label}</span></a>
         ))}
       </nav>
     </div>
@@ -49,7 +49,7 @@ class Guard extends Component<{ children: ReactNode }, { error: string | null }>
   override render() { return this.state.error ? <Message>The app hit an error and stopped so that it does not show unfiltered recipes. Close and reopen it. Details: {this.state.error}</Message> : this.props.children; }
 }
 
-if (Capacitor.isNativePlatform()) void Native.addListener('backButton', ({ canGoBack }) => { if (canGoBack) history.back(); else void Native.exitApp(); });
+if (Capacitor.isNativePlatform()) void Native.addListener('backButton', ({ canGoBack }) => { if (closeSheet()) return; if (canGoBack) history.back(); else void Native.exitApp(); });
 
 createRoot(document.getElementById('root')!).render(
   <Guard>

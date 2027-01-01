@@ -23,12 +23,16 @@ page.on('pageerror', (e) => errors.push(String(e)));
 page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
 page.on('request', (r) => { if (!r.url().startsWith(base) && !/^(blob|data):/.test(r.url())) outside.push(r.url()); });
 const shot = async (n) => {
+  if (await page.locator('dialog').count()) await page.waitForTimeout(300);
   const wide = await page.evaluate(() => [...document.querySelectorAll('main:not([hidden])')].some((m) => m.scrollWidth > m.clientWidth));
   assert(!wide, `${n} scrolls sideways`);
   if (shots) await page.screenshot({ path: path.join(shots, `${n}.png`) });
 };
 const main = page.locator('main:not([hidden])');
 const nav = (n) => page.locator('nav').getByText(n, { exact: true }).click();
+const sheet = page.getByRole('dialog');
+const filters = async () => { await main.getByRole('button', { name: /^Filters/ }).click(); await sheet.getByRole('heading', { name: 'Filters' }).waitFor(); };
+const shut = async () => { await sheet.getByRole('button', { name: 'Close' }).click(); await sheet.waitFor({ state: 'detached' }); };
 const profile = async (n) => { await nav('Profile'); await main.getByRole('link', { name: new RegExp(`^${n}`) }).click(); await main.getByRole('heading', { name: n, exact: true }).waitFor(); };
 const step = async (n, f) => { try { await f(); console.log('ok  ', n); } catch (e) { console.log('FAIL', n, String(e).slice(0, 700)); if (shots) await page.screenshot({ path: path.join(shots, 'fail.png') }); process.exit(1); } };
 
@@ -57,14 +61,32 @@ await step('hidden recipes stay out of search', async () => {
   await shot('2-browse');
 });
 await step('filters', async () => {
-  await page.getByRole('button', { name: /Filters/ }).click();
+  await filters();
   await page.selectOption('#time', '30');
   await page.fill('#ingredient', 'garlic');
   await page.waitForTimeout(200);
   assert(await main.locator('li').count() > 0);
   await shot('3-filters');
-  await page.getByRole('button', { name: 'Clear filters' }).click();
-  await page.getByRole('button', { name: /Filters/ }).click();
+  await sheet.getByRole('button', { name: /^Show \d+ recipes?$/ }).click(); await sheet.waitFor({ state: 'detached' });
+  await main.getByRole('button', { name: 'Filters (2)' }).click();
+  await sheet.getByRole('button', { name: 'Clear all' }).click();
+  await page.keyboard.press('Escape'); await sheet.waitFor({ state: 'detached' });
+  await main.getByRole('button', { name: 'Filters', exact: true }).waitFor();
+  // The scrim closes it too, and leaving the screen never leaves a sheet blocking the next one.
+  await filters(); await page.mouse.click(195, 20); await sheet.waitFor({ state: 'detached' });
+  await filters(); await page.evaluate(() => { location.hash = '/plan'; }); await nav('Browse'); await main.getByRole('heading', { name: 'Recipes' }).waitFor(); assert.equal(await sheet.count(), 0);
+});
+await step('allergy result folds only when nothing was found, app bar stays', async () => {
+  await page.goto(`${base}#/recipe/beef-goulash`);
+  const box = main.locator('details[aria-label="Allergy check"]');
+  await box.getByText('Not a guarantee. Read every label.').waitFor();
+  assert.equal(await main.getByText('cannot detect cross-contamination').isVisible(), false);
+  await shot('18-detail-clean');
+  await box.locator('summary').click(); await main.getByText('cannot detect cross-contamination').waitFor();
+  await main.evaluate((m) => { m.scrollTop = 900; }); await page.waitForTimeout(200);
+  const bar = await page.getByRole('button', { name: 'Add to favorites' }).boundingBox(); assert(bar.y >= 0 && bar.y < 20, `bar at ${bar.y}`);
+  await shot('18-detail-scrolled');
+  for (const id of ['arroz-chaufa', 'caldo-de-pollo', 'soleier']) { await page.goto(`${base}#/recipe/${id}`); await main.locator('[aria-label="Allergy check"]').waitFor(); const t = await main.locator('[aria-label="Allergy check"] p').first().innerText(); assert.equal(await main.locator('details[aria-label="Allergy check"]').count(), t === 'NO MATCH FOUND' ? 1 : 0, id); }
 });
 await step('detail opened directly shows status and trigger text', async () => {
   await page.goto(`${base}#/recipe/arroz-chaufa`);
@@ -175,10 +197,10 @@ await step('plan: add from recipe, pick from day, change, hidden cannot be plann
   await main.getByText('cannot be planned').waitFor();
   await page.goto(`${base}#/recipe/bebek-mropol`);
   await page.getByRole('button', { name: 'Add to plan' }).click();
-  await page.getByLabel('Amount').selectOption('2');
-  await page.getByRole('button', { name: 'Add to plan' }).click();
-  await main.getByText('Planned for Today').waitFor();
-  await nav('Plan');
+  await sheet.getByLabel('Amount').selectOption('2'); await shot('11-plan-sheet');
+  await sheet.getByRole('button', { name: 'Add to plan' }).click();
+  await sheet.getByText('Planned for Today').waitFor(); await sheet.getByRole('button', { name: 'Done' }).click(); await sheet.waitFor({ state: 'detached' });
+  await nav('Plan'); await main.getByRole('heading', { name: 'Plan', exact: true }).waitFor();
   await main.getByText('Bebek Mropol').waitFor();
   await main.getByText('Dinner, 2 times').waitFor();
   await page.getByRole('link', { name: 'Add a meal on Today' }).click();
@@ -223,7 +245,7 @@ await step('limits have no default, then filter', async () => {
   await page.fill('#carbs', '60');
   await shot('9-settings');
   await nav('Browse');
-  await page.getByRole('button', { name: /Filters/ }).click();
+  await filters();
   unlimited = parseInt(await main.getByRole('status').first().innerText());
   await page.getByRole('checkbox', { name: /At most 60 g carbs/ }).check();
   await main.getByText('Within your 60 g carb limit').first().waitFor();
@@ -231,25 +253,24 @@ await step('limits have no default, then filter', async () => {
 await step('cuisine buttons and the exact list share one choice', async () => {
   const count = async () => +(await main.getByRole('status').first().innerText()).match(/^\d+/)[0];
   const until = async (ok) => { for (let i = 0; i < 40; i++) { const n = await count(); if (ok(n)) return n; await page.waitForTimeout(100); } throw new Error(`count stayed at ${await count()}`); };
-  const chip = (n) => main.getByRole('button', { name: n, exact: true });
+  const chip = (n) => sheet.getByRole('button', { name: n, exact: true });
   const limited = await until((n) => n < unlimited);
   await page.getByRole('checkbox', { name: /At most 60 g carbs/ }).uncheck();
   const before = await until((n) => n > limited);
   await chip('All Asian').click(); const it = await until((n) => n > 0 && n < before);
   await chip('Latin American').click(); const both = await until((n) => n > it);
-  await main.getByRole('button', { name: /^Show \d+ desserts/ }).click(); await until((n) => n > both);
+  await shut(); await main.getByRole('button', { name: /^Show \d+ desserts/ }).click(); await until((n) => n > both); await filters();
   await page.getByRole('checkbox', { name: /^Include desserts/ }).uncheck(); await until((n) => n === both);
-  await page.getByRole('button', { name: /Filters/ }).click(); await shot('14-cuisines'); await page.getByRole('button', { name: /Filters/ }).click();
+  await shot('14-cuisines'); await shut(); await shot('14-cuisines-list'); await filters();
   await page.selectOption('#cuisine', 'peruvian'); await until((n) => n > 0 && n < it);
   assert.equal(await chip('All Asian').getAttribute('aria-pressed'), 'false');
   assert.equal(await chip('Peruvian').getAttribute('aria-pressed'), 'true');
   await chip('Clear cuisine').click();
   await until((n) => n === before);
-  await page.getByRole('checkbox', { name: /At most 60 g carbs/ }).check();
+  await page.getByRole('checkbox', { name: /At most 60 g carbs/ }).check(); await shut();
 });
 await step('dietary styles narrow the list and never show a hidden recipe', async () => {
-  await page.getByRole('checkbox', { name: /At most 60 g carbs/ }).uncheck();
-  await page.getByRole('button', { name: /Filters/ }).click();
+  await filters(); await page.getByRole('checkbox', { name: /At most 60 g carbs/ }).uncheck(); await shut();
   const count = async () => +(await main.getByRole('status').first().innerText()).match(/^\d+/)[0];
   const chip = (n) => main.getByRole('button', { name: n, exact: true });
   const before = await count();
@@ -258,15 +279,15 @@ await step('dietary styles narrow the list and never show a hidden recipe', asyn
   assert(await count() > 0);
   await shot('11-styles');
   await chip('Vegetarian').click(); await chip('Low carb').click();
-  await main.getByRole('checkbox', { name: /that need checking/ }).waitFor();
+  await main.getByRole('button', { name: /^\d+ more need checking/ }).click(); await main.getByRole('checkbox', { name: /that need checking/ }).waitFor();
   const veg = await count();
   await main.getByRole('checkbox', { name: /that need checking/ }).check();
   await page.waitForFunction((b) => +document.querySelector('main:not([hidden]) [role=status]').textContent.match(/^\d+/)[0] > b, veg);
-  await chip('Clear dietary style').click();
+  await chip('Clear dietary style').click(); await shut();
   await chip('Low calorie').click();
-  await main.getByText('Enter your own number.').waitFor();
-  await main.getByText('Enter a number above to see recipes.').waitFor();
-  await page.fill('#diet-kcal', '700');
+  await sheet.getByText('Enter your own number.').waitFor(); await shot('12-number');
+  await main.getByText('Open Filters and enter your own number').waitFor();
+  await page.fill('#diet-kcal', '700'); await shut();
   await main.locator('h3').first().waitFor();
   for (const t of await main.locator('li a p').allInnerTexts()) { const m = t.match(/, (\d+) calories/); if (m) assert(+m[1] <= 700); }
   await shot('12-low-calorie');
@@ -275,7 +296,7 @@ await step('dietary styles narrow the list and never show a hidden recipe', asyn
   await shot('13-detail-styles');
   await page.goBack();
   assert.equal(await chip('Low calorie').getAttribute('aria-pressed'), 'true');
-  await chip('Clear dietary style').click();
+  await chip('Low calorie').click();
 });
 await step('profile shows what is set and back returns to it', async () => {
   await nav('Profile');

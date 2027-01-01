@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Trigger } from '../../core/allergens.ts';
 import { DIETS, judgeDiet, type Fit } from '../../core/diets.ts';
 import { adviseSwaps } from '../../core/substitutions.ts';
@@ -6,8 +6,8 @@ import { allowed, cuisinesOf, totalTime, type Judged } from '../../core/filter.t
 import { ORIGINAL, type Field } from '../../core/types.ts';
 import { ALLERGEN_LABEL, cap, DIET_LABEL, LABEL_WARNING, STATUS_HELP, STATUS_STYLE, time } from '../labels.ts';
 import { toggleFavorite, useStore } from '../store.tsx';
-import { Star, Photo, PhotoCredit } from '../ui.tsx';
-import { AddToPlan } from './Plan.tsx';
+import { Icon, Photo, PhotoCredit, PhotoNote, Star } from '../ui.tsx';
+import { PlanSheet } from './Plan.tsx';
 
 const FIELD: Record<Field, string> = { title: 'title', description: 'description', ingredients: 'ingredients', directions: 'directions', notes: 'notes', added: 'text this app added' };
 
@@ -54,8 +54,41 @@ function Styles({ j }: { j: Judged }) {
   );
 }
 
+/** Stays at the top while the recipe scrolls. Shows the title once the large one has scrolled away. */
+function Bar({ j }: { j: Judged }) {
+  const { favorites, settings } = useStore();
+  const { id, title } = j.recipe, on = favorites.has(id);
+  const ref = useRef<HTMLDivElement>(null);
+  const [passed, setPassed] = useState(false);
+  const [planning, setPlanning] = useState(false);
+  useEffect(() => {
+    const h = ref.current!.parentElement!.querySelector('h1')!;
+    const o = new IntersectionObserver(([e]) => setPassed(!e!.isIntersecting), { root: ref.current!.closest('main'), rootMargin: '-56px 0px 0px 0px' });
+    o.observe(h);
+    return () => o.disconnect();
+  }, []);
+  return (
+    <>
+      <div ref={ref} className={`sticky top-0 z-10 -mx-4 -mt-4 flex h-14 items-center bg-bg px-1 ${passed ? 'border-b border-line' : ''}`}>
+        <button className="icon-btn" aria-label="Back" onClick={() => history.back()}><Icon name="back" /></button>
+        <p aria-hidden="true" className="min-w-0 flex-1 truncate px-1 text-lg font-semibold">{passed && title}</p>
+        <button className={`icon-btn ${on ? 'text-star' : ''}`} aria-label={on ? 'Remove from favorites' : 'Add to favorites'} onClick={() => void toggleFavorite(id)}><Star on={on} /></button>
+        {allowed(j, settings) && <button className="icon-btn" aria-label="Add to plan" onClick={() => setPlanning(true)}><Icon name="planAdd" /></button>}
+      </div>
+      {planning && <PlanSheet j={j} onClose={() => setPlanning(false)} />}
+    </>
+  );
+}
+
+/** The allergy result. Only a clean result folds to one line; everything else is always open. */
+function Fold({ fold, className, head, children }: { fold: boolean; className: string; head: ReactNode; children: ReactNode }) {
+  return fold
+    ? <details className={className} aria-label="Allergy check"><summary className="flex cursor-pointer list-none items-center gap-3 p-4 [&::-webkit-details-marker]:hidden"><div className="flex-1">{head}</div><Icon name="down" className="size-6 [details[open]_&]:rotate-180" /></summary><div className="px-4 pb-4">{children}</div></details>
+    : <section className={`${className} p-4`} aria-label="Allergy check">{head}{children}</section>;
+}
+
 export function Detail({ id }: { id: string }) {
-  const { byId, settings: s, favorites, entries } = useStore();
+  const { byId, settings: s, entries } = useStore();
   const j = byId.get(id);
   if (!j) return <p>This recipe no longer exists. <a className="text-beet underline" href="#/">Back to recipes</a></p>;
   const { recipe: r, status, triggers } = j;
@@ -70,18 +103,19 @@ export function Detail({ id }: { id: string }) {
 
   return (
     <article>
-      <button className="btn mb-3" onClick={() => history.back()}>Back</button>
-      <h1 className="h1">{r.title}</h1>
+      <Bar j={j} />
+      <Photo id={r.id} className="-mx-4 h-60 w-[calc(100%+2rem)] max-w-none" />
+      <PhotoNote id={r.id} />
+      <h1 className="h1 mt-3">{r.title}</h1>
       <p className="mt-1 text-dim">{[t && `${t.estimated ? 'about ' : ''}${time(t.minutes)}`, r.servings ? `serves ${r.servings.min === r.servings.max ? r.servings.min : `${r.servings.min} to ${r.servings.max}`}` : a?.servings ? `about ${a.servings} ${a.servings === 1 ? 'serving' : 'servings'}` : r.servingsRaw ? `makes ${r.servingsRaw}` : null, ...cuisinesOf(r).map(cap)].filter(Boolean).join(' · ')}</p>
       {(t?.estimated || a?.servings) && <p className="text-sm text-dim">{t?.estimated && a?.servings ? 'Time and servings are' : t?.estimated ? 'Time is' : 'Servings are'} estimated by this app. The author gives none.</p>}
 
       {original && <p className="mt-3 rounded-lg bg-panel p-3"><strong>Written by AI for this app. Nobody has cooked it from this text yet.</strong> Taste as you go and check meat with a thermometer.</p>}
 
       {filtering && (
-        <section className={`mt-4 rounded-lg p-4 ${STATUS_STYLE[status]}`} aria-label="Allergy check">
-          <p className="text-xl font-bold">{status}</p>
+        <Fold fold={status === 'NO MATCH FOUND'} className={`mt-4 rounded-xl ${STATUS_STYLE[status]}`} head={<><p className="text-xl font-bold">{status}</p>{status === 'NO MATCH FOUND' && <p>Not a guarantee. Read every label.{info.length > 0 && ' Some items are present but cooked.'}</p>}</>}>
           <p>{STATUS_HELP[status]}</p>
-          {!allowed(j, s) && <p className="mt-2 font-semibold">Your filter hides this recipe in lists.</p>}
+          {!allowed(j, s) && <p className="mt-2 font-semibold">Your filter hides this recipe in lists, so it cannot be planned.</p>}
           {groups.map(([st, l]) => (
             <div key={st} className="mt-3">
               <p className="font-semibold">{st}</p>
@@ -97,7 +131,7 @@ export function Detail({ id }: { id: string }) {
           ))}
           {info.length > 0 && <div className="mt-3"><p className="font-semibold">Present, but cooked according to the directions</p><ul className="mt-1 space-y-2">{info.map((x, i) => <li key={i} className="border-l-2 border-current pl-3"><p><strong>{names(x)}</strong>{x.via && ` in the linked recipe ${x.via}`}: {x.why}</p><p>{x.line}</p></li>)}</ul></div>}
           <p className="mt-3 font-medium">{LABEL_WARNING}</p>
-        </section>
+        </Fold>
       )}
 
       {swaps.length > 0 && (
@@ -115,13 +149,7 @@ export function Detail({ id }: { id: string }) {
         </section>
       )}
 
-      <Photo id={r.id} className="mt-4 max-h-72 w-full rounded-lg" />
-      <PhotoCredit id={r.id} />
-      <div className="mt-4 flex flex-wrap gap-2">
-        <button className="btn btn-main gap-2" aria-pressed={favorites.has(r.id)} onClick={() => void toggleFavorite(r.id)}><Star on={favorites.has(r.id)} />{favorites.has(r.id) ? 'Remove from favorites' : 'Add to favorites'}</button>
-        <AddToPlan j={j} />
-        {mine && <a className="btn" href={`#/edit/${r.id}`}>Edit recipe</a>}
-      </div>
+      {mine && <a className="btn mt-4" href={`#/edit/${r.id}`}>Edit recipe</a>}
       {r.description && <p className="mt-4 whitespace-pre-line">{r.description}</p>}
       {a?.description && <p className="mt-4">{a.description} <span className="text-sm text-dim">(Description by this app.)</span></p>}
       {a && <Added title="Check before you cook" items={a.corrections} warn />}
@@ -151,6 +179,7 @@ export function Detail({ id }: { id: string }) {
 
       <h2 className="h2">Source</h2>
       {mine ? <p className="break-words">Added by you.{r.source.url && ` From: ${r.source.url}`}</p> : original ? <p className="text-sm text-dim">Written by AI for this app, based on a traditional dish. License: {r.source.license}.</p> : <p className="break-words text-sm text-dim">By {r.source.author}. From {r.source.repo}. License: {r.source.license}. {r.source.url}</p>}
+      <PhotoCredit id={r.id} />
     </article>
   );
 }

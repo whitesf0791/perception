@@ -1,21 +1,21 @@
-import { useDeferredValue, useMemo, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { CUISINE_GROUPS } from '../../core/cuisines.ts';
-import { DIETS } from '../../core/diets.ts';
+import { DIETS, type Diet } from '../../core/diets.ts';
 import { dietFit, EMPTY_QUERY, matches, type Judged, type Query, cuisinesOf } from '../../core/filter.ts';
 import { cap, DIET_LABEL, DIET_NOTE } from '../labels.ts';
 import { saveSettings, useStore } from '../store.tsx';
-import { Limit, RecipeList, Toggle } from '../ui.tsx';
+import { closeSheet, Icon, Limit, RecipeList, Sheet, Toggle } from '../ui.tsx';
 
 const flip = <T,>(l: T[], x: T) => (l.includes(x) ? l.filter((y) => y !== x) : [...l, x]);
 const name = (c: string) => c.split('-').map(cap).join(' ');
 
+const Chip = ({ on, label, onClick }: { on: boolean; label: string; onClick: () => void }) => <button className="chip" aria-pressed={on} onClick={onClick}>{on && <Icon name="check" className="size-4.5" />}{label}</button>;
+
 function Chips<T extends string>({ label, items, on, toggle, clear }: { label: string; items: [T, string][]; on: T[]; toggle: (k: T) => void; clear: () => void }) {
   return (
-    <div className="mt-3" role="group" aria-label={label}>
-      <div className="flex min-h-8 items-center justify-between"><span className="text-sm font-semibold">{label}</span>{on.length > 0 && <button className="-my-2 min-h-11 px-2 text-sm font-medium text-beet underline" aria-label={`Clear ${label.toLowerCase()}`} onClick={clear}>Clear</button>}</div>
-      <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
-        {items.map(([k, l]) => <button key={k} className={`btn shrink-0 whitespace-nowrap rounded-full ${on.includes(k) ? 'btn-main' : ''}`} aria-pressed={on.includes(k)} onClick={() => toggle(k)}>{l}</button>)}
-      </div>
+    <div className="mb-5" role="group" aria-label={label}>
+      <div className="mb-1 flex min-h-8 items-center justify-between"><span className="font-semibold">{label}</span>{on.length > 0 && <button className="-my-2 min-h-11 px-2 text-sm font-medium text-beet underline" aria-label={`Clear ${label.toLowerCase()}`} onClick={clear}>Clear</button>}</div>
+      <div className="flex flex-wrap gap-2">{items.map(([k, l]) => <Chip key={k} on={on.includes(k)} label={l} onClick={() => toggle(k)} />)}</div>
     </div>
   );
 }
@@ -43,11 +43,18 @@ export function Browse() {
     }
     return { list, total, unsure, other };
   }, [visible, all, byId, dq, settings]);
-  const needs = q.diets.filter((d) => (d === 'lowcal' && settings.maxKcal === null) || (d === 'protein' && settings.minProtein === null));
+  // These two styles need the user's own number first.
+  const noLimit = (d: Diet) => (d === 'lowcal' && settings.maxKcal === null) || (d === 'protein' && settings.minProtein === null);
+  const needs = q.diets.filter(noLimit);
   const cuisines = useMemo(() => [...new Set(all.flatMap((j) => cuisinesOf(j.recipe)))].sort(), [all]);
   const exact = q.cuisines.filter((c) => c.startsWith('='));
-  const active = [exact.length, q.meal, q.ingredient, q.maxMinutes, q.carbs, q.allKinds].filter(Boolean).length;
+  const active = [q.cuisines.length, q.diets.length, q.meal, q.ingredient, q.maxMinutes, q.carbs, q.allKinds].filter(Boolean).length;
   const hidden = total - list.length;
+  // Opened for a style that still needs a number: go straight to that field.
+  useEffect(() => { if (open && needs[0]) document.getElementById(needs[0] === 'lowcal' ? 'diet-kcal' : 'diet-protein')?.scrollIntoView({ block: 'center' }); }, [open, needs[0]]);
+  const cuisineItems: [string, string][] = [...exact.map((c): [string, string] => [c, name(c.slice(1))]), ...CUISINE_GROUPS.map(([k, l]): [string, string] => [k, l])];
+  const flipCuisine = (c: string) => setQ((x) => ({ ...x, cuisines: flip(x.cuisines, c) }));
+  const flipDiet = (d: Diet) => setQ((x) => ({ ...x, diets: flip(x.diets, d) }));
   const filtering = settings.allergens.length + settings.custom.length > 0;
 
   return (
@@ -55,13 +62,19 @@ export function Browse() {
       <div className="flex items-center justify-between gap-3"><h1 className="h1">Recipes</h1><a className="btn" href="#/add">Add recipe</a></div>
       <div className="mt-3 flex gap-2">
         <input id="search" type="search" className="field flex-1" placeholder="Search recipes" aria-label="Search recipes" value={q.text} onChange={(e) => set({ text: e.target.value })} />
-        <button className="btn" aria-expanded={open} onClick={() => setOpen(!open)}>Filters{active ? ` (${active})` : ''}</button>
+        <button className="btn gap-2" aria-haspopup="dialog" onClick={() => setOpen(true)}><Icon name="tune" className="size-5" />Filters{active ? ` (${active})` : ''}</button>
       </div>
-      <Chips label="Cuisine" items={[...exact.map((c): [string, string] => [c, name(c.slice(1))]), ...CUISINE_GROUPS.map(([k, l]): [string, string] => [k, l])]} on={q.cuisines}
-        toggle={(c) => setQ((x) => ({ ...x, cuisines: flip(x.cuisines, c) }))} clear={() => set({ cuisines: [] })} />
-      <Chips label="Dietary style" items={DIETS.map((d) => [d, DIET_LABEL[d]])} on={q.diets} toggle={(d) => setQ((x) => ({ ...x, diets: flip(x.diets, d) }))} clear={() => set({ diets: [], dietCheck: false })} />
-      {q.diets.length > 0 && (
-        <div className="mt-2 rounded-lg bg-panel p-3">
+      <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label="Quick filters">
+        <button className="chip pr-3" aria-haspopup="dialog" onClick={() => setOpen(true)}>Cuisine<Icon name="down" className="size-5" /></button>
+        {cuisineItems.filter(([c]) => q.cuisines.includes(c)).map(([c, l]) => <Chip key={c} on label={l} onClick={() => flipCuisine(c)} />)}
+        {DIETS.map((d) => <Chip key={d} on={q.diets.includes(d)} label={DIET_LABEL[d]} onClick={() => { flipDiet(d); if (!q.diets.includes(d) && noLimit(d)) setOpen(true); }} />)}
+      </div>
+      {open && (
+        <Sheet title="Filters" onClose={() => setOpen(false)} footer={<><button className="btn" disabled={!active} onClick={() => setQ({ ...EMPTY_QUERY, text: q.text })}>Clear all</button><button className="btn btn-main flex-1" onClick={() => closeSheet()}>Show {list.length} {list.length === 1 ? 'recipe' : 'recipes'}</button></>}>
+          <Chips label="Cuisine" items={cuisineItems} on={q.cuisines} toggle={flipCuisine} clear={() => set({ cuisines: [] })} />
+          <Chips label="Dietary style" items={DIETS.map((d) => [d, DIET_LABEL[d]])} on={q.diets} toggle={flipDiet} clear={() => set({ diets: [], dietCheck: false })} />
+          {q.diets.length > 0 && (
+        <div className="mb-5 rounded-lg bg-panel p-3">
           {(q.diets.includes('lowcal') || q.diets.includes('protein')) && (
             <div className="mb-3 grid grid-cols-2 gap-3">
               {q.diets.includes('lowcal') && <Limit id="diet-kcal" label="Most calories per serving" value={settings.maxKcal} save={(v) => void saveSettings({ maxKcal: v })} />}
@@ -72,9 +85,8 @@ export function Browse() {
           <ul className="space-y-1 text-sm text-dim">{q.diets.map((d) => <li key={d}><strong className="text-ink">{DIET_LABEL[d]}.</strong> {DIET_NOTE[d]}</li>)}</ul>
           {(unsure > 0 || q.dietCheck) && <Toggle on={q.dietCheck} set={(v) => set({ dietCheck: v })} label={`Include ${unsure} that need checking`} hint="For example an optional ingredient, a choice, or no amount given. The recipe page says what to check." />}
         </div>
-      )}
-      {open && (
-        <div className="mt-3 grid gap-3 rounded-lg bg-panel p-4 sm:grid-cols-2">
+          )}
+          <div className="grid gap-3 sm:grid-cols-2">
           <label>Exact cuisine<select id="cuisine" className="field" value={exact[0]?.slice(1) ?? ''} onChange={(e) => set({ cuisines: e.target.value ? [`=${e.target.value}`] : [] })}><option value="">Any</option>{cuisines.map((c) => <option key={c} value={c}>{name(c)}</option>)}</select></label>
           <label>Meal<select id="meal" className="field" value={q.meal ?? ''} onChange={(e) => set({ meal: e.target.value || null })}><option value="">Any</option>{['breakfast', 'lunch', 'dinner', 'side', 'meal'].map((m) => <option key={m} value={m}>{m === 'meal' ? 'Main dish' : cap(m)}</option>)}</select></label>
           <label>Uses ingredients<input id="ingredient" className="field" placeholder="chicken, rice" value={q.ingredient} onChange={(e) => set({ ingredient: e.target.value })} /></label>
@@ -83,17 +95,18 @@ export function Browse() {
             {settings.maxCarbs !== null && <Toggle on={q.carbs} set={(v) => set({ carbs: v })} label={`At most ${settings.maxCarbs} g carbs per serving`} hint="Leaves out recipes without an estimate." />}
             {settings.maxCarbs === null && <p className="text-dim">To filter by grams of carbs, set your own limit in <a className="text-beet underline" href="#/limits">your profile</a>.</p>}
             <Toggle on={q.allKinds} set={(v) => set({ allKinds: v })} label="Include desserts, drinks, sauces and breads" hint="Search always includes them." />
-            {active > 0 && <button className="btn mt-2" onClick={() => setQ({ ...EMPTY_QUERY, text: q.text, cuisines: q.cuisines.filter((c) => !c.startsWith('=')), diets: q.diets, dietCheck: q.dietCheck })}>Clear filters</button>}
           </div>
-        </div>
+          </div>
+        </Sheet>
       )}
       <p className="mt-3 text-dim" role="status">
         {list.length} {list.length === 1 ? 'recipe' : 'recipes'}
         {hidden > 0 && <>, {hidden} hidden by your <a className="text-beet underline" href="#/allergies">allergy filter</a></>}
         {!filtering && <>. <a className="text-beet underline" href="#/allergies">No allergy filter is on</a></>}
       </p>
+      {q.diets.length > 0 && <button className="btn mt-2 mr-2" onClick={() => setOpen(true)}>{unsure > 0 && !q.dietCheck ? `${unsure} more need checking` : 'What these styles mean'}</button>}
       {other > 0 && <button className="btn mt-2" onClick={() => set({ allKinds: true })}>Show {other} desserts, drinks and extras</button>}
-      <RecipeList key={JSON.stringify(dq)} list={list} empty={hidden ? 'Every match is hidden by your allergy filter.' : needs.length ? 'Enter a number above to see recipes.' : 'No recipe matches. Try fewer filters.'} />
+      <RecipeList key={JSON.stringify(dq)} list={list} empty={hidden ? 'Every match is hidden by your allergy filter.' : needs.length ? 'Open Filters and enter your own number to see recipes.' : 'No recipe matches. Try fewer filters.'} />
     </>
   );
 }

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Judged } from '../core/filter.ts';
 import { totalTime } from '../core/filter.ts';
 import images from '../../data/images.json';
@@ -13,7 +13,47 @@ export function useRoute(): string {
   useEffect(() => { const f = () => set(location.hash); addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
   return h.replace(/^#\/?/, '');
 }
-export const BackButton = () => <button className="btn mb-3" onClick={() => history.back()}>Back</button>;
+const ICONS = {
+  browse: 'M4 5.5C6.5 4.3 9.5 4.3 12 6c2.5-1.7 5.5-1.7 8-.5V19c-2.5-1.2-5.5-1.2-8 .5-2.5-1.7-5.5-1.7-8-.5zM12 6v13.5',
+  plan: 'M5 6h14v14H5zM5 10.500h14M8.5 3.500V7M15.5 3.500V7',
+  planAdd: 'M19 12V6H5v14h7M5 10.500h14M8.5 3.500V7M15.5 3.500V7M18 15v6M15 18h6',
+  profile: 'M12 11.500a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.500c.6-4 3.5-6 7.5-6s6.9 2 7.5 6z',
+  back: 'M20 12H4.500M11 5.500L4.5 12l6.5 6.5',
+  close: 'M6 6l12 12M18 6L6 18',
+  check: 'M5 12.500l4.5 4.500L19 7.5',
+  down: 'M6.5 9.500L12 15l5.5-5.5',
+  tune: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.500v5M9 14.500v5',
+} as const;
+export const Icon = ({ name, className = 'size-6' }: { name: keyof typeof ICONS; className?: string }) => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" className={`shrink-0 ${className}`} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={ICONS[name]} /></svg>
+);
+export const BackButton = ({ onClick = () => history.back() }: { onClick?: () => void }) => <button className="icon-btn -mt-2 -ml-3 mb-1" aria-label="Back" onClick={onClick}><Icon name="back" /></button>;
+
+/** Closes the open sheet, if there is one. The Android Back button calls this before it leaves a screen. */
+export function closeSheet(): boolean {
+  const d = document.querySelector<HTMLDialogElement>('dialog[open]');
+  d?.close();
+  return !!d;
+}
+
+/** Panel that slides up from the bottom. Back, Escape, the scrim and the close button all dismiss it. */
+export function Sheet({ title, onClose, children, footer }: { title: string; onClose: () => void; children: ReactNode; footer?: ReactNode }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const d = ref.current!, shut = () => d.close();
+    if (!d.open) d.showModal();
+    // An open dialog blocks the whole page, so it must never outlive its screen.
+    addEventListener('hashchange', shut);
+    return () => removeEventListener('hashchange', shut);
+  }, []);
+  return (
+    <dialog ref={ref} className="sheet" aria-label={title} onClose={onClose} onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
+      <div className="flex items-center justify-between py-2 pr-2 pl-6"><h2 className="text-xl font-bold">{title}</h2><button className="icon-btn" aria-label="Close" onClick={() => ref.current!.close()}><Icon name="close" /></button></div>
+      <div className={`min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 ${footer ? 'pb-6' : 'pb-[calc(1.5rem+var(--safe-area-inset-bottom,env(safe-area-inset-bottom)))]'}`}>{children}</div>
+      {footer && <div className="flex gap-3 border-t border-line px-6 pt-3 pb-[calc(0.75rem+var(--safe-area-inset-bottom,env(safe-area-inset-bottom)))]">{footer}</div>}
+    </dialog>
+  );
+}
 export const go = (r: string) => { location.hash = `/${r}`; };
 
 export const Photo = ({ id, className }: { id: string; className: string }) =>
@@ -36,10 +76,12 @@ function StarButton({ id, title }: { id: string; title: string }) {
 
 interface Credit { author: string; license: string; licenseUrl: string; page: string }
 const PHOTOS = photos as Record<string, Credit>;
+const credit = (id: string) => (IMAGES.has(id) ? PHOTOS[id] : undefined);
 /** Photos from Wikimedia Commons show the same kind of dish, not the author's own result. */
+export const PhotoNote = ({ id }: { id: string }) => (credit(id) ? <p className="mt-1 text-sm text-dim"><strong>Photo of a similar dish, not this recipe.</strong> It may show other ingredients.</p> : null);
 export const PhotoCredit = ({ id }: { id: string }) => {
-  const c = IMAGES.has(id) ? PHOTOS[id] : undefined;
-  return c ? <p className="mt-1 break-words text-sm text-dim"><strong>Photo of a similar dish, not this recipe.</strong> It may show other ingredients. By {c.author}. License: {c.license}{c.licenseUrl && ` (${c.licenseUrl})`}. Cropped and resized. {c.page}</p> : null;
+  const c = credit(id);
+  return c ? <p className="mt-2 break-words text-sm text-dim">Photo by {c.author}. License: {c.license}{c.licenseUrl && ` (${c.licenseUrl})`}. Cropped and resized. {c.page}</p> : null;
 };
 
 /** Checkbox that answers at once and goes back if saving fails. */
