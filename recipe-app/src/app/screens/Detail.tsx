@@ -3,6 +3,7 @@ import type { Trigger } from '../../core/allergens.ts';
 import { DIETS, judgeDiet, type Fit } from '../../core/diets.ts';
 import { adviseSwaps } from '../../core/substitutions.ts';
 import { allowed, cuisinesOf, totalTime, type Judged } from '../../core/filter.ts';
+import { cuisineHue, hueAt } from '../../core/hue.ts';
 import { ORIGINAL, type Field } from '../../core/types.ts';
 import { ALLERGEN_LABEL, cap, DIET_LABEL, LABEL_WARNING, STATUS_HELP, STATUS_STYLE, time } from '../labels.ts';
 import { toggleFavorite, useStore } from '../store.tsx';
@@ -69,7 +70,7 @@ function Bar({ j }: { j: Judged }) {
   }, []);
   return (
     <>
-      <div ref={ref} className={`sticky top-0 z-10 -mx-4 -mt-4 flex h-14 items-center bg-bg px-1 ${passed ? 'border-b border-line' : ''}`}>
+      <div ref={ref} className={`sticky top-0 z-10 -mx-4 -mt-4 flex h-14 items-center bg-head px-1`}>
         <button className="icon-btn" aria-label="Back" onClick={() => history.back()}><Icon name="back" /></button>
         <p aria-hidden="true" className="min-w-0 flex-1 truncate px-1 text-lg font-semibold">{passed && title}</p>
         <button className={`icon-btn ${on ? 'text-star' : ''}`} aria-label={on ? 'Remove from favorites' : 'Add to favorites'} onClick={() => void toggleFavorite(id)}><Star on={on} /></button>
@@ -107,8 +108,9 @@ export function Detail({ id }: { id: string }) {
       <Photo id={r.id} className="-mx-4 h-60 w-[calc(100%+2rem)] max-w-none" />
       <PhotoNote id={r.id} />
       <h1 className="h1 mt-3">{r.title}</h1>
-      <p className="mt-1 text-dim">{[t && `${t.estimated ? 'about ' : ''}${time(t.minutes)}`, r.servings ? `serves ${r.servings.min === r.servings.max ? r.servings.min : `${r.servings.min} to ${r.servings.max}`}` : a?.servings ? `about ${a.servings} ${a.servings === 1 ? 'serving' : 'servings'}` : r.servingsRaw ? `makes ${r.servingsRaw}` : null, ...cuisinesOf(r).map(cap)].filter(Boolean).join(' · ')}</p>
-      {(t?.estimated || a?.servings) && <p className="text-sm text-dim">{t?.estimated && a?.servings ? 'Time and servings are' : t?.estimated ? 'Time is' : 'Servings are'} estimated by this app. The author gives none.</p>}
+      <p className="mt-1 text-dim">{[t && `${t.estimated ? 'about ' : ''}${time(t.minutes)}`, r.servings ? `serves ${r.servings.min === r.servings.max ? r.servings.min : `${r.servings.min} to ${r.servings.max}`}` : a?.servings ? `about ${a.servings} ${a.servings === 1 ? 'serving' : 'servings'}` : r.servingsRaw ? `makes ${r.servingsRaw}` : null].filter(Boolean).join(' · ')}</p>
+      {cuisinesOf(r).length > 0 && <p className="mt-2 flex flex-wrap gap-2">{cuisinesOf(r).map((c) => <span key={c} className="tag" data-hue={cuisineHue(c)}>{cap(c)}</span>)}</p>}
+      {(t?.estimated || a?.servings) && <p className="mt-2 text-sm text-dim">{t?.estimated && a?.servings ? 'Time and servings are' : t?.estimated ? 'Time is' : 'Servings are'} estimated by this app. The author gives none.</p>}
 
       {original && <p className="mt-3 rounded-lg bg-panel p-3"><strong>Written by AI for this app. Nobody has cooked it from this text yet.</strong> Taste as you go and check meat with a thermometer.</p>}
 
@@ -155,13 +157,13 @@ export function Detail({ id }: { id: string }) {
       {a && <Added title="Check before you cook" items={a.corrections} warn />}
 
       <h2 className="h2">Ingredients</h2>
-      {r.ingredients.map((g, i) => <div key={i}>{g.name && <h3 className="mt-3 font-semibold">{g.name}</h3>}<ul className="list-disc pl-5">{g.items.map((x, k) => <li key={k} className="py-1">{x}</li>)}</ul></div>)}
+      {r.ingredients.map((g, i) => <div key={i}>{g.name && <h3 className="mt-3 font-semibold">{g.name}</h3>}<ul className="list-disc pl-5 marker:text-beet">{g.items.map((x, k) => <li key={k} className="py-1">{x}</li>)}</ul></div>)}
       {r.links.length > 0 && <p className="mt-2">Uses: {r.links.map((l, i) => <span key={l}>{i > 0 && ', '}{byId.has(l) ? <a className="text-beet underline" href={`#/recipe/${l}`}>{byId.get(l)!.recipe.title}</a> : l}</span>)}</p>}
 
       {a && <><Added title="Missing from the ingredient list" items={a.ingredients} /><Added title="Typical amounts" items={a.amounts} /></>}
 
       <h2 className="h2">Directions</h2>
-      <ol className="space-y-3">{r.directions.map((x, i) => <li key={i} className={/^.{1,60}:$/.test(x) ? 'pt-2 font-semibold' : ''}>{x}</li>)}</ol>
+      <ol className="steps space-y-4">{r.directions.map((x, i) => <li key={i} className={/^.{1,60}:$/.test(x) ? 'part' : ''}>{x}</li>)}</ol>
       {a && <Added title="Steps to add" items={a.steps} />}
       {r.notes.length > 0 && <><h2 className="h2">Notes</h2>{r.notes.map((x, i) => <p key={i} className="mt-2">{x}</p>)}</>}
       {a && <Added title="Tips" items={a.tips} />}
@@ -169,7 +171,7 @@ export function Detail({ id }: { id: string }) {
       <h2 className="h2">Nutrition per serving</h2>
       {n ? (
         <>
-          <dl className="grid grid-cols-4 gap-2 rounded-lg bg-panel p-3 text-center">{([['Carbs', `${n.carbs} g`], ['Fiber', `${n.fiber} g`], ['Protein', `${n.protein} g`], ['Calories', n.kcal]] as const).map(([k, v]) => <div key={k}><dt className="text-sm text-dim">{k}</dt><dd className="text-xl font-bold">{v}</dd></div>)}</dl>
+          <dl className="grid grid-cols-4 gap-2 text-center">{([['Carbs', `${n.carbs} g`], ['Fiber', `${n.fiber} g`], ['Protein', `${n.protein} g`], ['Calories', n.kcal]] as const).map(([k, v], i) => <div key={k} data-hue={hueAt(i)} className="rounded-xl bg-pill px-1 py-3"><dt className="text-sm text-dim">{k}</dt><dd className="text-xl font-bold text-beet">{v}</dd></div>)}</dl>
           <p className="mt-2">Estimate, {r.nutrition!.confidence} confidence. {r.nutrition!.reasons.length > 0 && <span className="text-dim">{r.nutrition!.reasons.map(cap).join('. ')}.</span>}</p>
         </>
       ) : <p><strong>Not enough data.</strong> <span className="text-dim">{r.nutrition?.reasons.slice(0, 4).map(cap).join('. ')}{(r.nutrition?.reasons.length ?? 0) > 4 && `. And ${r.nutrition!.reasons.length - 4} more`}.</span></p>}

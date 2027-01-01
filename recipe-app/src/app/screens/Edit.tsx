@@ -22,8 +22,7 @@ export function Paste() {
   const n = (k: number, one: string) => `${k} ${one}${k === 1 ? '' : 's'}`;
   return (
     <>
-      <BackButton />
-      <h1 className="h1">Paste a recipe</h1>
+      <header className="head"><BackButton /><h1 className="h1">Paste a recipe</h1></header>
       <p className="mt-2">Copy the text from a website, message or note and paste it below: hold your finger in the box and choose Paste. The app sorts it into ingredients and steps, and you correct it before saving.</p>
       <p className="mt-2 text-dim">Recipes you paste stay on this phone.</p>
       <label className="mt-4 block">Recipe text<textarea id="paste" className="field" rows={12} value={text} onChange={(e) => setText(e.target.value)} placeholder={'Lemon chicken\nServes 4\n\nIngredients\n600 g chicken thighs\n\nDirections\n1. Heat the oven.'} /></label>
@@ -78,7 +77,7 @@ export function Edit({ id }: { id?: string }) {
 
   return (
     <>
-      <h1 className="h1">{old ? 'Edit recipe' : pasted ? 'Check the recipe' : 'Add a recipe'}</h1>
+      <header className="head"><h1 className="h1">{old ? 'Edit recipe' : pasted ? 'Check the recipe' : 'Add a recipe'}</h1></header>
       {!old && !pasted && <a className="btn mt-3" href="#/paste">Paste a recipe instead</a>}
       {pasted && <p className="mt-2 rounded-lg bg-warnbg p-3 text-warn">Compare this with the original before you save. The allergy check only sees what is here, so a missing ingredient is a missed warning.</p>}
       <div className="mt-4 grid gap-4">

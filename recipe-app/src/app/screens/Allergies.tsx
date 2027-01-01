@@ -20,8 +20,7 @@ export function Allergies({ first = false }: { first?: boolean }) {
 
   return (
     <>
-      {!first && <BackButton />}
-      <h1 className="h1">{first ? 'What do you need to avoid?' : 'Allergies'}</h1>
+      <header className="head">{!first && <BackButton />}<h1 className="h1">{first ? 'What do you need to avoid?' : 'Allergies'}</h1></header>
       <p className="mt-2">Recipes that mention these are hidden everywhere in the app.</p>
       <p className="mt-3 rounded-lg bg-warnbg p-3 font-medium text-warn">{LABEL_WARNING}</p>
       {first && <section aria-label="Restore"><p className="mt-4 font-medium">Used this app before? Bring back your allergies, favorites, recipes and plan.</p><Restore first /></section>}

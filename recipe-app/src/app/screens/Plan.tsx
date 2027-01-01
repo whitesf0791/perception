@@ -1,6 +1,7 @@
 import { useDeferredValue, useMemo, useState } from 'react';
 import { addDays, weekDays } from '../../core/dates.ts';
 import { allowed, EMPTY_QUERY, matches, MAIN_KINDS, type Judged } from '../../core/filter.ts';
+import { hueAt } from '../../core/hue.ts';
 import { SLOTS, type PlanEntry, type Slot } from '../../core/types.ts';
 import { cap } from '../labels.ts';
 import { dayName, dropEntry, newId, saveEntry, shortDate, today, usePlan, weekFrom } from '../plan.ts';
@@ -12,7 +13,7 @@ export const timesLabel = (n: number) => (n === 0.5 ? 'Half' : n === 1 ? 'As wri
 
 export function PlanTabs({ week, on }: { week: string; on: 'plan' | 'shopping' }) {
   return (
-    <div className="mb-4 grid grid-cols-2 gap-1 rounded-lg bg-panel p-1">
+    <div className="grid grid-cols-2 gap-1 rounded-lg bg-bg p-1">
       {([['plan', 'Week'], ['shopping', 'Shopping list']] as const).map(([k, label]) => <a key={k} href={`#/${k}/${week}`} aria-current={on === k ? 'page' : undefined} className={`flex min-h-11 items-center justify-center rounded-md font-medium ${on === k ? 'bg-beet text-onbeet' : ''}`}>{label}</a>)}
     </div>
   );
@@ -82,7 +83,7 @@ function Meal({ e }: { e: PlanEntry }) {
     <li className="py-3">
       <div className="flex gap-3">
         <div className="min-w-0 flex-1">
-          <p className="text-sm text-dim">{cap(e.slot)}{e.times !== 1 && `, ${timesLabel(e.times).toLowerCase()}`}</p>
+          <p className="mb-1 text-sm text-dim"><span className="tag" data-hue={hueAt(SLOTS.indexOf(e.slot))}>{cap(e.slot)}</span>{e.times !== 1 && ` ${timesLabel(e.times)}`}</p>
           <a href={`#/recipe/${r.id}`} className="text-lg font-semibold leading-snug underline decoration-line underline-offset-4"><FavoriteMark id={r.id} />{r.title}</a>
           {n && <p className="text-dim">About {n.carbs} g carbs, {n.protein} g protein per serving ({r.nutrition!.confidence} confidence)</p>}
           {(over || under) && <p className="font-medium text-warn">{[over && `Over your ${s.maxCarbs} g carb limit`, under && `Under your ${s.minProtein} g protein goal`].filter(Boolean).join('. ')} (estimate)</p>}
@@ -100,13 +101,12 @@ export function Plan({ week: raw }: { week: string }) {
   const plan = usePlan(week, addDays(week, 6));
   return (
     <>
-      <h1 className="h1 mb-3">Plan</h1>
-      <PlanTabs week={week} on="plan" />
+      <header className="head"><h1 className="h1 mb-3">Plan</h1><PlanTabs week={week} on="plan" /></header>
       <WeekNav week={week} page="plan" />
       {plan && weekDays(week).map((d) => {
         const meals = plan.filter((e) => e.date === d);
         return (
-          <section key={d} aria-label={`${dayName(d)} ${shortDate(d)}`} className="mt-5 border-t border-line pt-3">
+          <section key={d} aria-label={`${dayName(d)} ${shortDate(d)}`} className={d === now ? 'mt-5 rounded-2xl bg-pill p-3' : 'mt-5 border-t border-line pt-3'}>
             <div className="flex items-center justify-between gap-3">
               <h2 className={`text-xl font-bold ${d === now ? 'text-beet' : d < now ? 'text-dim' : ''}`}>{dayName(d)} <span className="text-base font-normal text-dim">{shortDate(d)}</span></h2>
               <a className="btn" href={`#/pick/${d}`} aria-label={`Add a meal on ${dayName(d)}`}>Add meal</a>
@@ -132,8 +132,7 @@ export function PickMeal({ date }: { date: string }) {
   const day = /^\d{4}-\d\d-\d\d$/.test(date) ? date : today();
   return (
     <>
-      <BackButton onClick={() => (picked ? setPicked(null) : history.back())} />
-      <h1 className="h1">{j ? j.recipe.title : `Meal for ${dayName(day)}`}</h1>
+      <header className="head"><BackButton onClick={() => (picked ? setPicked(null) : history.back())} /><h1 className="h1">{j ? j.recipe.title : `Meal for ${dayName(day)}`}</h1></header>
       {j ? <EntryForm entry={{ date: day, slot: slotFor(j), recipeId: j.recipe.id, times: 1 }} submit="Add to plan" onDone={() => history.back()} />
         : <>
           <input id="pick-search" type="search" className="field mt-3" placeholder="Search recipes" aria-label="Search recipes" value={text} onChange={(e) => setText(e.target.value)} />

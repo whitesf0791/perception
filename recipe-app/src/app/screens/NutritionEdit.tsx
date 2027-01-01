@@ -60,7 +60,7 @@ export function NutritionEdit({ id }: { id: string }) {
 
   return (
     <>
-      <h1 className="h1">Amounts for {r.title}</h1>
+      <header className="head"><h1 className="h1">Amounts for {r.title}</h1></header>
       <p className="mt-2 text-dim">Weights are for the whole recipe. The app divides by servings.</p>
       <label className="mt-4 block">Servings<input id="servings" className="field" inputMode="decimal" value={servings} placeholder={r.servings ? `${r.servings.min === r.servings.max ? r.servings.min : `${r.servings.min} to ${r.servings.max}`} in the recipe` : r.added?.servings ? `Not stated. This app's estimate: ${r.added.servings}` : 'Not stated in the recipe'}
         onChange={(x) => { setServings(x.target.value); const v = parseFloat(x.target.value.replace(',', '.')); setE({ ...e, servings: v > 0 && v <= 200 ? v : null }); }} /></label>

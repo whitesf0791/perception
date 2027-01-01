@@ -1,19 +1,28 @@
 @import 'tailwindcss';
-@theme {
+/* inline: the accent must follow the nearest data-hue, not the page root. */
+@theme inline {
   --color-bg: var(--bg); --color-panel: var(--panel); --color-ink: var(--ink); --color-dim: var(--dim); --color-line: var(--line);
-  --color-beet: var(--beet); --color-onbeet: var(--onbeet); --color-star: var(--star); --color-pill: var(--pill); --color-undo: var(--undo);
+  --color-beet: var(--beet); --color-onbeet: var(--onbeet); --color-star: var(--star); --color-pill: var(--pill); --color-undo: var(--undo); --color-head: var(--head);
   --color-stop: var(--stop); --color-stopbg: var(--stopbg); --color-warn: var(--warn); --color-warnbg: var(--warnbg); --color-ask: var(--ask); --color-askbg: var(--askbg);
   --font-sans: Roboto, 'Noto Sans', system-ui, sans-serif;
 }
 :root {
-  --bg: #ffffff; --panel: #f4f1ee; --ink: #1d1a18; --dim: #5f5853; --line: #ddd6cf; --beet: #8c1c46; --onbeet: #ffffff; --star: #b26a00; --pill: #f8dde6; --undo: #ffb0cb;
+  --bg: #ffffff; --panel: #f4f1ee; --ink: #1d1a18; --dim: #5f5853; --line: #ddd6cf; --beet: #8c1c46; --onbeet: #ffffff; --star: #a05a00; --pill: #f8dde6; --undo: #ffb0cb;
   --stop: #a4161a; --stopbg: #fde8e6; --warn: #7a4a00; --warnbg: #fdf0d3; --ask: #3d3f8f; --askbg: #e9e9fa;
 }
+[data-hue='rose'] { --beet: #8c1c46; --onbeet: #ffffff; --pill: #fbdbe6; --head: #f7c5d6; }
+[data-hue='teal'] { --beet: #0a574f; --onbeet: #ffffff; --pill: #cdeeea; --head: #a6e0d8; }
+[data-hue='blue'] { --beet: #0f4c85; --onbeet: #ffffff; --pill: #d5e8fc; --head: #b0d4f8; }
+[data-hue='plum'] { --beet: #6a2a80; --onbeet: #ffffff; --pill: #eedef8; --head: #dcc0f0; }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #171413; --panel: #241f1d; --ink: #f3eeea; --dim: #b3a9a2; --line: #3b3431; --beet: #f08bb0; --onbeet: #2b0a18; --star: #ffc94d; --pill: #55233b; --undo: #8c1c46;
     --stop: #ffb0a8; --stopbg: #451614; --warn: #ffd48a; --warnbg: #3f2c08; --ask: #c3c4ff; --askbg: #26274d;
   }
+  [data-hue='rose'] { --beet: #f59bbb; --onbeet: #2b0a18; --pill: #55233b; --head: #571f3a; }
+  [data-hue='teal'] { --beet: #74dacd; --onbeet: #04201d; --pill: #17433e; --head: #114640; }
+  [data-hue='blue'] { --beet: #9ccbf8; --onbeet: #071c31; --pill: #1c3f61; --head: #173f66; }
+  [data-hue='plum'] { --beet: #dfaef2; --onbeet: #270b32; --pill: #4a2759; --head: #4b2460; }
 }
 html, body, #root { height: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); -webkit-tap-highlight-color: transparent; }
@@ -26,12 +35,21 @@ input, select, textarea { font-size: 16px; }
   .btn:disabled { @apply opacity-50; }
   .icon-btn { @apply inline-flex size-12 shrink-0 items-center justify-center rounded-full text-ink active:bg-panel; }
   .chip { @apply inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-bg px-4 font-medium text-ink; }
-  .chip[aria-pressed='true'] { @apply border-transparent bg-pill pl-3 text-beet; }
+  .chip[data-hue] { @apply border-transparent bg-pill; }
+  .chip[aria-pressed='true'] { @apply border-transparent bg-beet pl-3 text-onbeet; }
+  .head { @apply -mx-4 -mt-4 mb-4 rounded-b-3xl bg-head px-4 pt-4 pb-4; }
+  .head .btn:not(.btn-main), .head .field { @apply border-transparent; }
+  .tag { @apply inline-block rounded-full bg-pill px-2.5 py-0.5 text-sm font-medium text-beet; }
+  .steps { counter-reset: step; }
+  .steps > li { @apply relative min-h-8 pl-11; counter-increment: step; }
+  .steps > li::before { @apply absolute top-0 left-0 flex size-8 items-center justify-center rounded-full bg-pill text-sm font-bold text-beet; content: counter(step); }
+  .steps > .part { @apply pt-2 pl-0 font-semibold; counter-set: step 0; counter-increment: none; }
+  .steps > .part::before { content: none; }
   .sheet { @apply fixed inset-x-0 top-auto bottom-0 m-0 mx-auto max-h-[88%] w-full max-w-2xl flex-col overflow-hidden rounded-t-[28px] bg-bg text-ink; }
   .sheet[open] { @apply flex; animation: rise 0.22s cubic-bezier(0.2, 0, 0, 1); }
   .sheet::backdrop { background: rgb(0 0 0 / 0.45); }
   .h1 { @apply text-3xl font-bold leading-tight; }
-  .h2 { @apply mt-8 mb-2 text-xl font-bold; }
+  .h2 { @apply mt-8 mb-2 text-xl font-bold text-beet; }
 }
 @keyframes rise { from { transform: translateY(40%); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .sheet[open] { animation: none; } }

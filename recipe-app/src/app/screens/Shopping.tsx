@@ -78,8 +78,7 @@ export function Shopping({ week: raw }: { week: string }) {
   );
   return (
     <>
-      <h1 className="h1 mb-3">Shopping list</h1>
-      <PlanTabs week={week} on="shopping" />
+      <header className="head"><h1 className="h1 mb-3">Shopping list</h1><PlanTabs week={week} on="shopping" /></header>
       <WeekNav week={week} page="shopping" />
       <p className="mt-4 rounded-lg bg-warnbg p-3 font-medium text-warn">{LABEL_WARNING}</p>
       {list.hidden > 0 && <p className="mt-3 rounded-lg bg-stopbg p-3 text-stop">{list.hidden} planned {list.hidden === 1 ? 'recipe is' : 'recipes are'} left out because your allergy filter hides {list.hidden === 1 ? 'it' : 'them'}. <a className="underline" href={`#/plan/${week}`}>Open plan</a></p>}

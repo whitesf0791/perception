@@ -1,6 +1,7 @@
 import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { CUISINE_GROUPS } from '../../core/cuisines.ts';
 import { DIETS, type Diet } from '../../core/diets.ts';
+import { cuisineHue, hueAt, type Hue } from '../../core/hue.ts';
 import { dietFit, EMPTY_QUERY, matches, type Judged, type Query, cuisinesOf } from '../../core/filter.ts';
 import { useBackupDue } from '../backup.ts';
 import { snoozeUntil } from '../../core/reminder.ts';
@@ -11,13 +12,15 @@ import { closeSheet, Icon, Limit, RecipeList, Sheet, Toggle } from '../ui.tsx';
 const flip = <T,>(l: T[], x: T) => (l.includes(x) ? l.filter((y) => y !== x) : [...l, x]);
 const name = (c: string) => c.split('-').map(cap).join(' ');
 
+const chipHue = (k: string): Hue => { const d = DIETS.indexOf(k as Diet); return d < 0 ? cuisineHue(k.replace('=', '')) : hueAt(d); };
+
 const count = (n: number, one: string, many = `${one}s`) => (n ? `${n} ${n === 1 ? one : many}` : null);
 function BackupCard() {
   const d = useBackupDue();
   if (!d) return null;
   const date = d.lastExport && new Date(d.lastExport).toLocaleDateString(), have = [count(d.favorites, 'favorite'), count(d.recipes, 'own recipe'), count(d.planned, 'planned meal')].filter(Boolean).join(', ');
   return (
-    <section aria-label="Backup reminder" className="mt-3 rounded-xl bg-panel p-4">
+    <section aria-label="Backup reminder" data-hue="blue" className="mt-3 rounded-2xl bg-pill p-4">
       <p className="text-lg font-semibold">Back up your data</p>
       <p>{d.why === 'never' ? `Only on this phone: ${have}.` : d.why === 'changed' ? `Your data has changed since the last backup on ${date}.` : `Your last backup was on ${date}.`}</p>
       <div className="mt-3 flex gap-3"><a className="btn btn-main" href="#/backup">Back up</a><button className="btn" onClick={() => void saveSettings({ remindAfter: snoozeUntil(Date.now()) })}>Not now</button></div>
@@ -25,13 +28,13 @@ function BackupCard() {
   );
 }
 
-const Chip = ({ on, label, onClick }: { on: boolean; label: string; onClick: () => void }) => <button className="chip" aria-pressed={on} onClick={onClick}>{on && <Icon name="check" className="size-4.5" />}{label}</button>;
+const Chip = ({ on, label, hue, onClick }: { on: boolean; label: string; hue: Hue; onClick: () => void }) => <button className="chip" data-hue={hue} aria-pressed={on} onClick={onClick}>{on && <Icon name="check" className="size-4.5" />}{label}</button>;
 
 function Chips<T extends string>({ label, items, on, toggle, clear }: { label: string; items: [T, string][]; on: T[]; toggle: (k: T) => void; clear: () => void }) {
   return (
     <div className="mb-5" role="group" aria-label={label}>
       <div className="mb-1 flex min-h-8 items-center justify-between"><span className="font-semibold">{label}</span>{on.length > 0 && <button className="-my-2 min-h-11 px-2 text-sm font-medium text-beet underline" aria-label={`Clear ${label.toLowerCase()}`} onClick={clear}>Clear</button>}</div>
-      <div className="flex flex-wrap gap-2">{items.map(([k, l]) => <Chip key={k} on={on.includes(k)} label={l} onClick={() => toggle(k)} />)}</div>
+      <div className="flex flex-wrap gap-2">{items.map(([k, l]) => <Chip key={k} hue={chipHue(k)} on={on.includes(k)} label={l} onClick={() => toggle(k)} />)}</div>
     </div>
   );
 }
@@ -75,15 +78,17 @@ export function Browse() {
 
   return (
     <>
+      <header className="head">
       <div className="flex items-center justify-between gap-3"><h1 className="h1">Recipes</h1><a className="btn" href="#/add">Add recipe</a></div>
       <div className="mt-3 flex gap-2">
         <input id="search" type="search" className="field flex-1" placeholder="Search recipes" aria-label="Search recipes" value={q.text} onChange={(e) => set({ text: e.target.value })} />
         <button className="btn gap-2" aria-haspopup="dialog" onClick={() => setOpen(true)}><Icon name="tune" className="size-5" />Filters{active ? ` (${active})` : ''}</button>
       </div>
-      <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label="Quick filters">
+      </header>
+      <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label="Quick filters">
         <button className="chip pr-3" aria-haspopup="dialog" onClick={() => setOpen(true)}>Cuisine<Icon name="down" className="size-5" /></button>
-        {cuisineItems.filter(([c]) => q.cuisines.includes(c)).map(([c, l]) => <Chip key={c} on label={l} onClick={() => flipCuisine(c)} />)}
-        {DIETS.map((d) => <Chip key={d} on={q.diets.includes(d)} label={DIET_LABEL[d]} onClick={() => { flipDiet(d); if (!q.diets.includes(d) && noLimit(d)) setOpen(true); }} />)}
+        {cuisineItems.filter(([c]) => q.cuisines.includes(c)).map(([c, l]) => <Chip key={c} hue={chipHue(c)} on label={l} onClick={() => flipCuisine(c)} />)}
+        {DIETS.map((d) => <Chip key={d} hue={chipHue(d)} on={q.diets.includes(d)} label={DIET_LABEL[d]} onClick={() => { flipDiet(d); if (!q.diets.includes(d) && noLimit(d)) setOpen(true); }} />)}
       </div>
       <BackupCard />
       {open && (
@@ -136,7 +141,7 @@ export function Favorites() {
   const hidden = [...favorites].filter((id) => byId.has(id)).length - visible.filter((j) => favorites.has(j.recipe.id)).length;
   return (
     <>
-      <h1 className="h1">Favorites</h1>
+      <header className="head"><h1 className="h1">Favorites</h1></header>
       {hidden > 0 && <p className="mt-3 rounded-lg bg-warnbg p-3 text-warn">{hidden} {hidden === 1 ? 'favorite is' : 'favorites are'} hidden by your allergy filter.</p>}
       <RecipeList list={list} empty={hidden ? 'None of your favorites pass the filter.' : 'Tap the star on a recipe to keep it here.'} />
     </>

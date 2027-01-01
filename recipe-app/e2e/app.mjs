@@ -202,7 +202,7 @@ await step('plan: add from recipe, pick from day, change, hidden cannot be plann
   await sheet.getByText('Planned for Today').waitFor(); await sheet.getByRole('button', { name: 'Done' }).click(); await sheet.waitFor({ state: 'detached' });
   await nav('Plan'); await main.getByRole('heading', { name: 'Plan', exact: true }).waitFor();
   await main.getByText('Bebek Mropol').waitFor();
-  await main.getByText('Dinner, 2 times').waitFor();
+  await main.getByText('Dinner 2 times').waitFor();
   await page.getByRole('link', { name: 'Add a meal on Today' }).click();
   await page.fill('#pick-search', 'arroz chaufa');
   await main.getByText('No recipe that passes').waitFor();
