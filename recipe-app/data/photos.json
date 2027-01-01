@@ -359,6 +359,24 @@
   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "sha256": "3f8137eb8fd83dc477f59149a8a0b0a244487d26d0d6d694f84828cf8c48d44e"
  },
+ "calabacitas": {
+  "title": "File:Succotash SJTaylor 28Aug2020.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Succotash_SJTaylor_28Aug2020.jpg/960px-Succotash_SJTaylor_28Aug2020.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Succotash_SJTaylor_28Aug2020.jpg",
+  "author": "Ceuthophilus",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "9891353ce18fae5bafbeaf6f901dddd8b27ce92b8ec0962be25e06b1dc1a1972"
+ },
+ "caldo-de-pollo": {
+  "title": "File:Sopa de pollo.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Sopa_de_pollo.jpg/960px-Sopa_de_pollo.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sopa_de_pollo.jpg",
+  "author": "Wotancito",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "2eddf66ab401053102217684b8b8e4f90c6b61e24c7b2434ee2f401bba931c62"
+ },
  "camarones-a-la-diabla": {
   "title": "File:La Playa - November 2022 - Sarah Stierch 05.jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/La_Playa_-_November_2022_-_Sarah_Stierch_05.jpg/960px-La_Playa_-_November_2022_-_Sarah_Stierch_05.jpg",
@@ -592,6 +610,15 @@
   "license": "CC0",
   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "sha256": "3edf07beee45f07dbc2562871002eca106675600e809192235875497c420584b"
+ },
+ "chile-verde": {
+  "title": "File:Carne de cerdo en salsa verde con frijoles.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Carne_de_cerdo_en_salsa_verde_con_frijoles.jpg/960px-Carne_de_cerdo_en_salsa_verde_con_frijoles.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Carne_de_cerdo_en_salsa_verde_con_frijoles.jpg",
+  "author": "ProtoplasmaKid",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "e134c493523453bb2678dea697ce7ca8c4f39f14258f4ea399d080973d1a7153"
  },
  "chili-con-carne": {
   "title": "File:2009-365-247 Fine Dining Question (3888364585).jpg",
@@ -1601,6 +1628,15 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "914b9f3f65fa7280b78f556aecbefda9a016e6f49c91d39f269c0e4b4168fe56"
  },
+ "moo-pad-king": {
+  "title": "File:Stir-fried ginger pork (8486598866).jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Stir-fried_ginger_pork_%288486598866%29.jpg/960px-Stir-fried_ginger_pork_%288486598866%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Stir-fried_ginger_pork_(8486598866).jpg",
+  "author": "Ruth Hartnup from Vancouver, Canada",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "sha256": "eb0d10075cca4777c9c12a7595cabc03291c7677b44816c06d4aa7de8d0468bc"
+ },
  "mushroom-risotto": {
   "title": "File:Heraklion (19) (6158621518).jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Heraklion_%2819%29_%286158621518%29.jpg/960px-Heraklion_%2819%29_%286158621518%29.jpg",
@@ -1627,6 +1663,15 @@
   "license": "CC BY-SA 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "sha256": "a3176e65b79f24211af91e3d2a1ca22465dd9f8f9712c1e2d2fa91f139db08b9"
+ },
+ "nasu-dengaku": {
+  "title": "File:Nasu dengaku (15284831066).jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Nasu_dengaku_%2815284831066%29.jpg/960px-Nasu_dengaku_%2815284831066%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Nasu_dengaku_(15284831066).jpg",
+  "author": "pelican from Tokyo, Japan",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "31508f5c5a6eb8b34a2550e8703a82acc3929b16f6f1323156ec3420e2cbf680"
  },
  "newfoundland-cod-chowder": {
   "title": "File:Fishchowder.jpg",
@@ -1952,6 +1997,15 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "sha256": "91c433826d2f322bcc1dc9958b6b143867151d64934797e0df744ce751ced82b"
  },
+ "pla-nueng-manao": {
+  "title": "File:Thai steamed fish with lime juice.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Thai_steamed_fish_with_lime_juice.jpg/960px-Thai_steamed_fish_with_lime_juice.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Thai_steamed_fish_with_lime_juice.jpg",
+  "author": "User:Mattes",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "sha256": "2944075b317dbd1b6ba20233dc89383a80ce4734a3ed72b0e768a86b9285acb4"
+ },
  "plum-pudding": {
   "title": "File:Christmas pudding (11927643275).jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Christmas_pudding_%2811927643275%29.jpg/960px-Christmas_pudding_%2811927643275%29.jpg",
@@ -1960,6 +2014,15 @@
   "license": "CC BY-SA 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "sha256": "44546f993ef43dddd18fe94890473b89df6b4f9ba3c36c34902f8e44c36d2cf1"
+ },
+ "pollo-asado": {
+  "title": "File:Pollo asado al carbón, Valladolid Yucatan Marzo 2021.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Pollo_asado_al_carb%C3%B3n%2C_Valladolid_Yucatan_Marzo_2021.jpg/960px-Pollo_asado_al_carb%C3%B3n%2C_Valladolid_Yucatan_Marzo_2021.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pollo_asado_al_carb%C3%B3n,_Valladolid_Yucatan_Marzo_2021.jpg",
+  "author": "Sharon Hahn Darlin",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "sha256": "5be58ab141aea2d47fb7f42d4b3df016e27d9a0a8ddcf0ee0a81b00a30fae2d4"
  },
  "popcorn": {
   "title": "File:Google Premier Partner Swag Gifts Popcorn - 27668962904.jpg",
