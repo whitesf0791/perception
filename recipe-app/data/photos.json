@@ -35,6 +35,15 @@
   "licenseUrl": "",
   "sha256": "e59b027d38a5e1dbdd0efaebd5a993bb6c6f783a68a1b0d020ca50d54c329dee"
  },
+ "arroz-con-pollo": {
+  "title": "File:Arroz con pollo pa.jpeg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Arroz_con_pollo_pa.jpeg/960px-Arroz_con_pollo_pa.jpeg",
+  "page": "https://commons.wikimedia.org/wiki/File:Arroz_con_pollo_pa.jpeg",
+  "author": "Renérafael",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "c313f57edcf2e7766a2a3fbb07de4065f2081e2d75e6d8f1f1a658e742cd15a6"
+ },
  "aussie-snags": {
   "title": "File:Sausage Sizzle - Snowy Valley Resort AUD3.50.jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Sausage_Sizzle_-_Snowy_Valley_Resort_AUD3.50.jpg/960px-Sausage_Sizzle_-_Snowy_Valley_Resort_AUD3.50.jpg",
@@ -79,6 +88,24 @@
   "license": "CC BY 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
   "sha256": "eff246e8d8c653afeb9d71065c423dca0e81720ec94021966876e7b2bdd09bc4"
+ },
+ "baked-oatmeal": {
+  "title": "File:Baked oatmeal.JPG",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Baked_oatmeal.JPG/960px-Baked_oatmeal.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Baked_oatmeal.JPG",
+  "author": "Pete unseth",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "sha256": "d550bf1f5ab3efcf0e991cc26f7c55472b8a66c69b9da48db5a4dc61067333f1"
+ },
+ "baked-potatoes-with-chili-beans": {
+  "title": "File:Baked potato with baked beans and cheese - The Verandah 2026-08-25.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Baked_potato_with_baked_beans_and_cheese_-_The_Verandah_2026-08-25.jpg/960px-Baked_potato_with_baked_beans_and_cheese_-_The_Verandah_2026-08-25.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Baked_potato_with_baked_beans_and_cheese_-_The_Verandah_2026-08-25.jpg",
+  "author": "Andy Li",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "sha256": "a6dbf2e557dc9c012c24bf7c760ba668485fc96bcd29d1ef56739a26741e03a4"
  },
  "baked-salmon": {
   "title": "File:Grilled Salmon 1 2017-07-24.jpg",
@@ -134,6 +161,15 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "6a90c13aa9d7ece7534b8e103c82a43886be2c9068fefd66f5c9a9441524e59e"
  },
+ "bean-and-cheese-burritos": {
+  "title": "File:Burrito.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Burrito.jpg/960px-Burrito.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Burrito.jpg",
+  "author": "Wotancito",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "9495da67f10788a00267e5b488fe5fa7f9e7c2132ebf9ee1c5ddc25daeda68cc"
+ },
  "bean-salad": {
   "title": "File:Colourful bean salad.jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Colourful_bean_salad.jpg/960px-Colourful_bean_salad.jpg",
@@ -160,6 +196,15 @@
   "license": "CC BY 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "sha256": "a23f392687b73d1ce444d383ff9bc512720aff467d7171853a50abdb45f3bf32"
+ },
+ "beef-cabbage-soup": {
+  "title": "File:Cabbage soup (24151170745).jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Cabbage_soup_%2824151170745%29.jpg/960px-Cabbage_soup_%2824151170745%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cabbage_soup_(24151170745).jpg",
+  "author": "sunny mama",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "02c91a16029c9d2e4fb790c9409b57f3a03c3747ae28f8ce86ca485f44170f37"
  },
  "beef-jerky": {
   "title": "File:Orange-marinated beef jerky.jpg",
@@ -196,6 +241,15 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "05b106a65f922120903685abf3170cb0e3569d244a36705dc9563fcd175b0b2f"
+ },
+ "beef-rice-stuffed-peppers": {
+  "title": "File:Stuffed peppers (15441051855).jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Stuffed_peppers_%2815441051855%29.jpg/960px-Stuffed_peppers_%2815441051855%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Stuffed_peppers_(15441051855).jpg",
+  "author": "jeffreyw",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "sha256": "9e484ca9338f427d634fc9649e2924b0eaf96be30cd9ea71a36268d8d6ee88a4"
  },
  "beef-stew": {
   "title": "File:Irish Stew (10320713316).jpg",
@@ -241,6 +295,15 @@
   "license": "CC BY-SA 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "sha256": "67d8e29caac749c386d9203fbabb165f16686b919a1f596d0abb0b2558aa9285"
+ },
+ "black-bean-soup": {
+  "title": "File:Black bean soup.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Black_bean_soup.jpg/960px-Black_bean_soup.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Black_bean_soup.jpg",
+  "author": "newton64",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "0971b4db694e94090e761ccaecb0631f9be484a3fc23fbf1f45dcf5cf9ed9fc0"
  },
  "bloody-mary-mix": {
   "title": "File:Bloody Maria Cocktail.jpg",
@@ -386,6 +449,15 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
   "sha256": "b5271ca7dc95b6669ebb9b1749a4a4a737a7d7565d36546b261e755e0d5f067f"
  },
+ "canned-salmon-patties": {
+  "title": "File:Fish cakes food dinner.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Fish_cakes_food_dinner.jpg/960px-Fish_cakes_food_dinner.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Fish_cakes_food_dinner.jpg",
+  "author": "Jon Sullivan",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "sha256": "f32d3b98fd426ec06beaa512341b155b50e788bae92b00d2e781502f1f59d3c8"
+ },
  "cannellini-bean-salad": {
   "title": "File:White bean mediterranean salad.jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/White_bean_mediterranean_salad.jpg/960px-White_bean_mediterranean_salad.jpg",
@@ -412,6 +484,15 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "e60a7d68c81537523967fab73572f561c264c3f10e8587d41036fb99b275263d"
+ },
+ "chana-masala": {
+  "title": "File:Chana masala.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Chana_masala.jpg/960px-Chana_masala.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Chana_masala.jpg",
+  "author": "Simon Law (sfllaw) from Montréal, QC, Canada",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "acc9e1868f3772091c72c1651f5b01f179cef5c642cf2874ba466993a58a9634"
  },
  "cheddar-crusted-chicken": {
   "title": "File:Поховани пилешки шницли.jpg",
@@ -484,6 +565,15 @@
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "sha256": "aea197c69eb2fad31a6cbb8f904b14eaae1e9b28b09fa4481f82f4eafccd73d4"
+ },
+ "chicken-noodle-soup": {
+  "title": "File:Chicken noodle soup.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Chicken_noodle_soup.jpg/960px-Chicken_noodle_soup.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Chicken_noodle_soup.jpg",
+  "author": "Debs (ò‿ó)♪ from Bellevue, WA, USA",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "sha256": "6e502f2fd9f74dbf68d46be11060d00d5464bb88042dd9e2c340055b6e5c04b8"
  },
  "chicken-paprikash": {
   "title": "File:Paprikahuhn.jpg",
@@ -592,6 +682,15 @@
   "license": "CC0",
   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "sha256": "7f046594f01514b9dc5221cefbf4e26af3eb0ecec40951e201ffcf290a78278b"
+ },
+ "chicken-tortilla-soup": {
+  "title": "File:Tortilla soup (49461127193).jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Tortilla_soup_%2849461127193%29.jpg/960px-Tortilla_soup_%2849461127193%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tortilla_soup_(49461127193).jpg",
+  "author": "spurekar",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "sha256": "46641ea816608f44e1628d9fdbc65f1344c973d3c5ce33f1f0dacec63f93368f"
  },
  "chicken-wings": {
   "title": "File:Buffalo - Wings at Airport Anchor Bar.jpg",
@@ -764,6 +863,15 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "sha256": "6caf4b60630b93c7fd84460aff2fda82bf1eed7ea71be50d2c184793ec28baa3"
  },
+ "corn-and-potato-chowder": {
+  "title": "File:Corn chowder close-up.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Corn_chowder_close-up.jpg/960px-Corn_chowder_close-up.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Corn_chowder_close-up.jpg",
+  "author": "Austin Matherne from Minneapolis, United States",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "sha256": "b4d3cccc71bd23d2d3e2be1e7ec14b468f9b9f9b090ac5b6161ed5585c824e31"
+ },
  "corn-salsa": {
   "title": "File:Salat af majs, peberfrugt, bladselleri og chili (5344019296).jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Salat_af_majs%2C_peberfrugt%2C_bladselleri_og_chili_%285344019296%29.jpg/960px-Salat_af_majs%2C_peberfrugt%2C_bladselleri_og_chili_%285344019296%29.jpg",
@@ -890,6 +998,15 @@
   "licenseUrl": "",
   "sha256": "3495b14fe48df898338931caa2353445ba35b70c4fb9a52adec349d6afac55a4"
  },
+ "egg-fried-rice": {
+  "title": "File:Egg fried rice.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Egg_fried_rice.jpg/960px-Egg_fried_rice.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Egg_fried_rice.jpg",
+  "author": "ProjectManhattan",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "sha256": "7da577629974e1c5c289361c51b16350b39236f777d37670d5a7a49bb9728676"
+ },
  "eggroll-in-a-bowl": {
   "title": "File:Bigos na patelni - 2025.01.22.jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Bigos_na_patelni_-_2025.01.22.jpg/960px-Bigos_na_patelni_-_2025.01.22.jpg",
@@ -953,6 +1070,15 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "sha256": "279cd967f3d3fedb3a8c5ab65b92950aa454b68150edf03517de3d736f1d2783"
  },
+ "fasolada": {
+  "title": "File:Fasolada, 2006.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Fasolada%2C_2006.jpg/960px-Fasolada%2C_2006.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Fasolada,_2006.jpg",
+  "author": "Gordon Joly",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "7c887541024aa25b925a5d5eb4905c1316dd4639643f19a7bc4d6e8ca388947b"
+ },
  "finnish-salmon-soup": {
   "title": "File:Trout Soup (53529941922).jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Trout_Soup_%2853529941922%29.jpg/960px-Trout_Soup_%2853529941922%29.jpg",
@@ -997,6 +1123,15 @@
   "license": "Public domain",
   "licenseUrl": "",
   "sha256": "b3972494c6d2efeeb16f96bc0ba4d8df4b87b08867dc844d1bb09f0f8932f995"
+ },
+ "freezer-breakfast-burritos": {
+  "title": "File:Breakfast burritos.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Breakfast_burritos.jpg/960px-Breakfast_burritos.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Breakfast_burritos.jpg",
+  "author": "jeffreyw",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "sha256": "a66eb4ef27c3cf8981451e300d243dd2904575d769f744d6877110e77a43e1d4"
  },
  "french-crepes": {
   "title": "File:CrepesProsciuttoEFormaggio.JPG",
@@ -1313,6 +1448,15 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "6416153f30c22a7e10f0747924e0df536ec1053fdda00c710282a60ba2cda9f2"
  },
+ "honey-mustard-drumsticks": {
+  "title": "File:Chicken drumsticks fry.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Chicken_drumsticks_fry.jpg/960px-Chicken_drumsticks_fry.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Chicken_drumsticks_fry.jpg",
+  "author": "Radhika41",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "a66450417cfc25351d528ee39a9fc201bc3042f27f2086e7ebf38894d76b2b76"
+ },
  "honey-vanilla-ice-cream": {
   "title": "File:2023-03-18 16 48 33 Bowl and Basket vanilla bean ice cream in Westampton Township, Burlington County, New Jersey.jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/2023-03-18_16_48_33_Bowl_and_Basket_vanilla_bean_ice_cream_in_Westampton_Township%2C_Burlington_County%2C_New_Jersey.jpg/960px-2023-03-18_16_48_33_Bowl_and_Basket_vanilla_bean_ice_cream_in_Westampton_Township%2C_Burlington_County%2C_New_Jersey.jpg",
@@ -1321,6 +1465,15 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "6f6cc2a9a32b4d3d7880f8b10bb7924ca61d1ae9efb1a1e2a6629e9cfb0806fa"
+ },
+ "hoppin-john": {
+  "title": "File:Hoppin John (DC Central Kitchen).jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Hoppin_John_%28DC_Central_Kitchen%29.jpg/960px-Hoppin_John_%28DC_Central_Kitchen%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hoppin_John_(DC_Central_Kitchen).jpg",
+  "author": "DC Central Kitchen",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "sha256": "5347517123c79aa60ad4449e9517f81cff0275f64c65be3a2afd358923fa7ed2"
  },
  "huevos-rancheros": {
   "title": "File:Huevos rancheros.jpg",
@@ -1474,6 +1627,15 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "8347391e99c0291d2e9eb5a05fb3c81aa822773678e1e94c8b54d199acd605c2"
+ },
+ "lentil-bolognese": {
+  "title": "File:Spaghetti bolognese 2.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Spaghetti_bolognese_2.jpg/960px-Spaghetti_bolognese_2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Spaghetti_bolognese_2.jpg",
+  "author": "jetsun",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "sha256": "4365114517f7e9e81f162939259db102cb2429f7de90e3236a27b2f5d8a3cd98"
  },
  "liverpate": {
   "title": "File:Liver pate on bread.jpg",
@@ -1636,6 +1798,15 @@
   "license": "CC BY 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "sha256": "eb0d10075cca4777c9c12a7595cabc03291c7677b44816c06d4aa7de8d0468bc"
+ },
+ "mujaddara": {
+  "title": "File:Mujaddara.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Mujaddara.jpg/960px-Mujaddara.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mujaddara.jpg",
+  "author": "Bazel",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "sha256": "3d75605fd82c80fb177cdfc21a2ed143304eb305df4362bc07fff2255de765bc"
  },
  "mushroom-risotto": {
   "title": "File:Heraklion (19) (6158621518).jpg",
@@ -1889,6 +2060,15 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "caba31d270019df234be1830942438ce2c16940cc4a8e09af2faf97420a13084"
  },
+ "pasta-e-fagioli": {
+  "title": "File:Pasta e fagioli cannellini.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Pasta_e_fagioli_cannellini.jpg/960px-Pasta_e_fagioli_cannellini.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pasta_e_fagioli_cannellini.jpg",
+  "author": "Spinoziano",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "0a7cd617aa4277c5e3f0e427a1c7006ff7df5339578c36cb61177c257168e7d6"
+ },
  "pasta-sauce": {
   "title": "File:Pasta (14819024165).jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Pasta_%2814819024165%29.jpg/960px-Pasta_%2814819024165%29.jpg",
@@ -2051,6 +2231,15 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "ae7340ac34331f83cc484a05273ac1ae52043d1371c5858fad77871c9efb9196"
  },
+ "pork-chops-with-apples": {
+  "title": "File:Pork chops 167541218.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Pork_chops_167541218.jpg/960px-Pork_chops_167541218.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pork_chops_167541218.jpg",
+  "author": "penny from Oakland, California, USA",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "sha256": "06d967e6a9f70ba21e7a5ea2e265ea7c802b225876dfccde92f8fc7a78ed6019"
+ },
  "portuguese-steak-with-beer-sauce": {
   "title": "File:Wagyu rump steak and eggs - Jones the Grocer, Chadstone.jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Wagyu_rump_steak_and_eggs_-_Jones_the_Grocer%2C_Chadstone.jpg/960px-Wagyu_rump_steak_and_eggs_-_Jones_the_Grocer%2C_Chadstone.jpg",
@@ -2068,6 +2257,15 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "8532acc3382d1cec2aa48a5e68c493c7c55ca34f1b1ce2b6fcdaf792a31879b4"
+ },
+ "potato-egg-hash": {
+  "title": "File:Hash browns with eggs.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Hash_browns_with_eggs.jpg/960px-Hash_browns_with_eggs.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hash_browns_with_eggs.jpg",
+  "author": "Neeta Lind",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "sha256": "245c2512bcb1fe2730722c71a466c1a2bfd9109f0b7700062931042993743ba6"
  },
  "potato-soup": {
   "title": "File:Potato cheese soup.jpg",
@@ -2168,6 +2366,15 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sha256": "21fe48da48958827c65f92da5cf4927021b349d93ffab38ad171962f0e6ca055"
  },
+ "red-beans-and-rice": {
+  "title": "File:Red beans and rice (9452196444).jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Red_beans_and_rice_%289452196444%29.jpg/960px-Red_beans_and_rice_%289452196444%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Red_beans_and_rice_(9452196444).jpg",
+  "author": "jeffreyw",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "sha256": "d3bbd2f11f2edff1ee9bb97419cfa5840f8b1d832d913311a8feeec589339b55"
+ },
  "red-lentil-dahl": {
   "title": "File:Dal Tadka-Delhi.jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Dal_Tadka-Delhi.jpg/960px-Dal_Tadka-Delhi.jpg",
@@ -2240,6 +2447,15 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
   "sha256": "f4457134adbea70bb85c25ff971db9657cb10d78a86b0a62d984da487778eacf"
  },
+ "salisbury-steak": {
+  "title": "File:Salisbury steak with mushrooms and mashed potatoes.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Salisbury_steak_with_mushrooms_and_mashed_potatoes.jpg/960px-Salisbury_steak_with_mushrooms_and_mashed_potatoes.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Salisbury_steak_with_mushrooms_and_mashed_potatoes.jpg",
+  "author": "Robert Loescher",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "5c68c7882e4426b07527fb46971c0fcc8104472ec21737b131fd4aca527cb7b6"
+ },
  "salsa": {
   "title": "File:Salsa (14898350279).jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Salsa_%2814898350279%29.jpg/960px-Salsa_%2814898350279%29.jpg",
@@ -2275,6 +2491,15 @@
   "license": "CC BY-SA 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "sha256": "35605975d026bfc133f9ff8232fdb87d2b3d4b5534d0b42e68e6c9df318b507c"
+ },
+ "sausage-cabbage-skillet": {
+  "title": "File:Sausage and cabbage01.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Sausage_and_cabbage01.jpg/960px-Sausage_and_cabbage01.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sausage_and_cabbage01.jpg",
+  "author": "Video13",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sha256": "01fb2a3bd280893c401ce4f0209afe7b2cb143c370bbccb8327e302fba5cfb32"
  },
  "sausage-rolls": {
   "title": "File:Heaps of sausage rolls.jpg",
@@ -2329,6 +2554,15 @@
   "license": "CC BY 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "sha256": "b67af73ffe5be30db9a5239cfed6733b308c245fda34c0c96567e870095988c3"
+ },
+ "sheet-pan-chicken-thighs": {
+  "title": "File:Baked chicken.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Baked_chicken.jpg/960px-Baked_chicken.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Baked_chicken.jpg",
+  "author": "Daniel Sone (Photographer)",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "sha256": "45e3941f0070bd5f9aef5fee4abb887b687cce5c63e2702adad9fd65cc7027ff"
  },
  "shepherds-pie": {
   "title": "File:Shepherdess Pie1.jpg",
@@ -2401,6 +2635,15 @@
   "license": "CC BY 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
   "sha256": "f4457134adbea70bb85c25ff971db9657cb10d78a86b0a62d984da487778eacf"
+ },
+ "sloppy-joes": {
+  "title": "File:Sloppy joe sandwiches.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Sloppy_joe_sandwiches.jpg/960px-Sloppy_joe_sandwiches.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sloppy_joe_sandwiches.jpg",
+  "author": "jeffreyw",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "sha256": "4f6ddd9b14399c5449fd6a7493369c4833e2cacf55bb22d1c6cc7eb166a9bc23"
  },
  "smoked-salmon-pasta-primavera": {
   "title": "File:Pasta primavera.jpg",
@@ -2591,6 +2834,15 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "sha256": "e590dadc9179cf33905e251f40bf2c795d537b49120b26fa115268a1de120d44"
  },
+ "sweet-potato-black-bean-tacos": {
+  "title": "File:Vegetarian tacos at Cabuche.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Vegetarian_tacos_at_Cabuche.jpg/960px-Vegetarian_tacos_at_Cabuche.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Vegetarian_tacos_at_Cabuche.jpg",
+  "author": "https://www.flickr.com/photos/charlieontravel/",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "sha256": "4753c755c1f8f605ae9aeec9773b33cf9183440a8122456969f9940e93378256"
+ },
  "tabouleh": {
   "title": "File:Tabouleh 1.JPG",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Tabouleh_1.JPG/960px-Tabouleh_1.JPG",
@@ -2699,6 +2951,15 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
   "sha256": "923c7ff3d25b9e85ff30010d9cdd289c4d7be59c0f68b1f4917faff5d4d621a2"
  },
+ "tuna-noodle-casserole": {
+  "title": "File:Tuna casserole.JPG",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Tuna_casserole.JPG/960px-Tuna_casserole.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Tuna_casserole.JPG",
+  "author": "BrokenSphere",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "sha256": "f8118ada6631257bfe2f9ab07eeb981d9e668cf4a2c738da3c41e32b6da8e4f4"
+ },
  "tuna-sub": {
   "title": "File:Tuna salad sandwich (1).jpg",
   "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Tuna_salad_sandwich_%281%29.jpg/960px-Tuna_salad_sandwich_%281%29.jpg",
@@ -2707,6 +2968,15 @@
   "license": "CC BY 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "sha256": "36d01514a746d6eb2ac04abb25df5e7aa22c925459c206909b0ee0dcb420a8b4"
+ },
+ "turkey-bean-chili": {
+  "title": "File:Chili con carne.jpg",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Chili_con_carne.jpg/960px-Chili_con_carne.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Chili_con_carne.jpg",
+  "author": "Tobias Urban",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "sha256": "c7dd45de1d431c76c539ec704e998d27457067e8f2219ed99c5bff2ebded3ea8"
  },
  "turkish-red-lentil-soup": {
   "title": "File:Linsen-Möhren-Orangensuppe (5417587993).jpg",
