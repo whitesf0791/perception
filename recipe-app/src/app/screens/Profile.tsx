@@ -3,7 +3,7 @@ import pkg from '../../../package.json';
 import { exportBackup, parseBackup, restore, type Backup } from '../backup.ts';
 import { ALLERGEN_LABEL, LABEL_WARNING } from '../labels.ts';
 import { saveSettings, useStore } from '../store.tsx';
-import { BackButton, Limit } from '../ui.tsx';
+import { BackButton, go, Limit, notify } from '../ui.tsx';
 
 const Item = ({ to, title, children }: { to: string; title: string; children: ReactNode }) => (
   <li>
@@ -60,34 +60,58 @@ export function Limits() {
   );
 }
 
+type Msg = { bad: boolean; text: string } | null;
+const attempt = async (set: (m: Msg) => void, f: () => Promise<string | null>) => {
+  try { const text = await f(); set(text ? { bad: false, text } : null); }
+  catch (e) { const m = (e as Error).message; set(/cancel/i.test(m) ? null : { bad: true, text: m }); }
+};
+const Result = ({ m }: { m: Msg }) => m && <p role="status" className={`mt-3 rounded-lg p-3 ${m.bad ? 'bg-stopbg text-stop' : 'bg-panel'}`}>{m.text}</p>;
+
+/** Reads a backup file, says what is in it, and asks before it changes anything. `first`: on the first screen, where there is nothing to replace yet. */
+export function Restore({ first = false }: { first?: boolean }) {
+  const file = useRef<HTMLInputElement>(null);
+  const [msg, setMsg] = useState<Msg>(null);
+  const [pending, setPending] = useState<Backup | null>(null);
+  const apply = async () => {
+    const b = pending!;
+    await restore(b); setPending(null);
+    // Without a finished allergy list in the file, the first screen stays and asks for one.
+    if (!b.settings?.onboarded) return first ? 'Backup restored. It has no allergy list, so choose yours below.' : 'Backup imported. Check your allergy list.';
+    notify('Backup restored. Check your allergy list.');
+    if (first) go('allergies');
+    return null;
+  };
+  return (
+    <>
+      <button className="btn mt-3" onClick={() => file.current?.click()}>{first ? 'Restore from a backup' : 'Import backup'}</button>
+      <input ref={file} id="import" type="file" accept="application/json,.json" hidden onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void attempt(setMsg, async () => { setPending(null); setPending(parseBackup(await f.text())); return null; }); }} />
+      {pending && (
+        <div className="mt-3 rounded-lg bg-warnbg p-3 text-warn">
+          <p>This file is from {new Date(pending.exportedAt).toLocaleString()} with {pending.favorites.length} favorites, {pending.recipes.length} recipes{pending.plan ? ` and ${pending.plan.length} planned meals` : ''}. {first
+            ? pending.settings ? 'It also brings back your allergy list.' : 'It has no allergy list.'
+            : `Importing replaces your current favorites, recipes and nutrition entries${pending.plan ? ', your meal plan and shopping list' : ''}${pending.settings ? ', and your allergy settings' : ''}.`}</p>
+          <div className="mt-3 flex gap-2"><button className="btn btn-main" onClick={() => void attempt(setMsg, apply)}>{first ? 'Restore' : 'Replace my data'}</button><button className="btn" onClick={() => setPending(null)}>Cancel</button></div>
+        </div>
+      )}
+      <Result m={msg} />
+    </>
+  );
+}
+
 export function BackupScreen() {
   const { settings: s, all, favorites } = useStore();
-  const file = useRef<HTMLInputElement>(null);
-  const [msg, setMsg] = useState<{ bad: boolean; text: string } | null>(null);
-  const [pending, setPending] = useState<Backup | null>(null);
+  const [msg, setMsg] = useState<Msg>(null);
   const mine = all.filter((j) => j.recipe.id.startsWith('u-')).length;
-  const run = async (f: () => Promise<string | null>) => {
-    try { const text = await f(); setMsg(text ? { bad: false, text } : null); }
-    catch (e) { const m = (e as Error).message; setMsg(/cancel/i.test(m) ? null : { bad: true, text: m }); }
-  };
   return (
     <>
       <BackButton />
       <h1 className="h1">Backup and restore</h1>
       <p className="mt-2">Everything stays on this phone. Uninstalling the app deletes it. The backup file includes your allergy list, and it is not encrypted.</p>
       <p className="mt-1 text-dim">Favorites: {favorites.size}. Your recipes: {mine}. {s.lastExport ? `Last export: ${new Date(s.lastExport).toLocaleDateString()}.` : 'Never exported.'}</p>
-      <div className="mt-3 flex flex-wrap gap-2">
-        <button className="btn btn-main" onClick={() => void run(async () => { await exportBackup(); return 'Backup created.'; })}>Export backup</button>
-        <button className="btn" onClick={() => file.current?.click()}>Import backup</button>
-        <input ref={file} id="import" type="file" accept="application/json,.json" hidden onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void run(async () => { setPending(null); setPending(parseBackup(await f.text())); return null; }); }} />
-      </div>
-      {pending && (
-        <div className="mt-3 rounded-lg bg-warnbg p-3 text-warn">
-          <p>This file is from {new Date(pending.exportedAt).toLocaleString()} with {pending.favorites.length} favorites and {pending.recipes.length} recipes. Importing replaces your current favorites, recipes and nutrition entries{pending.plan ? ', your meal plan and shopping list' : ''}{pending.settings ? ', and your allergy settings' : ''}.</p>
-          <div className="mt-3 flex gap-2"><button className="btn btn-main" onClick={() => void run(async () => { await restore(pending); setPending(null); return 'Backup imported. Check your allergy list.'; })}>Replace my data</button><button className="btn" onClick={() => setPending(null)}>Cancel</button></div>
-        </div>
-      )}
-      {msg && <p role="status" className={`mt-3 rounded-lg p-3 ${msg.bad ? 'bg-stopbg text-stop' : 'bg-panel'}`}>{msg.text}</p>}
+      <p className="mt-1 text-dim">Save the file somewhere other than this phone. The app reminds you when your data has changed and the last export is two weeks old.</p>
+      <button className="btn btn-main mt-3 mr-2" onClick={() => void attempt(setMsg, async () => { await exportBackup(); return 'Backup created.'; })}>Export backup</button>
+      <Restore />
+      <Result m={msg} />
     </>
   );
 }

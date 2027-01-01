@@ -2,7 +2,7 @@ import Dexie, { type EntityTable } from 'dexie';
 import type { NutritionEntry, PlanEntry, Recipe } from '../core/types.ts';
 import type { Settings } from '../core/filter.ts';
 
-export interface SavedSettings extends Settings { key: 'main'; onboarded: boolean; lastExport: string | null }
+export interface SavedSettings extends Settings { key: 'main'; onboarded: boolean; lastExport: string | null; exportMark: string | null; remindAfter: string | null }
 export interface Favorite { id: string; addedAt: string }
 
 /** An item the user typed into the shopping list. */

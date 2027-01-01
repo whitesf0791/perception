@@ -5,7 +5,7 @@ import { SLOTS, type PlanEntry, type Slot } from '../../core/types.ts';
 import { cap } from '../labels.ts';
 import { dayName, dropEntry, newId, saveEntry, shortDate, today, usePlan, weekFrom } from '../plan.ts';
 import { useStore } from '../store.tsx';
-import { BackButton, closeSheet, FavoriteMark, Photo, RecipeList, Sheet, Status } from '../ui.tsx';
+import { BackButton, closeSheet, FavoriteMark, notify, Photo, RecipeList, Sheet, Status } from '../ui.tsx';
 
 export const TIMES = [0.5, 1, 1.5, 2, 3, 4];
 export const timesLabel = (n: number) => (n === 0.5 ? 'Half' : n === 1 ? 'As written' : `${String(n).replace('.5', '½')} times`);
@@ -68,7 +68,7 @@ function Meal({ e }: { e: PlanEntry }) {
   const { byId, settings: s } = useStore();
   const [edit, setEdit] = useState(false);
   const j = byId.get(e.recipeId);
-  const remove = <button className="btn" onClick={() => void dropEntry(e.id)}>Remove</button>;
+  const remove = <button className="btn" onClick={() => void dropEntry(e.id).then((undo) => notify(`${j && allowed(j, s) ? j.recipe.title : 'Meal'} removed from ${dayName(e.date)}.`, undo), () => notify('Not removed. Try again.'))}>Remove</button>;
   if (!j) return <li className="flex items-center justify-between gap-3 py-3"><p>{cap(e.slot)}: this recipe no longer exists.</p>{remove}</li>;
   if (!allowed(j, s)) return (
     <li className="my-2 rounded-lg bg-warnbg p-3 text-warn">

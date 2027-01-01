@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ALLERGENS } from '../../core/types.ts';
 import { ALLERGEN_HINT, ALLERGEN_LABEL, LABEL_WARNING, STATUS_HELP, STATUS_STYLE } from '../labels.ts';
 import { saveSettings, useStore } from '../store.tsx';
+import { Restore } from './Profile.tsx';
 import { BackButton, go, Toggle } from '../ui.tsx';
 
 export function Allergies({ first = false }: { first?: boolean }) {
@@ -23,6 +24,7 @@ export function Allergies({ first = false }: { first?: boolean }) {
       <h1 className="h1">{first ? 'What do you need to avoid?' : 'Allergies'}</h1>
       <p className="mt-2">Recipes that mention these are hidden everywhere in the app.</p>
       <p className="mt-3 rounded-lg bg-warnbg p-3 font-medium text-warn">{LABEL_WARNING}</p>
+      {first && <section aria-label="Restore"><p className="mt-4 font-medium">Used this app before? Bring back your allergies, favorites, recipes and plan.</p><Restore first /></section>}
       <div className="mt-4 divide-y divide-line">
         {ALLERGENS.map((a) => <Toggle key={a} on={s.allergens.includes(a)} set={(v) => saveSettings((c) => ({ allergens: [...c.allergens.filter((x) => x !== a), ...(v ? [a] : [])] }))} label={ALLERGEN_LABEL[a]} hint={ALLERGEN_HINT[a]} />)}
       </div>

@@ -7,7 +7,7 @@ import { db, type Extra } from '../db.ts';
 import { cap, LABEL_WARNING, STATUS_STYLE } from '../labels.ts';
 import { dayName, newId, shortDate, today, usePlan, weekFrom } from '../plan.ts';
 import { FOODS, useStore } from '../store.tsx';
-import { Tick } from '../ui.tsx';
+import { notify, Tick } from '../ui.tsx';
 import { PlanTabs, timesLabel, WeekNav } from './Plan.tsx';
 
 const Marks = ({ marks }: { marks: Mark[] }) => (
@@ -54,7 +54,7 @@ function Extras({ list }: { list: Extra[] }) {
       <ul>{list.map((x) => (
         <li key={x.id} className="flex items-start gap-3 border-b border-line py-3">
           <label className="flex min-w-0 flex-1 items-start gap-3"><Tick on={x.done} set={(v) => db.extras.update(x.id, { done: v })} /><span className={x.done ? 'text-dim' : ''}><span className={`font-medium ${x.done ? 'line-through' : ''}`}>{x.text}</span><Marks marks={check(x.text, settings)} /></span></label>
-          <button className="btn" aria-label={`Remove ${x.text}`} onClick={() => void db.extras.delete(x.id)}>Remove</button>
+          <button className="btn" aria-label={`Remove ${x.text}`} onClick={() => void db.extras.delete(x.id).then(() => notify(`${x.text} removed.`, () => db.extras.put(x)), () => notify('Not removed. Try again.'))}>Remove</button>
         </li>
       ))}</ul>
     </>

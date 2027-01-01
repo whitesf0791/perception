@@ -24,5 +24,9 @@ export const usePlan = (from: string, to: string) =>
 
 export const newId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
 export const saveEntry = (e: PlanEntry) => db.plan.put(e);
-/** Removes a planned meal together with its ticks on the shopping list. */
-export const dropEntry = (id: string) => db.transaction('rw', db.plan, db.got, async () => { await db.plan.delete(id); await db.got.where('id').startsWith(`${id}:`).delete(); });
+/** Removes a planned meal together with its ticks on the shopping list. Returns a function that puts both back. */
+export const dropEntry = (id: string) => db.transaction('rw', db.plan, db.got, async () => {
+  const entry = await db.plan.get(id), ticks = await db.got.where('id').startsWith(`${id}:`).toArray();
+  await db.plan.delete(id); await db.got.bulkDelete(ticks.map((t) => t.id));
+  return () => db.transaction('rw', db.plan, db.got, async () => { if (entry) await db.plan.put(entry); await db.got.bulkPut(ticks); });
+});

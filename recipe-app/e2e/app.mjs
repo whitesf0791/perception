@@ -306,6 +306,30 @@ await step('profile shows what is set and back returns to it', async () => {
   await main.getByRole('link', { name: /^About/ }).click(); await main.getByText('Unlicense').first().waitFor();
   await main.getByRole('button', { name: 'Back' }).click(); await main.getByRole('heading', { name: 'Profile' }).waitFor();
 });
+await step('backup reminder shows, waits, and ends with an export', async () => {
+  await nav('Browse'); const card = main.getByRole('region', { name: 'Backup reminder' });
+  await card.getByText(/^Only on this phone: .*2 own recipes/).waitFor(); await shot('21-reminder');
+  assert.equal(await page.locator('nav').getByText('Backup due').count(), 1);
+  await card.getByRole('button', { name: 'Not now' }).click(); await card.waitFor({ state: 'detached' });
+  assert.equal(await page.locator('nav').getByText('Backup due').count(), 0);
+  await page.evaluate(() => new Promise((r) => { const q = indexedDB.open('plain-recipes'); q.onsuccess = () => { const t = q.result.transaction('settings', 'readwrite'), o = t.objectStore('settings'); o.get('main').onsuccess = (e) => o.put({ ...e.target.result, remindAfter: '2020-01-01T00:00:00Z' }); t.oncomplete = () => { q.result.close(); r(); }; }; }));
+  await page.reload(); await card.getByRole('link', { name: 'Back up' }).click();
+  await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Export backup' }).click()]);
+  await main.getByText('Backup created.').waitFor(); await nav('Browse'); await main.getByRole('heading', { name: 'Recipes' }).waitFor(); await card.waitFor({ state: 'detached' });
+});
+await step('removing a planned meal or a typed item can be undone, ticks included', async () => {
+  const rows = () => page.evaluate(() => new Promise((r) => { const q = indexedDB.open('plain-recipes'); q.onsuccess = () => { const t = q.result.transaction(['plan', 'got', 'extras']), out = {}; for (const n of ['plan', 'got', 'extras']) t.objectStore(n).getAll().onsuccess = (e) => { out[n] = e.target.result; }; t.oncomplete = () => { q.result.close(); r(JSON.stringify(out)); }; }; }));
+  const undo = page.getByRole('button', { name: 'Undo' });
+  await nav('Plan'); await main.getByRole('heading', { name: 'Plan', exact: true }).waitFor();
+  const before = await rows(), meal = main.locator('li').filter({ hasText: 'Beef Goulash' });
+  await meal.getByRole('button', { name: 'Remove' }).click(); await meal.waitFor({ state: 'detached' });
+  await page.getByText('Beef Goulash removed from').waitFor(); await shot('22-undo'); assert.notEqual(await rows(), before);
+  await undo.click(); await meal.waitFor(); await undo.waitFor({ state: 'detached' }); assert.equal(await rows(), before);
+  await page.getByRole('link', { name: 'Shopping list' }).click();
+  const item = main.getByRole('button', { name: /^Remove / }).first(); await item.click(); await undo.click(); await item.waitFor(); assert.equal(await rows(), before);
+  await item.click(); await undo.waitFor(); await undo.waitFor({ state: 'detached', timeout: 10000 }); assert.notEqual(await rows(), before);
+  await page.evaluate((x) => new Promise((r) => { const q = indexedDB.open('plain-recipes'); q.onsuccess = () => { const t = q.result.transaction('extras', 'readwrite'); for (const e of x) t.objectStore('extras').put(e); t.oncomplete = () => { q.result.close(); r(); }; }; }), JSON.parse(before).extras);
+});
 await step('export, bad import, wipe, import', async () => {
   await profile('Backup and restore');
   const [d] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Export backup' }).click()]);
@@ -316,15 +340,28 @@ await step('export, bad import, wipe, import', async () => {
   const up = (text) => page.setInputFiles('#import', { name: 'b.json', mimeType: 'application/json', buffer: Buffer.from(text) });
   await up(JSON.stringify({ ...b, settings: { ...b.settings, allergens: ['milk', 'bogus'] } }));
   await main.getByText('Nothing was imported').waitFor();
-  await page.evaluate(() => new Promise((r) => { const q = indexedDB.open('plain-recipes'); q.onsuccess = () => { const t = q.result.transaction([...q.result.objectStoreNames], 'readwrite'); for (const n of q.result.objectStoreNames) t.objectStore(n).clear(); t.oncomplete = () => { q.result.close(); r(); }; }; }));
-  await page.reload();
+  const wipe = async () => {
+    await page.evaluate(() => new Promise((r) => { const q = indexedDB.open('plain-recipes'); q.onsuccess = () => { const t = q.result.transaction([...q.result.objectStoreNames], 'readwrite'); for (const n of q.result.objectStoreNames) t.objectStore(n).clear(); t.oncomplete = () => { q.result.close(); r(); }; }; }));
+    await page.reload();
+  };
+  await wipe();
+  // First screen: a damaged file changes nothing, a good one brings everything back and opens the allergy list.
+  await up('{"app":"plain-recipes","version":9}'); await main.getByText('is not supported').waitFor();
+  await up(backup); await main.getByText('brings back your allergy list').waitFor(); await shot('20-first-restore');
+  await page.getByRole('button', { name: 'Restore', exact: true }).click();
+  await main.getByRole('heading', { name: 'Allergies' }).waitFor(); await page.getByText('Backup restored. Check your allergy list.').waitFor();
+  assert(await page.getByRole('checkbox', { name: /^Milk/ }).isChecked()); await shot('20-restored');
+  await nav('Browse'); await main.getByRole('heading', { name: 'Recipes' }).waitFor(); assert.equal(await main.getByText('Back up your data').count(), 0);
+  // A file without an allergy list never skips that question.
+  await wipe(); await up(JSON.stringify({ ...b, settings: null })); await page.getByRole('button', { name: 'Restore', exact: true }).click();
+  await main.getByText('It has no allergy list, so choose yours below').waitFor(); assert.equal(await page.locator('nav').count(), 0);
   await page.getByRole('button', { name: 'I have nothing to avoid' }).click();
   await profile('Backup and restore');
   // Files from before version 1.4 have no calorie limit.
   const { maxKcal: _, ...older } = b.settings;
   await up(JSON.stringify({ ...b, settings: older }));
   await page.getByRole('button', { name: 'Replace my data' }).click();
-  await main.getByText('Backup imported').waitFor();
+  await page.getByText('Backup restored').waitFor();
   await nav('Plan'); await main.getByText('Beef Goulash').waitFor();
   await profile('Allergies');
   assert(await page.getByRole('checkbox', { name: /^Milk/ }).isChecked());

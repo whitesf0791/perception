@@ -12,7 +12,7 @@ const BASE = baseJson as unknown as Recipe[];
 export const FOODS = reviveFoods(foodsJson as unknown as FoodsJson);
 const baseTriggers = new Map<string, Trigger[]>();
 
-export const INITIAL: SavedSettings = { ...DEFAULT_SETTINGS, key: 'main', onboarded: false, lastExport: null };
+export const INITIAL: SavedSettings = { ...DEFAULT_SETTINGS, key: 'main', onboarded: false, lastExport: null, exportMark: null, remindAfter: null };
 
 interface Store {
   settings: SavedSettings;

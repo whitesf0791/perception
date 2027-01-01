@@ -2,6 +2,7 @@ import { App as Native } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
 import { Component, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { useBackupDue } from './backup.ts';
 import { Allergies } from './screens/Allergies.tsx';
 import { Browse, Favorites } from './screens/Browse.tsx';
 import { Detail } from './screens/Detail.tsx';
@@ -11,7 +12,7 @@ import { PickMeal, Plan } from './screens/Plan.tsx';
 import { About, BackupScreen, Limits, Profile } from './screens/Profile.tsx';
 import { Shopping } from './screens/Shopping.tsx';
 import { StoreProvider, useStore } from './store.tsx';
-import { closeSheet, Icon, Star, useRoute } from './ui.tsx';
+import { closeSheet, Icon, Snackbar, Star, useRoute } from './ui.tsx';
 import './style.css';
 
 const TABS = [['', 'Browse', 'browse'], ['favorites', 'Favorites', null], ['plan', 'Plan', 'plan'], ['profile', 'Profile', 'profile']] as const;
@@ -19,6 +20,7 @@ const TABS = [['', 'Browse', 'browse'], ['favorites', 'Favorites', null], ['plan
 function Shell() {
   const route = useRoute();
   const { settings } = useStore();
+  const due = useBackupDue();
   const [page = '', id = ''] = route.split('/');
   if (!settings.onboarded) return <div className="h-full pt-[var(--safe-area-inset-top,env(safe-area-inset-top))]"><main className="mx-auto h-full max-w-2xl overflow-y-auto px-4 pt-4 pb-8"><Allergies first /></main></div>;
   const screen =
@@ -32,11 +34,11 @@ function Shell() {
       {/* Browse stays mounted so its search and scroll position survive opening a recipe. */}
       <main hidden={!!screen} className="min-h-0 flex-1 overflow-y-auto"><div className="mx-auto max-w-2xl px-4 pt-4 pb-8"><Browse /></div></main>
       {screen && <main key={route} className="min-h-0 flex-1 overflow-y-auto"><div className="mx-auto max-w-2xl px-4 pt-4 pb-8">{screen}</div></main>}
-      <nav className="flex border-t border-line bg-bg pb-[var(--safe-area-inset-bottom,env(safe-area-inset-bottom))]">
+      <div className="relative"><Snackbar /><nav className="flex border-t border-line bg-bg pb-[var(--safe-area-inset-bottom,env(safe-area-inset-bottom))]">
         {TABS.map(([k, label, icon]) => (
-          <a key={k} href={`#/${k}`} aria-current={tab === k ? 'page' : undefined} className={`flex min-h-16 flex-1 flex-col items-center justify-center gap-1 text-xs ${tab === k ? 'font-bold text-beet' : 'font-medium text-dim'}`}><span className={`flex h-8 w-16 items-center justify-center rounded-full ${tab === k ? 'bg-pill' : ''}`}>{icon ? <Icon name={icon} /> : <Star on={tab === k} />}</span><span>{label}</span></a>
+          <a key={k} href={`#/${k}`} aria-current={tab === k ? 'page' : undefined} className={`flex min-h-16 flex-1 flex-col items-center justify-center gap-1 text-xs ${tab === k ? 'font-bold text-beet' : 'font-medium text-dim'}`}><span className={`relative flex h-8 w-16 items-center justify-center rounded-full ${tab === k ? 'bg-pill' : ''}`}>{icon ? <Icon name={icon} /> : <Star on={tab === k} />}{k === 'profile' && due && <span className="absolute top-1 right-4 size-2.5 rounded-full bg-stop"><span className="sr-only">Backup due. </span></span>}</span><span>{label}</span></a>
         ))}
-      </nav>
+      </nav></div>
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import type { Judged } from '../core/filter.ts';
 import { totalTime } from '../core/filter.ts';
 import images from '../../data/images.json';
@@ -28,6 +28,22 @@ export const Icon = ({ name, className = 'size-6' }: { name: keyof typeof ICONS;
   <svg viewBox="0 0 24 24" aria-hidden="true" className={`shrink-0 ${className}`} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={ICONS[name]} /></svg>
 );
 export const BackButton = ({ onClick = () => history.back() }: { onClick?: () => void }) => <button className="icon-btn -mt-2 -ml-3 mb-1" aria-label="Back" onClick={onClick}><Icon name="back" /></button>;
+
+interface Note { text: string; undo?: () => unknown }
+let note: Note | null = null, timer: ReturnType<typeof setTimeout> | undefined;
+const listeners = new Set<() => void>();
+const show = (n: Note | null) => { clearTimeout(timer); note = n; if (n) timer = setTimeout(() => show(null), 8000); listeners.forEach((f) => f()); };
+/** Short message above the tabs for 8 seconds, with an Undo button if `undo` is given. A new one replaces it. */
+export const notify = (text: string, undo?: () => unknown) => show({ text, undo });
+export function Snackbar() {
+  const n = useSyncExternalStore((f) => { listeners.add(f); return () => listeners.delete(f); }, () => note);
+  const undo = async () => { const f = n!.undo!; show(null); try { await f(); } catch { notify('Could not undo. Try again.', f); } };
+  return (
+    <div role="status" className="pointer-events-none absolute inset-x-0 bottom-full z-20 mx-auto max-w-2xl px-4 pb-3">
+      {n && <div className="pointer-events-auto flex min-h-12 items-center gap-2 rounded-lg bg-ink py-1 pr-2 pl-4 text-bg shadow-lg"><p className="min-w-0 flex-1 break-words py-2">{n.text}</p>{n.undo && <button className="min-h-12 shrink-0 rounded-lg px-3 font-bold text-undo" onClick={() => void undo()}>Undo</button>}</div>}
+    </div>
+  );
+}
 
 /** Closes the open sheet, if there is one. The Android Back button calls this before it leaves a screen. */
 export function closeSheet(): boolean {

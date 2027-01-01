@@ -1,4 +1,6 @@
 import { Capacitor } from '@capacitor/core';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { backupDue, fingerprint } from '../core/reminder.ts';
 import { ALLERGENS, SLOTS, type NutritionEntry, type PlanEntry, type Recipe } from '../core/types.ts';
 import { db, type Extra, type Favorite, type Got, type SavedSettings } from './db.ts';
 
@@ -9,8 +11,20 @@ export async function readAll(): Promise<Backup> {
   return { app: 'plain-recipes', version: 2, exportedAt: new Date().toISOString(), settings: settings ?? null, favorites, recipes, nutrition, plan, got, extras };
 }
 
+/** Covers what would hurt to lose. Ticks and typed shopping items come and go, so they never cause a reminder. */
+const markOf = ({ settings: s, favorites, recipes, nutrition, plan }: Backup) =>
+  fingerprint([s && [s.allergens, s.custom, s.showContains, s.showCheckLabel, s.showUnverified, s.showSwaps, s.maxCarbs, s.minProtein, s.maxKcal ?? null], favorites.map((f) => f.id), recipes, nutrition, plan ?? []]);
+
+/** Null while loading or when no reminder is due. */
+export const useBackupDue = () => useLiveQuery(async () => {
+  const b = await readAll(), s = b.settings;
+  const n = { favorites: b.favorites.length, recipes: b.recipes.length, planned: b.plan!.length };
+  const why = backupDue({ ...n, lastExport: s?.lastExport ?? null, exportMark: s?.exportMark ?? null, remindAfter: s?.remindAfter ?? null, mark: markOf(b) }, Date.now());
+  return why && { why, ...n, lastExport: s?.lastExport ?? null };
+}) ?? null;
+
 export async function exportBackup(): Promise<void> {
-  const text = JSON.stringify(await readAll(), null, 1);
+  const all = await readAll(), text = JSON.stringify(all, null, 1);
   const name = `plain-recipes-${new Date().toLocaleDateString('sv')}.json`;
   if (Capacitor.isNativePlatform()) {
     const [{ Filesystem, Directory, Encoding }, { Share }] = await Promise.all([import('@capacitor/filesystem'), import('@capacitor/share')]);
@@ -23,7 +37,7 @@ export async function exportBackup(): Promise<void> {
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
   }
-  await db.settings.update('main', { lastExport: new Date().toISOString() });
+  await db.settings.update('main', { lastExport: new Date().toISOString(), exportMark: markOf(all), remindAfter: null });
 }
 
 const obj = (x: unknown): x is Record<string, any> => typeof x === 'object' && x !== null && !Array.isArray(x);
@@ -69,7 +83,6 @@ export function parseBackup(text: string): Backup {
 export async function restore(b: Backup): Promise<void> {
   await db.transaction('rw', [db.settings, db.favorites, db.recipes, db.nutrition, db.plan, db.got, db.extras], async () => {
     // A backup without settings leaves the current allergy selection alone.
-    if (b.settings) await db.settings.put(b.settings);
     await Promise.all([db.favorites.clear(), db.recipes.clear(), db.nutrition.clear()]);
     await Promise.all([db.favorites.bulkPut(b.favorites), db.recipes.bulkPut(b.recipes), db.nutrition.bulkPut(b.nutrition)]);
     // Files from app version 1.0 have no plan. They leave the current one alone.
@@ -77,5 +90,9 @@ export async function restore(b: Backup): Promise<void> {
       await Promise.all([db.plan.clear(), db.got.clear(), db.extras.clear()]);
       await Promise.all([db.plan.bulkPut(b.plan), db.got.bulkPut(b.got ?? []), db.extras.bulkPut(b.extras ?? [])]);
     }
+    if (b.settings) await db.settings.put(b.settings);
+    // The file that was just read is the newest backup.
+    const exportedAt = Number.isNaN(Date.parse(b.exportedAt)) ? null : b.exportedAt;
+    if (await db.settings.get('main')) await db.settings.update('main', { lastExport: exportedAt, exportMark: exportedAt && markOf(await readAll()), remindAfter: null });
   });
 }

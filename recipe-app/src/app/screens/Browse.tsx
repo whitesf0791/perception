@@ -2,12 +2,28 @@ import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { CUISINE_GROUPS } from '../../core/cuisines.ts';
 import { DIETS, type Diet } from '../../core/diets.ts';
 import { dietFit, EMPTY_QUERY, matches, type Judged, type Query, cuisinesOf } from '../../core/filter.ts';
+import { useBackupDue } from '../backup.ts';
+import { snoozeUntil } from '../../core/reminder.ts';
 import { cap, DIET_LABEL, DIET_NOTE } from '../labels.ts';
 import { saveSettings, useStore } from '../store.tsx';
 import { closeSheet, Icon, Limit, RecipeList, Sheet, Toggle } from '../ui.tsx';
 
 const flip = <T,>(l: T[], x: T) => (l.includes(x) ? l.filter((y) => y !== x) : [...l, x]);
 const name = (c: string) => c.split('-').map(cap).join(' ');
+
+const count = (n: number, one: string, many = `${one}s`) => (n ? `${n} ${n === 1 ? one : many}` : null);
+function BackupCard() {
+  const d = useBackupDue();
+  if (!d) return null;
+  const date = d.lastExport && new Date(d.lastExport).toLocaleDateString(), have = [count(d.favorites, 'favorite'), count(d.recipes, 'own recipe'), count(d.planned, 'planned meal')].filter(Boolean).join(', ');
+  return (
+    <section aria-label="Backup reminder" className="mt-3 rounded-xl bg-panel p-4">
+      <p className="text-lg font-semibold">Back up your data</p>
+      <p>{d.why === 'never' ? `Only on this phone: ${have}.` : d.why === 'changed' ? `Your data has changed since the last backup on ${date}.` : `Your last backup was on ${date}.`}</p>
+      <div className="mt-3 flex gap-3"><a className="btn btn-main" href="#/backup">Back up</a><button className="btn" onClick={() => void saveSettings({ remindAfter: snoozeUntil(Date.now()) })}>Not now</button></div>
+    </section>
+  );
+}
 
 const Chip = ({ on, label, onClick }: { on: boolean; label: string; onClick: () => void }) => <button className="chip" aria-pressed={on} onClick={onClick}>{on && <Icon name="check" className="size-4.5" />}{label}</button>;
 
@@ -69,6 +85,7 @@ export function Browse() {
         {cuisineItems.filter(([c]) => q.cuisines.includes(c)).map(([c, l]) => <Chip key={c} on label={l} onClick={() => flipCuisine(c)} />)}
         {DIETS.map((d) => <Chip key={d} on={q.diets.includes(d)} label={DIET_LABEL[d]} onClick={() => { flipDiet(d); if (!q.diets.includes(d) && noLimit(d)) setOpen(true); }} />)}
       </div>
+      <BackupCard />
       {open && (
         <Sheet title="Filters" onClose={() => setOpen(false)} footer={<><button className="btn" disabled={!active} onClick={() => setQ({ ...EMPTY_QUERY, text: q.text })}>Clear all</button><button className="btn btn-main flex-1" onClick={() => closeSheet()}>Show {list.length} {list.length === 1 ? 'recipe' : 'recipes'}</button></>}>
           <Chips label="Cuisine" items={cuisineItems} on={q.cuisines} toggle={flipCuisine} clear={() => set({ cuisines: [] })} />
