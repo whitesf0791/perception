@@ -49,7 +49,8 @@ export function attach(r: Recipe, a: Added): string[] {
   const added = { ...a };
   if (r.servings && a.servings) { added.servings = null; dropped.push('servings'); }
   if (a.prepMinutes !== null && r.prepMinutes !== null && r.cookMinutes !== null) { added.prepMinutes = added.cookMinutes = null; dropped.push('time'); }
-  if (r.cuisines.length && a.cuisines.length) { added.cuisines = []; dropped.push('cuisines'); }
+  // A source that only says "asian" leaves the country open.
+  if (r.cuisines.some((c) => c !== 'asian') && a.cuisines.length) { added.cuisines = []; dropped.push('cuisines'); }
   r.added = added;
   return dropped;
 }

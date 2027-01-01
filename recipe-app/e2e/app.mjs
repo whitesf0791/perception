@@ -190,6 +190,24 @@ await step('limits have no default, then filter', async () => {
   await page.getByRole('checkbox', { name: /At most 60 g carbs/ }).check();
   await main.getByText('Within your 60 g carb limit').first().waitFor();
 });
+await step('cuisine buttons and the exact list share one choice', async () => {
+  const count = async () => +(await main.getByRole('status').first().innerText()).match(/^\d+/)[0];
+  const until = async (ok) => { for (let i = 0; i < 40; i++) { const n = await count(); if (ok(n)) return n; await page.waitForTimeout(100); } throw new Error(`count stayed at ${await count()}`); };
+  const chip = (n) => main.getByRole('button', { name: n, exact: true });
+  await page.getByRole('checkbox', { name: /At most 60 g carbs/ }).uncheck();
+  const before = await until((n) => n > 10);
+  await chip('All Asian').click(); const it = await until((n) => n > 0 && n < before);
+  await chip('Latin American').click(); const both = await until((n) => n > it);
+  await main.getByRole('button', { name: /^Show \d+ desserts/ }).click(); await until((n) => n > both);
+  await page.getByRole('checkbox', { name: /^Include desserts/ }).uncheck(); await until((n) => n === both);
+  await page.getByRole('button', { name: /Filters/ }).click(); await shot('14-cuisines'); await page.getByRole('button', { name: /Filters/ }).click();
+  await page.selectOption('#cuisine', 'peruvian'); await until((n) => n > 0 && n < it);
+  assert.equal(await chip('All Asian').getAttribute('aria-pressed'), 'false');
+  assert.equal(await chip('Peruvian').getAttribute('aria-pressed'), 'true');
+  await chip('Clear cuisine').click();
+  await until((n) => n === before);
+  await page.getByRole('checkbox', { name: /At most 60 g carbs/ }).check();
+});
 await step('dietary styles narrow the list and never show a hidden recipe', async () => {
   await page.getByRole('checkbox', { name: /At most 60 g carbs/ }).uncheck();
   await page.getByRole('button', { name: /Filters/ }).click();
@@ -205,7 +223,7 @@ await step('dietary styles narrow the list and never show a hidden recipe', asyn
   const veg = await count();
   await main.getByRole('checkbox', { name: /that need checking/ }).check();
   await page.waitForFunction((b) => +document.querySelector('main:not([hidden]) [role=status]').textContent.match(/^\d+/)[0] > b, veg);
-  await chip('Clear styles').click();
+  await chip('Clear dietary style').click();
   await chip('Low calorie').click();
   await main.getByText('Enter your own number.').waitFor();
   await main.getByText('Enter a number above to see recipes.').waitFor();
@@ -218,7 +236,7 @@ await step('dietary styles narrow the list and never show a hidden recipe', asyn
   await shot('13-detail-styles');
   await page.goBack();
   assert.equal(await chip('Low calorie').getAttribute('aria-pressed'), 'true');
-  await chip('Clear styles').click();
+  await chip('Clear dietary style').click();
 });
 await step('export, bad import, wipe, import', async () => {
   await nav('Settings');

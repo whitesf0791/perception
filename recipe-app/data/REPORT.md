@@ -166,7 +166,7 @@ From `data/additions`. Shown apart from the author's text. Servings and times ar
 | Description | 156 |
 | Estimated servings | 171 |
 | Estimated time | 135 |
-| Cuisine | 64 |
+| Cuisine | 86 |
 | Unlisted ingredients | 265 |
 | Typical amounts | 132 |
 | Missing steps | 88 |

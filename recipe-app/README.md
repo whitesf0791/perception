@@ -31,6 +31,7 @@ cd android && PLAIN_RECIPES_KEYSTORE=/path/to/keystore.properties ./gradlew asse
 - `data/photos.json`: photos from Wikimedia Commons with author, license, page and checksum, for recipes without their own.
 - `src/core/filter.ts`: the single gate used by every list, the planner and the shopping list.
 - `src/core/diets.ts`: dietary styles (vegan, low carb and so on), judged from ingredients. They only narrow a list; they never loosen the allergy filter.
+- `src/core/cuisines.ts`: cuisine buttons and which smaller cuisines each one covers.
 - `src/core/shopping.ts`: builds the shopping list and adds up amounts only when units clearly match.
 - `data/REPORT.md` and `data/MANUAL-REVIEW.md`: pipeline report and manual review results.
 

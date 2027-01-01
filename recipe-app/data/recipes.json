@@ -522,7 +522,9 @@
    "servings": null,
    "prepMinutes": null,
    "cookMinutes": null,
-   "cuisines": [],
+   "cuisines": [
+    "american"
+   ],
    "ingredients": [],
    "amounts": [],
    "steps": [
@@ -2491,7 +2493,9 @@
    "servings": null,
    "prepMinutes": null,
    "cookMinutes": null,
-   "cuisines": [],
+   "cuisines": [
+    "chinese"
+   ],
    "ingredients": [
     "rice, for serving"
    ],
@@ -2667,7 +2671,9 @@
    "servings": 8,
    "prepMinutes": 30,
    "cookMinutes": 420,
-   "cuisines": [],
+   "cuisines": [
+    "american"
+   ],
    "ingredients": [],
    "amounts": [],
    "steps": [],
@@ -3997,7 +4003,9 @@
    "servings": 1,
    "prepMinutes": null,
    "cookMinutes": null,
-   "cuisines": [],
+   "cuisines": [
+    "english"
+   ],
    "ingredients": [],
    "amounts": [],
    "steps": [],
@@ -4227,7 +4235,9 @@
    "servings": null,
    "prepMinutes": null,
    "cookMinutes": null,
-   "cuisines": [],
+   "cuisines": [
+    "chinese"
+   ],
    "ingredients": [
     "oil (1 teaspoon)",
     "brown sugar",
@@ -10838,7 +10848,9 @@
    "servings": 6,
    "prepMinutes": 15,
    "cookMinutes": 90,
-   "cuisines": [],
+   "cuisines": [
+    "mexican"
+   ],
    "ingredients": [
     "oil",
     "salt"
@@ -11401,7 +11413,9 @@
    "servings": null,
    "prepMinutes": null,
    "cookMinutes": null,
-   "cuisines": [],
+   "cuisines": [
+    "egyptian"
+   ],
    "ingredients": [
     "salt"
    ],
@@ -15051,7 +15065,9 @@
    "servings": null,
    "prepMinutes": null,
    "cookMinutes": null,
-   "cuisines": [],
+   "cuisines": [
+    "chinese"
+   ],
    "ingredients": [
     "salt and black pepper"
    ],
@@ -18299,7 +18315,9 @@
    "servings": null,
    "prepMinutes": null,
    "cookMinutes": null,
-   "cuisines": [],
+   "cuisines": [
+    "american"
+   ],
    "ingredients": [
     "salt"
    ],
@@ -19113,7 +19131,9 @@
    "servings": null,
    "prepMinutes": null,
    "cookMinutes": null,
-   "cuisines": [],
+   "cuisines": [
+    "american"
+   ],
    "ingredients": [],
    "amounts": [],
    "steps": [],
@@ -19444,7 +19464,9 @@
    "servings": 13,
    "prepMinutes": 20,
    "cookMinutes": 10,
-   "cuisines": [],
+   "cuisines": [
+    "japanese"
+   ],
    "ingredients": [],
    "amounts": [],
    "steps": [],
@@ -21188,7 +21210,9 @@
    "servings": null,
    "prepMinutes": null,
    "cookMinutes": null,
-   "cuisines": [],
+   "cuisines": [
+    "canadian"
+   ],
    "ingredients": [
     "water (about 3 cups, enough to cover)",
     "salt",
@@ -22434,7 +22458,9 @@
    "servings": null,
    "prepMinutes": null,
    "cookMinutes": null,
-   "cuisines": [],
+   "cuisines": [
+    "american"
+   ],
    "ingredients": [],
    "amounts": [],
    "steps": [],
@@ -23935,7 +23961,9 @@
    "servings": 14,
    "prepMinutes": 15,
    "cookMinutes": 12,
-   "cuisines": [],
+   "cuisines": [
+    "american"
+   ],
    "ingredients": [
     "salt (optional)"
    ],
@@ -25940,7 +25968,9 @@
    "servings": null,
    "prepMinutes": null,
    "cookMinutes": null,
-   "cuisines": [],
+   "cuisines": [
+    "american"
+   ],
    "ingredients": [],
    "amounts": [],
    "steps": [],
@@ -31791,7 +31821,9 @@
    "servings": null,
    "prepMinutes": null,
    "cookMinutes": null,
-   "cuisines": [],
+   "cuisines": [
+    "chinese"
+   ],
    "ingredients": [
     "salt and black pepper"
    ],
@@ -32279,7 +32311,9 @@
    "servings": 4,
    "prepMinutes": 20,
    "cookMinutes": 25,
-   "cuisines": [],
+   "cuisines": [
+    "chinese"
+   ],
    "ingredients": [
     "rice, for serving"
    ],
@@ -33413,7 +33447,9 @@
    "servings": null,
    "prepMinutes": null,
    "cookMinutes": null,
-   "cuisines": [],
+   "cuisines": [
+    "tanzanian"
+   ],
    "ingredients": [
     "water (about 1 cup)"
    ],
@@ -33658,7 +33694,9 @@
    "servings": null,
    "prepMinutes": null,
    "cookMinutes": null,
-   "cuisines": [],
+   "cuisines": [
+    "japanese"
+   ],
    "ingredients": [],
    "amounts": [
     "For 2: 300 g of beef, 2 tablespoons of sesame oil, 1 carrot, 2 cups of broccoli and 200 g of noodles."
@@ -33986,7 +34024,9 @@
    "servings": null,
    "prepMinutes": null,
    "cookMinutes": null,
-   "cuisines": [],
+   "cuisines": [
+    "chinese"
+   ],
    "ingredients": [],
    "amounts": [],
    "steps": [],
@@ -34068,7 +34108,9 @@
    "servings": 4,
    "prepMinutes": 15,
    "cookMinutes": 20,
-   "cuisines": [],
+   "cuisines": [
+    "asian"
+   ],
    "ingredients": [],
    "amounts": [
     "For 4: 400 g of tofu, 6 cups of vegetables and 4 tablespoons of soy sauce."
@@ -34665,7 +34707,9 @@
    "servings": null,
    "prepMinutes": null,
    "cookMinutes": null,
-   "cuisines": [],
+   "cuisines": [
+    "mesopotamian"
+   ],
    "ingredients": [
     "salt"
    ],

@@ -1,6 +1,7 @@
 /** The single gate every list goes through: browse, search, favorites, planner and shopping list. */
 import type { Kind, Recipe, Status } from './types.ts';
 import { evaluate, scanWithLinks, type Selection, type Trigger } from './allergens.ts';
+import { cuisineFits } from './cuisines.ts';
 import { judgeDiet, type Diet, type Fit } from './diets.ts';
 import { swappable } from './substitutions.ts';
 
@@ -19,14 +20,16 @@ export const DEFAULT_SETTINGS: Settings = {
 };
 
 export interface Query {
-  text: string; cuisine: string | null; meal: string | null; ingredient: string; maxMinutes: number | null;
+  text: string;
+  /** Any one of these is enough. See `cuisineFits`. */
+  cuisines: string[]; meal: string | null; ingredient: string; maxMinutes: number | null;
   carbs: boolean; allKinds: boolean;
   /** All chosen styles must fit. */
   diets: Diet[];
   /** Also list recipes where a chosen style needs a check. */
   dietCheck: boolean;
 }
-export const EMPTY_QUERY: Query = { text: '', cuisine: null, meal: null, ingredient: '', maxMinutes: null, carbs: false, allKinds: false, diets: [], dietCheck: false };
+export const EMPTY_QUERY: Query = { text: '', cuisines: [], meal: null, ingredient: '', maxMinutes: null, carbs: false, allKinds: false, diets: [], dietCheck: false };
 
 export interface Judged { recipe: Recipe; status: Status; triggers: Trigger[]; swap: boolean;
   /** Everything the scan found, whatever is selected. */
@@ -71,7 +74,7 @@ export function totalTime(r: Recipe): { minutes: number; estimated: boolean } | 
   if (r.prepMinutes === null && r.cookMinutes === null) return null;
   return { minutes: (r.prepMinutes ?? 0) + (r.cookMinutes ?? 0), estimated: false };
 }
-export const cuisinesOf = (r: Recipe) => (r.cuisines.length ? r.cuisines : r.added?.cuisines ?? []);
+export const cuisinesOf = (r: Recipe) => [...new Set([...r.cuisines, ...(r.added?.cuisines ?? [])])];
 
 const norm = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
@@ -82,7 +85,7 @@ export function matches(r: Recipe, q: Query, s: Settings): boolean {
     const hay = norm([r.title, r.description, r.added?.description ?? '', ...r.tags, ...cuisinesOf(r), ...r.ingredients.flatMap((g) => g.items), ...(r.added?.ingredients ?? [])].join('\n'));
     if (!text.split(/\s+/).every((w) => hay.includes(w))) return false;
   }
-  if (q.cuisine && !cuisinesOf(r).includes(q.cuisine)) return false;
+  if (!cuisineFits(cuisinesOf(r), q.cuisines)) return false;
   if (q.meal && !(r.meals.includes(q.meal) || r.kind === q.meal)) return false;
   if (q.ingredient.trim()) {
     const ing = norm([...r.ingredients.flatMap((g) => g.items), ...(r.added?.ingredients ?? [])].join('\n'));
