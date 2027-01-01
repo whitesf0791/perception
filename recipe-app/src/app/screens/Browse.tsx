@@ -100,13 +100,15 @@ export function Browse() {
 
 export function Favorites() {
   const { visible, byId, favorites } = useStore();
-  const list = visible.filter((j) => favorites.has(j.recipe.id));
-  const hidden = [...favorites].filter((id) => byId.has(id)).length - list.length;
+  // A recipe whose star is removed here stays until the screen closes, so a wrong tap can be undone.
+  const [opened] = useState(favorites);
+  const list = visible.filter((j) => favorites.has(j.recipe.id) || opened.has(j.recipe.id));
+  const hidden = [...favorites].filter((id) => byId.has(id)).length - visible.filter((j) => favorites.has(j.recipe.id)).length;
   return (
     <>
       <h1 className="h1">Favorites</h1>
       {hidden > 0 && <p className="mt-3 rounded-lg bg-warnbg p-3 text-warn">{hidden} {hidden === 1 ? 'favorite is' : 'favorites are'} hidden by your allergy filter.</p>}
-      <RecipeList list={list} empty={hidden ? 'None of your favorites pass the filter.' : 'Open a recipe and choose Add to favorites.'} />
+      <RecipeList list={list} empty={hidden ? 'None of your favorites pass the filter.' : 'Tap the star on a recipe to keep it here.'} />
     </>
   );
 }

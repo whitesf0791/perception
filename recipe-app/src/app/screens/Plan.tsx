@@ -5,7 +5,7 @@ import { SLOTS, type PlanEntry, type Slot } from '../../core/types.ts';
 import { cap } from '../labels.ts';
 import { dayName, dropEntry, newId, saveEntry, shortDate, today, usePlan, weekFrom } from '../plan.ts';
 import { useStore } from '../store.tsx';
-import { Photo, RecipeList, Status } from '../ui.tsx';
+import { FavoriteMark, Photo, RecipeList, Status } from '../ui.tsx';
 
 export const TIMES = [0.5, 1, 1.5, 2, 3, 4];
 export const timesLabel = (n: number) => (n === 0.5 ? 'Half' : n === 1 ? 'As written' : `${String(n).replace('.5', '½')} times`);
@@ -81,7 +81,7 @@ function Meal({ e }: { e: PlanEntry }) {
       <div className="flex gap-3">
         <div className="min-w-0 flex-1">
           <p className="text-sm text-dim">{cap(e.slot)}{e.times !== 1 && `, ${timesLabel(e.times).toLowerCase()}`}</p>
-          <a href={`#/recipe/${r.id}`} className="text-lg font-semibold leading-snug underline decoration-line underline-offset-4">{r.title}</a>
+          <a href={`#/recipe/${r.id}`} className="text-lg font-semibold leading-snug underline decoration-line underline-offset-4"><FavoriteMark id={r.id} />{r.title}</a>
           {n && <p className="text-dim">About {n.carbs} g carbs, {n.protein} g protein per serving ({r.nutrition!.confidence} confidence)</p>}
           {(over || under) && <p className="font-medium text-warn">{[over && `Over your ${s.maxCarbs} g carb limit`, under && `Under your ${s.minProtein} g protein goal`].filter(Boolean).join('. ')} (estimate)</p>}
           {j.status !== 'NO MATCH FOUND' && <p className="mt-1"><Status j={j} /></p>}

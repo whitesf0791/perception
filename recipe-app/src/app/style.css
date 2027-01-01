@@ -1,17 +1,17 @@
 @import 'tailwindcss';
 @theme {
   --color-bg: var(--bg); --color-panel: var(--panel); --color-ink: var(--ink); --color-dim: var(--dim); --color-line: var(--line);
-  --color-beet: var(--beet); --color-onbeet: var(--onbeet);
+  --color-beet: var(--beet); --color-onbeet: var(--onbeet); --color-star: var(--star);
   --color-stop: var(--stop); --color-stopbg: var(--stopbg); --color-warn: var(--warn); --color-warnbg: var(--warnbg); --color-ask: var(--ask); --color-askbg: var(--askbg);
   --font-sans: Roboto, 'Noto Sans', system-ui, sans-serif;
 }
 :root {
-  --bg: #ffffff; --panel: #f4f1ee; --ink: #1d1a18; --dim: #5f5853; --line: #ddd6cf; --beet: #8c1c46; --onbeet: #ffffff;
+  --bg: #ffffff; --panel: #f4f1ee; --ink: #1d1a18; --dim: #5f5853; --line: #ddd6cf; --beet: #8c1c46; --onbeet: #ffffff; --star: #b26a00;
   --stop: #a4161a; --stopbg: #fde8e6; --warn: #7a4a00; --warnbg: #fdf0d3; --ask: #3d3f8f; --askbg: #e9e9fa;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #171413; --panel: #241f1d; --ink: #f3eeea; --dim: #b3a9a2; --line: #3b3431; --beet: #f08bb0; --onbeet: #2b0a18;
+    --bg: #171413; --panel: #241f1d; --ink: #f3eeea; --dim: #b3a9a2; --line: #3b3431; --beet: #f08bb0; --onbeet: #2b0a18; --star: #ffc94d;
     --stop: #ffb0a8; --stopbg: #451614; --warn: #ffd48a; --warnbg: #3f2c08; --ask: #c3c4ff; --askbg: #26274d;
   }
 }

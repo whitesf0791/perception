@@ -6,7 +6,7 @@ import { allowed, cuisinesOf, totalTime, type Judged } from '../../core/filter.t
 import { ORIGINAL, type Field } from '../../core/types.ts';
 import { ALLERGEN_LABEL, cap, DIET_LABEL, LABEL_WARNING, STATUS_HELP, STATUS_STYLE, time } from '../labels.ts';
 import { toggleFavorite, useStore } from '../store.tsx';
-import { Photo, PhotoCredit } from '../ui.tsx';
+import { Star, Photo, PhotoCredit } from '../ui.tsx';
 import { AddToPlan } from './Plan.tsx';
 
 const FIELD: Record<Field, string> = { title: 'title', description: 'description', ingredients: 'ingredients', directions: 'directions', notes: 'notes', added: 'text this app added' };
@@ -118,7 +118,7 @@ export function Detail({ id }: { id: string }) {
       <Photo id={r.id} className="mt-4 max-h-72 w-full rounded-lg" />
       <PhotoCredit id={r.id} />
       <div className="mt-4 flex flex-wrap gap-2">
-        <button className="btn btn-main" aria-pressed={favorites.has(r.id)} onClick={() => void toggleFavorite(r.id)}>{favorites.has(r.id) ? 'Remove from favorites' : 'Add to favorites'}</button>
+        <button className="btn btn-main gap-2" aria-pressed={favorites.has(r.id)} onClick={() => void toggleFavorite(r.id)}><Star on={favorites.has(r.id)} />{favorites.has(r.id) ? 'Remove from favorites' : 'Add to favorites'}</button>
         <AddToPlan j={j} />
         {mine && <a className="btn" href={`#/edit/${r.id}`}>Edit recipe</a>}
       </div>

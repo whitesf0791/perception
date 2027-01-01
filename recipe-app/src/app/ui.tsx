@@ -4,7 +4,7 @@ import { totalTime } from '../core/filter.ts';
 import images from '../../data/images.json';
 import photos from '../../data/photos.json';
 import { STATUS_STYLE, time } from './labels.ts';
-import { useStore } from './store.tsx';
+import { toggleFavorite, useStore } from './store.tsx';
 
 const IMAGES = new Set(images);
 
@@ -18,6 +18,21 @@ export const go = (r: string) => { location.hash = `/${r}`; };
 
 export const Photo = ({ id, className }: { id: string; className: string }) =>
   IMAGES.has(id) ? <img src={`pix/${id}.webp`} alt="" loading="lazy" className={`object-cover ${className}`} /> : null;
+
+/** Filled when on, outline when off, so the state never depends on color alone. */
+export const Star = ({ on, className = '' }: { on: boolean; className?: string }) => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" className={`size-6 shrink-0 ${className}`} fill={on ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round">
+    <path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1-5.4-3-5.4 3 1.1-6.1L3.2 9.6l6.1-.8z" />
+  </svg>
+);
+/** Small star beside a title, for lists where a tap already means something else. */
+export const FavoriteMark = ({ id }: { id: string }) =>
+  useStore().favorites.has(id) ? <><Star on className="mr-1 inline size-5! align-[-3px] text-star" /><span className="sr-only">Favorite: </span></> : null;
+
+function StarButton({ id, title }: { id: string; title: string }) {
+  const on = useStore().favorites.has(id);
+  return <button className={`-mr-3 flex size-12 shrink-0 items-center justify-center rounded-full ${on ? 'text-star' : 'text-dim'}`} aria-pressed={on} aria-label={`Favorite: ${title}`} onClick={() => void toggleFavorite(id)}><Star on={on} /></button>;
+}
 
 interface Credit { author: string; license: string; licenseUrl: string; page: string }
 const PHOTOS = photos as Record<string, Credit>;
@@ -62,16 +77,17 @@ function Row({ j, onPick }: { j: Judged; onPick?: (id: string) => void }) {
   const t = totalTime(r), n = r.nutrition?.perServing;
   const carbsOk = n && s.maxCarbs !== null && n.carbs <= s.maxCarbs, proteinOk = n && s.minProtein !== null && n.protein >= s.minProtein;
   return (
-    <li>
-      <a href={`#/recipe/${r.id}`} onClick={onPick && ((e) => { e.preventDefault(); onPick(r.id); })} className="flex gap-3 border-b border-line py-3">
+    <li className="flex items-start gap-1 border-b border-line py-3">
+      <a href={`#/recipe/${r.id}`} onClick={onPick && ((e) => { e.preventDefault(); onPick(r.id); })} className="flex min-w-0 flex-1 gap-3">
         <div className="min-w-0 flex-1">
-          <h3 className="text-lg font-semibold leading-snug">{r.title}</h3>
+          <h3 className="text-lg font-semibold leading-snug">{onPick && <FavoriteMark id={r.id} />}{r.title}</h3>
           <p className="text-dim">{[t && `${t.estimated ? 'about ' : ''}${time(t.minutes)}`, n ? `about ${n.carbs} g carbs, ${n.protein} g protein${s.maxKcal !== null ? `, ${n.kcal} calories` : ''}` : null].filter(Boolean).join(' · ') || r.tags.slice(0, 3).join(', ')}</p>
           {(carbsOk || proteinOk) && <p className="text-sm font-medium text-beet">{[carbsOk && `Within your ${s.maxCarbs} g carb limit`, proteinOk && `Meets your ${s.minProtein} g protein goal`].filter(Boolean).join('. ')} (estimate, {r.nutrition!.confidence} confidence)</p>}
           {j.status !== 'NO MATCH FOUND' && <p className="mt-1"><Status j={j} /></p>}
         </div>
         <Photo id={r.id} className="size-20 shrink-0 rounded-lg" />
       </a>
+      {!onPick && <StarButton id={r.id} title={r.title} />}
     </li>
   );
 }

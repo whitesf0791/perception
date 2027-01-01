@@ -135,6 +135,22 @@ await step('recipes written for the app say so', async () => {
   await main.getByText('Written by AI for this app. Nobody has cooked it').waitFor();
   await shot('7-original');
 });
+await step('stars mark favorites in every list and can be undone', async () => {
+  await nav('Browse');
+  const star = main.getByRole('button', { name: /^Favorite: / }).first(), name = await star.getAttribute('aria-label');
+  const mine = main.getByRole('button', { name, exact: true });
+  assert.equal(await star.getAttribute('aria-pressed'), 'false');
+  const box = await star.boundingBox(); assert.ok(box.width >= 48 && box.height >= 48);
+  const at = page.url(); await star.click();
+  await page.waitForFunction((n) => document.querySelector(`main:not([hidden]) [aria-label="${CSS.escape(n)}"]`)?.ariaPressed === 'true', name).catch(() => { throw new Error('star not filled'); });
+  assert.equal(page.url(), at);
+  await shot('2-browse-star');
+  await nav('Favorites'); await main.getByRole('heading', { name: 'Favorites' }).waitFor(); await mine.click(); await main.locator('button[aria-pressed=false]').waitFor();
+  await shot('6-star-removed');
+  await mine.click(); await mine.and(page.locator('[aria-pressed=true]')).waitFor();
+  await mine.click(); await mine.and(page.locator('[aria-pressed=false]')).waitFor();
+  await nav('Plan'); await nav('Favorites'); await main.getByRole('heading', { name: 'Favorites' }).waitFor(); assert.equal(await mine.count(), 0);
+});
 await step('nutrition: fill in amounts', async () => {
   await page.goto(`${base}#/nutrition/roesti`);
   await main.getByText('Not enough data yet').waitFor();
