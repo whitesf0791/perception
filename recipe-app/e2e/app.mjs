@@ -29,6 +29,7 @@ const shot = async (n) => {
 };
 const main = page.locator('main:not([hidden])');
 const nav = (n) => page.locator('nav').getByText(n, { exact: true }).click();
+const profile = async (n) => { await nav('Profile'); await main.getByRole('link', { name: new RegExp(`^${n}`) }).click(); await main.getByRole('heading', { name: n, exact: true }).waitFor(); };
 const step = async (n, f) => { try { await f(); console.log('ok  ', n); } catch (e) { console.log('FAIL', n, String(e).slice(0, 700)); if (shots) await page.screenshot({ path: path.join(shots, 'fail.png') }); process.exit(1); } };
 
 await page.goto(base);
@@ -41,7 +42,7 @@ await step('first run asks for allergies, no recipes yet', async () => {
   await page.getByRole('heading', { name: 'Recipes' }).waitFor();
 });
 await step('fast taps are all saved', async () => {
-  await nav('Allergies');
+  await profile('Allergies');
   await page.getByRole('heading', { name: 'Allergies' }).waitFor();
   await page.evaluate(() => { for (const l of document.querySelectorAll('main:not([hidden]) label')) if (/^(Fish|Peanut|Soy|Tree nuts)/.test(l.innerText)) l.click(); });
   await page.waitForTimeout(300); await page.reload();
@@ -80,19 +81,19 @@ await step('favorite of a hidden recipe is counted, not listed', async () => {
   assert.equal(await main.locator('li').count(), 0);
 });
 await step('opt-in toggles mark recipes', async () => {
-  await nav('Allergies');
+  await profile('Allergies');
   await page.getByRole('checkbox', { name: /Show CONTAINS/ }).check();
   await main.getByText('Lists now include recipes').waitFor();
   await shot('5-allergies');
   await nav('Favorites');
   await main.locator('li').getByText('CONTAINS').waitFor();
   await shot('6-favorites');
-  await nav('Allergies');
+  await profile('Allergies');
   await page.getByRole('checkbox', { name: /Show CONTAINS/ }).uncheck();
 });
 await step('custom term with synonym hides recipes', async () => {
   await nav('Browse'); await page.fill('#search', 'chicken wings'); await main.locator('li').getByText('Chicken Wings').waitFor(); await page.fill('#search', '');
-  await nav('Allergies');
+  await profile('Allergies');
   await page.fill('#term', 'chicken'); await page.fill('#synonyms', 'hen, poultry');
   await page.getByRole('button', { name: 'Add term' }).click();
   await main.getByText('also hen, poultry').waitFor();
@@ -100,7 +101,7 @@ await step('custom term with synonym hides recipes', async () => {
   await page.fill('#search', 'chicken wings');
   await main.getByText('Every match is hidden').waitFor();
   await page.fill('#search', '');
-  await nav('Allergies'); await page.getByRole('button', { name: 'Remove chicken' }).click(); await main.getByText('also hen, poultry').waitFor({ state: 'detached' });
+  await profile('Allergies'); await page.getByRole('button', { name: 'Remove chicken' }).click(); await main.getByText('also hen, poultry').waitFor({ state: 'detached' });
 });
 await step('own recipe goes through the same scan', async () => {
   await nav('Browse'); await page.getByRole('link', { name: 'Add recipe' }).click();
@@ -168,7 +169,7 @@ await step('shopping: ticks survive, own items are scanned', async () => {
   await shot('14-extras');
 });
 await step('a new allergy removes a planned recipe from plan and list', async () => {
-  await nav('Allergies');
+  await profile('Allergies');
   await page.fill('#term', 'duck'); await page.getByRole('button', { name: 'Add term' }).click(); await page.getByRole('button', { name: 'Remove duck' }).waitFor();
   await nav('Plan');
   await main.getByText('a planned recipe is hidden').first().waitFor();
@@ -177,11 +178,11 @@ await step('a new allergy removes a planned recipe from plan and list', async ()
   await page.getByRole('link', { name: 'Shopping list' }).click();
   await main.getByText(/planned recipes? (is|are) left out/).waitFor();
   assert.equal(await main.getByText(/duck|coconut milk/i).count(), 0);
-  await nav('Allergies'); await page.getByRole('button', { name: 'Remove duck' }).click();
+  await profile('Allergies'); await page.getByRole('button', { name: 'Remove duck' }).click();
 });
 let backup;
 await step('limits have no default, then filter', async () => {
-  await nav('Settings');
+  await profile('Nutrition limits');
   assert.equal(await page.inputValue('#carbs'), ''); assert.equal(await page.inputValue('#protein'), '');
   await page.fill('#carbs', '60');
   await shot('9-settings');
@@ -238,8 +239,16 @@ await step('dietary styles narrow the list and never show a hidden recipe', asyn
   assert.equal(await chip('Low calorie').getAttribute('aria-pressed'), 'true');
   await chip('Clear dietary style').click();
 });
+await step('profile shows what is set and back returns to it', async () => {
+  await nav('Profile');
+  await main.getByText(/^Hiding .*Milk.* recipes shown\.$/).waitFor();
+  await main.getByText(/at most 700 calories/).waitFor();
+  await shot('15-profile');
+  await main.getByRole('link', { name: /^About/ }).click(); await main.getByText('Unlicense').first().waitFor();
+  await main.getByRole('button', { name: 'Back' }).click(); await main.getByRole('heading', { name: 'Profile' }).waitFor();
+});
 await step('export, bad import, wipe, import', async () => {
-  await nav('Settings');
+  await profile('Backup and restore');
   const [d] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Export backup' }).click()]);
   backup = fs.readFileSync(await d.path(), 'utf8');
   const b = JSON.parse(backup);
@@ -251,14 +260,14 @@ await step('export, bad import, wipe, import', async () => {
   await page.evaluate(() => new Promise((r) => { const q = indexedDB.open('plain-recipes'); q.onsuccess = () => { const t = q.result.transaction([...q.result.objectStoreNames], 'readwrite'); for (const n of q.result.objectStoreNames) t.objectStore(n).clear(); t.oncomplete = () => { q.result.close(); r(); }; }; }));
   await page.reload();
   await page.getByRole('button', { name: 'I have nothing to avoid' }).click();
-  await nav('Settings');
+  await profile('Backup and restore');
   // Files from before version 1.4 have no calorie limit.
   const { maxKcal: _, ...older } = b.settings;
   await up(JSON.stringify({ ...b, settings: older }));
   await page.getByRole('button', { name: 'Replace my data' }).click();
   await main.getByText('Backup imported').waitFor();
   await nav('Plan'); await main.getByText('Beef Goulash').waitFor();
-  await nav('Allergies');
+  await profile('Allergies');
   assert(await page.getByRole('checkbox', { name: /^Milk/ }).isChecked());
 });
 await step('selection survives a restart', async () => {

@@ -13,6 +13,7 @@ export function useRoute(): string {
   useEffect(() => { const f = () => set(location.hash); addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
   return h.replace(/^#\/?/, '');
 }
+export const BackButton = () => <button className="btn mb-3" onClick={() => history.back()}>Back</button>;
 export const go = (r: string) => { location.hash = `/${r}`; };
 
 export const Photo = ({ id, className }: { id: string; className: string }) =>

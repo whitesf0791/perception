@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ALLERGENS } from '../../core/types.ts';
 import { ALLERGEN_HINT, ALLERGEN_LABEL, LABEL_WARNING, STATUS_HELP, STATUS_STYLE } from '../labels.ts';
 import { saveSettings, useStore } from '../store.tsx';
-import { go, Toggle } from '../ui.tsx';
+import { BackButton, go, Toggle } from '../ui.tsx';
 
 export function Allergies({ first = false }: { first?: boolean }) {
   const { settings: s, visible, all } = useStore();
@@ -19,6 +19,7 @@ export function Allergies({ first = false }: { first?: boolean }) {
 
   return (
     <>
+      {!first && <BackButton />}
       <h1 className="h1">{first ? 'What do you need to avoid?' : 'Allergies'}</h1>
       <p className="mt-2">Recipes that mention these are hidden everywhere in the app.</p>
       <p className="mt-3 rounded-lg bg-warnbg p-3 font-medium text-warn">{LABEL_WARNING}</p>
@@ -41,7 +42,7 @@ export function Allergies({ first = false }: { first?: boolean }) {
       </form>
 
       {first ? (
-        <div className="sticky bottom-0 mt-6 bg-bg py-3">
+        <div className="sticky -bottom-8 mt-6 bg-bg pt-3 pb-5">
           <button className={`btn w-full ${any ? 'btn-main' : ''}`} onClick={() => void saveSettings({ onboarded: true }).then(() => go(''))}>{any ? `Hide these and show ${visible.length} recipes` : 'I have nothing to avoid'}</button>
         </div>
       ) : any && (

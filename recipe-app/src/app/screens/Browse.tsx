@@ -81,7 +81,7 @@ export function Browse() {
           <label>Total time<select id="time" className="field" value={q.maxMinutes ?? ''} onChange={(e) => set({ maxMinutes: e.target.value ? +e.target.value : null })}><option value="">Any</option>{[15, 30, 45, 60, 120].map((m) => <option key={m} value={m}>Up to {m} min</option>)}</select></label>
           <div className="sm:col-span-2">
             {settings.maxCarbs !== null && <Toggle on={q.carbs} set={(v) => set({ carbs: v })} label={`At most ${settings.maxCarbs} g carbs per serving`} hint="Leaves out recipes without an estimate." />}
-            {settings.maxCarbs === null && <p className="text-dim">To filter by grams of carbs, set your own limit in <a className="text-beet underline" href="#/settings">Settings</a>.</p>}
+            {settings.maxCarbs === null && <p className="text-dim">To filter by grams of carbs, set your own limit in <a className="text-beet underline" href="#/limits">your profile</a>.</p>}
             <Toggle on={q.allKinds} set={(v) => set({ allKinds: v })} label="Include desserts, drinks, sauces and breads" hint="Search always includes them." />
             {active > 0 && <button className="btn mt-2" onClick={() => setQ({ ...EMPTY_QUERY, text: q.text, cuisines: q.cuisines.filter((c) => !c.startsWith('=')), diets: q.diets, dietCheck: q.dietCheck })}>Clear filters</button>}
           </div>
